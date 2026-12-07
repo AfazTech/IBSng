@@ -1,0 +1,17 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "input_commit": "ff12fb59e7ca6066968b618089602b91cabd9a32",
+  "ledger_count": 574,
+  "contract_records": 2736,
+  "kinds": {
+    "runtime": 793,
+    "ui-source": 577,
+    "ui-control": 1089,
+    "addon": 130,
+    "sql-history": 19,
+    "config": 50,
+    "nas-option": 78
+  },
+  "records_without_feature_link": 2232,
+  "scope": "Runtime, UI, addon, migration and configuration catalogs only. Stable subordinate obligations, not unique features. Review state DISCOVERED; no semantic verification implied."
+}
