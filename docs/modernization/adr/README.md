@@ -1,0 +1,3 @@
+# Architecture decision records
+
+Use numbered files ADR-0001-short-title.md. Include date UTC, status (proposed/accepted/superseded), context, constraints, options, evidence, decision, consequences, compatibility/security/data impact, rollback, tests and owner approval when required. Never rewrite historical accepted decision silently; supersede it. Initial architecture is the proposed baseline in ARCHITECTURE.md; phase 00/01 must record formal decisions for database ownership, RADIUS migration, module trust boundary, credential storage, internal transport, portable runtime, billing semantics and dependency locks. No ADR may waive the owner's zero-feature-loss rule without explicit owner resolution.
