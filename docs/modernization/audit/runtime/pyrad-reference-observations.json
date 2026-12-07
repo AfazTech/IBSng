@@ -1,0 +1,84 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "scope": "Python 2.7 isolated synthetic packet-level only; not full core AAA for every method",
+  "passed": 19,
+  "total": 19,
+  "observations": [
+    {
+      "case": "pap_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "case": "pap_wrong_secret",
+      "status": "PASS"
+    },
+    {
+      "case": "chap_explicit_positive",
+      "status": "PASS"
+    },
+    {
+      "case": "chap_explicit_negative",
+      "status": "PASS"
+    },
+    {
+      "case": "chap_authenticator_positive",
+      "status": "PASS"
+    },
+    {
+      "case": "chap_authenticator_negative",
+      "status": "PASS"
+    },
+    {
+      "case": "chap_absent",
+      "status": "PASS"
+    },
+    {
+      "case": "mschap_v1_positive",
+      "status": "PASS"
+    },
+    {
+      "case": "mschap_v1_negative",
+      "status": "PASS"
+    },
+    {
+      "case": "mschap_v2_rfc2759",
+      "status": "PASS"
+    },
+    {
+      "case": "mschap_v2_wrong_password",
+      "status": "PASS"
+    },
+    {
+      "case": "mschap_v2_authenticator_response",
+      "status": "PASS"
+    },
+    {
+      "case": "mppe_v1_fields",
+      "status": "PASS"
+    },
+    {
+      "case": "mppe_v2_fields",
+      "status": "PASS"
+    },
+    {
+      "case": "digest_subattribute_decode",
+      "status": "PASS"
+    },
+    {
+      "case": "digest_positive",
+      "status": "PASS"
+    },
+    {
+      "case": "digest_negative",
+      "status": "PASS"
+    },
+    {
+      "case": "accounting_authenticator",
+      "status": "PASS"
+    },
+    {
+      "case": "accounting_wrong_secret",
+      "status": "PASS"
+    }
+  ]
+}

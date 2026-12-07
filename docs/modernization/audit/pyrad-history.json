@@ -1,0 +1,554 @@
+[
+  {
+    "tag": "0.6",
+    "sha": "68552227901d377b513884c70d9582da0329a270",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "src/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 32,
+        "matching_lines": 28,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "src/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 29,
+        "matching_lines": 29,
+        "exact_raw": false,
+        "exact_normalized": true
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "src/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 125,
+        "matching_lines": 122,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "src/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 54,
+        "matching_lines": 52,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "src/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 174,
+        "matching_lines": 165,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "src/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 61,
+        "matching_lines": 60,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "src/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 370,
+        "matching_lines": 342,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "src/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 219,
+        "matching_lines": 207,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "src/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 44,
+        "matching_lines": 41,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.892491,
+    "exact_raw": 0,
+    "exact_normalized": 1,
+    "notice_paths": []
+  },
+  {
+    "tag": "0.7",
+    "sha": "c50213b2d4213f3574c1a6b454e6887a529de340",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "src/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 32,
+        "matching_lines": 28,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "src/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 29,
+        "matching_lines": 29,
+        "exact_raw": false,
+        "exact_normalized": true
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "src/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 125,
+        "matching_lines": 122,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "src/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 54,
+        "matching_lines": 52,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "src/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 174,
+        "matching_lines": 162,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "src/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 61,
+        "matching_lines": 60,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "src/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 373,
+        "matching_lines": 338,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "src/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 241,
+        "matching_lines": 199,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "src/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 44,
+        "matching_lines": 41,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.870409,
+    "exact_raw": 0,
+    "exact_normalized": 1,
+    "notice_paths": []
+  },
+  {
+    "tag": "0.8",
+    "sha": "33902c5b3da1272a4f5930815f561b8068315ba3",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "src/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 32,
+        "matching_lines": 28,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "src/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 29,
+        "matching_lines": 29,
+        "exact_raw": false,
+        "exact_normalized": true
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "src/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 125,
+        "matching_lines": 124,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "src/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 54,
+        "matching_lines": 52,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "src/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 176,
+        "matching_lines": 164,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "src/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 61,
+        "matching_lines": 60,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "src/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 373,
+        "matching_lines": 338,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "src/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 241,
+        "matching_lines": 199,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "src/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 44,
+        "matching_lines": 41,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.873049,
+    "exact_raw": 0,
+    "exact_normalized": 1,
+    "notice_paths": []
+  },
+  {
+    "tag": "0.9",
+    "sha": "edd69b9014d7e5bbf9da203d7db9a26587756aa4",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "src/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 32,
+        "matching_lines": 28,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "src/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 29,
+        "matching_lines": 29,
+        "exact_raw": false,
+        "exact_normalized": true
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "src/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 125,
+        "matching_lines": 124,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "src/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 54,
+        "matching_lines": 52,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "src/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 176,
+        "matching_lines": 169,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "src/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 71,
+        "matching_lines": 50,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "src/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 374,
+        "matching_lines": 337,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "src/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 242,
+        "matching_lines": 197,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "src/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 44,
+        "matching_lines": 41,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.861939,
+    "exact_raw": 0,
+    "exact_normalized": 1,
+    "notice_paths": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "tag": "1.0",
+    "sha": "30beedc5c4e56a15f4025d25331515aa2a917234",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "pyrad/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 32,
+        "matching_lines": 28,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "pyrad/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 29,
+        "matching_lines": 29,
+        "exact_raw": false,
+        "exact_normalized": true
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "pyrad/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 129,
+        "matching_lines": 121,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "pyrad/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 56,
+        "matching_lines": 51,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "pyrad/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 195,
+        "matching_lines": 141,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "pyrad/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 71,
+        "matching_lines": 49,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "pyrad/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 379,
+        "matching_lines": 316,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "pyrad/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 202,
+        "matching_lines": 145,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "pyrad/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 45,
+        "matching_lines": 40,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.775063,
+    "exact_raw": 0,
+    "exact_normalized": 1,
+    "notice_paths": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "tag": "2.6.0",
+    "sha": "1f00009e0100c0a724e9dd63e117a87254887eaa",
+    "files": [
+      {
+        "file": "__init__.py",
+        "upstream_path": "pyrad/__init__.py",
+        "legacy_lines": 32,
+        "upstream_lines": 40,
+        "matching_lines": 12,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "bidict.py",
+        "upstream_path": "pyrad/bidict.py",
+        "legacy_lines": 29,
+        "upstream_lines": 65,
+        "matching_lines": 20,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "client.py",
+        "upstream_path": "pyrad/client.py",
+        "legacy_lines": 125,
+        "upstream_lines": 362,
+        "matching_lines": 41,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "curved.py",
+        "upstream_path": "pyrad/curved.py",
+        "legacy_lines": 54,
+        "upstream_lines": 194,
+        "matching_lines": 27,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "dictionary.py",
+        "upstream_path": "pyrad/dictionary.py",
+        "legacy_lines": 176,
+        "upstream_lines": 548,
+        "matching_lines": 45,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "host.py",
+        "upstream_path": "pyrad/host.py",
+        "legacy_lines": 61,
+        "upstream_lines": 107,
+        "matching_lines": 17,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "packet.py",
+        "upstream_path": "pyrad/packet.py",
+        "legacy_lines": 481,
+        "upstream_lines": 1203,
+        "matching_lines": 84,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "server.py",
+        "upstream_path": "pyrad/server.py",
+        "legacy_lines": 234,
+        "upstream_lines": 447,
+        "matching_lines": 42,
+        "exact_raw": false,
+        "exact_normalized": false
+      },
+      {
+        "file": "tools.py",
+        "upstream_path": "pyrad/tools.py",
+        "legacy_lines": 44,
+        "upstream_lines": 383,
+        "matching_lines": 18,
+        "exact_raw": false,
+        "exact_normalized": false
+      }
+    ],
+    "similarity": 0.133479,
+    "exact_raw": 0,
+    "exact_normalized": 0,
+    "notice_paths": [
+      "LICENSE.txt"
+    ]
+  }
+]
