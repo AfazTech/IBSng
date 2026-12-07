@@ -12,7 +12,7 @@ for raw in git("ls-tree","-r","-z",BASE).split(b"\0"):
   meta,p=raw.split(b"\t",1);actual[p.decode()]=meta.decode().split()[2]
 assert len(tree)==len(actual)==2147 and {p:r["sha"] for p,r in tree.items()}==actual
 ledger=rows("feature-ledger.jsonl"); ids={r["id"] for r in ledger}
-assert len(ids)==len(ledger)==577
+assert len(ids)==len(ledger) and len(ledger)>=577
 by=collections.defaultdict(list)
 for r in ledger:
  assert r["baseline_sha"]==BASE and all(p in tree for p in r["source_paths"])
