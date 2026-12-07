@@ -1,0 +1,51 @@
+{"line": 10, "name": "CHANGE GROUP", "path": "core/admin/perms/CHANGE_GROUP.py"}
+{"line": 10, "name": "CHARGE ACCESS", "path": "core/admin/perms/CHARGE_ACCESS.py"}
+{"line": 10, "name": "GROUP ACCESS", "path": "core/admin/perms/GROUP_ACCESS.py"}
+{"line": 10, "name": "LIMIT LOGIN ADDR", "path": "core/admin/perms/LIMIT_LOGIN_ADDR.py"}
+{"line": 10, "name": "LIMIT MAIL DOMAIN", "path": "core/admin/perms/LIMIT_MAIL_DOMAIN.py"}
+{"line": 6, "name": "GOD", "path": "core/admin/perms/GOD.py"}
+{"line": 7, "name": "ACCESS ALL CHARGES", "path": "core/admin/perms/ACCESS_ALL_CHARGES.py"}
+{"line": 7, "name": "ACCESS ALL GROUPS", "path": "core/admin/perms/ACCESS_ALL_GROUPS.py"}
+{"line": 7, "name": "ADD NEW ADMIN", "path": "core/admin/perms/ADD_NEW_ADMIN.py"}
+{"line": 7, "name": "ADD NEW GROUP", "path": "core/admin/perms/ADD_NEW_GROUP.py"}
+{"line": 7, "name": "ADD NEW USER", "path": "core/admin/perms/ADD_NEW_USER.py"}
+{"line": 7, "name": "CHANGE ADMIN DEPOSIT", "path": "core/admin/perms/CHANGE_ADMIN_DEPOSIT.py"}
+{"line": 7, "name": "CHANGE ADMIN INFO", "path": "core/admin/perms/CHANGE_ADMIN_INFO.py"}
+{"line": 7, "name": "CHANGE ADMIN PASSWORD", "path": "core/admin/perms/CHANGE_ADMIN_PASSWORD.py"}
+{"line": 7, "name": "CHANGE ADMIN PERMISSIONS", "path": "core/admin/perms/CHANGE_ADMIN_PERMISSIONS.py"}
+{"line": 7, "name": "CHANGE BANDWIDTH MANAGER", "path": "core/admin/perms/CHANGE_BANDWIDTH_MANAGER.py"}
+{"line": 7, "name": "CHANGE CHARGE", "path": "core/admin/perms/CHANGE_CHARGE.py"}
+{"line": 7, "name": "CHANGE IBS DEFINITIONS", "path": "core/admin/perms/CHANGE_IBS_DEFINITIONS.py"}
+{"line": 7, "name": "CHANGE IPPOOL", "path": "core/admin/perms/CHANGE_IPPOOL.py"}
+{"line": 7, "name": "CHANGE MAILBOX", "path": "core/admin/perms/CHANGE_MAILBOX.py"}
+{"line": 7, "name": "CHANGE NORMAL USER ATTRIBUTES", "path": "core/admin/perms/CHANGE_NORMAL_USER_ATTRS.py"}
+{"line": 7, "name": "CHANGE RAS", "path": "core/admin/perms/CHANGE_RAS.py"}
+{"line": 7, "name": "CHANGE USERS OWNER", "path": "core/admin/perms/CHANGE_USER_OWNER.py"}
+{"line": 7, "name": "CHANGE VOIP TARIFF", "path": "core/admin/perms/CHANGE_VOIP_TARIFF.py"}
+{"line": 7, "name": "CHANGE VOIP USER ATTRIBUTES", "path": "core/admin/perms/CHANGE_VOIP_USER_ATTRS.py"}
+{"line": 7, "name": "DELETE ADMIN", "path": "core/admin/perms/DELETE_ADMIN.py"}
+{"line": 7, "name": "DELETE REPORTS", "path": "core/admin/perms/DELETE_REPORTS.py"}
+{"line": 7, "name": "GET RAS INFORMATION", "path": "core/admin/perms/GET_RAS_INFORMATION.py"}
+{"line": 7, "name": "LIST IPPOOL", "path": "core/admin/perms/LIST_IPPOOL.py"}
+{"line": 7, "name": "LIST RAS", "path": "core/admin/perms/LIST_RAS.py"}
+{"line": 7, "name": "NO DEPOSIT LIMIT", "path": "core/admin/perms/NO_DEPOSIT_LIMIT.py"}
+{"line": 7, "name": "POST MESSAGES", "path": "core/admin/perms/POST_MESSAGES.py"}
+{"line": 7, "name": "SEE ADMIN INFO", "path": "core/admin/perms/SEE_ADMIN_INFO.py"}
+{"line": 7, "name": "SEE ADMIN PERMISSIONS", "path": "core/admin/perms/SEE_ADMIN_PERMISSIONS.py"}
+{"line": 7, "name": "SEE VOIP TARIFF", "path": "core/admin/perms/SEE_VOIP_TARIFF.py"}
+{"line": 7, "name": "VIEW MESSAGES", "path": "core/admin/perms/VIEW_MESSAGES.py"}
+{"line": 8, "name": "CHANGE USER ATTRIBUTES", "path": "core/admin/perms/CHANGE_USER_ATTRS.py"}
+{"line": 8, "name": "CHANGE USER CREDIT", "path": "core/admin/perms/CHANGE_USER_CREDIT.py"}
+{"line": 8, "name": "CLEAR USER", "path": "core/admin/perms/CLEAR_USER.py"}
+{"line": 8, "name": "DELETE USER", "path": "core/admin/perms/DELETE_USER.py"}
+{"line": 8, "name": "GET USER INFORMATION", "path": "core/admin/perms/GET_USER_INFORMATION.py"}
+{"line": 8, "name": "KILL USER", "path": "core/admin/perms/KILL_USER.py"}
+{"line": 8, "name": "SEE BW SNAPSHOTS", "path": "core/admin/perms/SEE_BW_SNAPSHOTS.py"}
+{"line": 8, "name": "SEE CONNECTION LOGS", "path": "core/admin/perms/SEE_CONNECTION_LOGS.py"}
+{"line": 8, "name": "SEE CREDIT CHANGES", "path": "core/admin/perms/SEE_CREDIT_CHANGES.py"}
+{"line": 8, "name": "SEE ONLINE SNAPSHOTS", "path": "core/admin/perms/SEE_ONLINE_SNAPSHOTS.py"}
+{"line": 8, "name": "SEE ONLINE USERS", "path": "core/admin/perms/SEE_ONLINE_USERS.py"}
+{"line": 8, "name": "SEE REALTIME SNAPSHOTS", "path": "core/admin/perms/SEE_REALTIME_SNAPSHOTS.py"}
+{"line": 8, "name": "SEE SAVED USERNAME PASSWORDS", "path": "core/admin/perms/SEE_SAVED_USER_PASS.py"}
+{"line": 8, "name": "SEE USER AUDIT LOGS", "path": "core/admin/perms/SEE_USER_AUDIT_LOGS.py"}
+{"line": 8, "name": "SEE WEB ANALYZER LOGS", "path": "core/admin/perms/SEE_WEB_ANALYZER_LOGS.py"}

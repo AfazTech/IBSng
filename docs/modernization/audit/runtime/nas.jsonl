@@ -1,0 +1,15 @@
+{"line": 10, "name": "Portslave", "path": "core/ras/rases/portslave.py"}
+{"line": 11, "name": "GnuGk", "path": "core/ras/rases/gnugk.py"}
+{"line": 11, "name": "PortMaster", "path": "core/ras/rases/portmaster.py"}
+{"line": 11, "name": "pppd", "path": "core/ras/rases/pppd.py"}
+{"line": 12, "name": "Mikrotik", "path": "core/ras/rases/mikrotik.py"}
+{"line": 13, "name": "BSAE", "path": "core/ras/rases/bsae.py"}
+{"line": 13, "name": "ChilliSpot", "path": "core/ras/rases/chilli_spot.py"}
+{"line": 13, "name": "CiscoVPDN", "path": "core/ras/rases/cisco_vpdn.py"}
+{"line": 13, "name": "Ser", "path": "core/ras/rases/ser.py"}
+{"line": 13, "name": "Total Control", "path": "core/ras/rases/total_control.py"}
+{"line": 14, "name": "MVTS", "path": "core/ras/rases/mvts.py"}
+{"line": 14, "name": "Quintum Tenor", "path": "core/ras/rases/tenor.py"}
+{"line": 15, "name": "Persistent Lan", "path": "core/ras/rases/plan.py"}
+{"line": 18, "name": "Cisco", "path": "core/ras/rases/cisco.py"}
+{"line": 236, "name": "Asterisk", "path": "core/ras/rases/asterisk.py"}

@@ -1,0 +1,85 @@
+{"handler": "abs exp date", "line": 83, "name": "abs_exp_date", "operation": "change", "path": "core/user/plugins/abs_exp.py"}
+{"handler": "abs exp date", "line": 83, "name": "abs_exp_date", "operation": "delete", "path": "core/user/plugins/abs_exp.py"}
+{"handler": "abs exp date", "line": 83, "name": "abs_exp_date", "operation": "parse", "path": "core/user/plugins/abs_exp.py"}
+{"handler": "assign_ip", "line": 105, "name": "assign_ip", "operation": "change", "path": "core/user/plugins/assign_ip.py"}
+{"handler": "assign_ip", "line": 105, "name": "assign_ip", "operation": "delete", "path": "core/user/plugins/assign_ip.py"}
+{"handler": "caller id", "line": 173, "name": "caller_id", "operation": "change", "path": "core/user/plugins/caller_id.py"}
+{"handler": "caller id", "line": 173, "name": "caller_id", "operation": "delete", "path": "core/user/plugins/caller_id.py"}
+{"handler": "caller id", "line": 173, "name": "caller_id", "operation": "parse", "path": "core/user/plugins/caller_id.py"}
+{"handler": "comment", "line": 31, "name": "comment", "operation": "change", "path": "core/user/plugins/comment.py"}
+{"handler": "comment", "line": 31, "name": "comment", "operation": "delete", "path": "core/user/plugins/comment.py"}
+{"handler": "email_address", "line": 192, "name": "email_address", "operation": "change", "path": "core/user/plugins/email_address.py"}
+{"handler": "email_address", "line": 192, "name": "email_address", "operation": "delete", "path": "core/user/plugins/email_address.py"}
+{"handler": "fast_dial", "line": 105, "name": "fast_dial", "operation": "change", "path": "core/user/plugins/fast_dial.py"}
+{"handler": "fast_dial", "line": 105, "name": "fast_dial", "operation": "delete", "path": "core/user/plugins/fast_dial.py"}
+{"handler": "fast_dial", "line": 105, "name": "fast_dial", "operation": "parse", "path": "core/user/plugins/fast_dial.py"}
+{"handler": "first_login", "line": 212, "name": "first_login", "operation": "delete", "path": "core/user/plugins/rel_exp.py"}
+{"handler": "first_login", "line": 212, "name": "first_login", "operation": "parse", "path": "core/user/plugins/rel_exp.py"}
+{"handler": "group name", "line": 48, "name": "group_name", "operation": "change", "path": "core/user/plugins/group.py"}
+{"handler": "idle_timeout", "line": 45, "name": "idle_timeout", "operation": "change", "path": "core/user/plugins/idle_timeout.py"}
+{"handler": "idle_timeout", "line": 45, "name": "idle_timeout", "operation": "delete", "path": "core/user/plugins/idle_timeout.py"}
+{"handler": "ippool", "line": 144, "name": "ippool", "operation": "change", "path": "core/user/plugins/ippool.py"}
+{"handler": "ippool", "line": 144, "name": "ippool", "operation": "delete", "path": "core/user/plugins/ippool.py"}
+{"handler": "ippool", "line": 144, "name": "ippool", "operation": "parse", "path": "core/user/plugins/ippool.py"}
+{"handler": "limit_caller_id", "line": 74, "name": "limit_caller_id", "operation": "change", "path": "core/user/plugins/limit_callerid.py"}
+{"handler": "limit_caller_id", "line": 74, "name": "limit_caller_id", "operation": "delete", "path": "core/user/plugins/limit_callerid.py"}
+{"handler": "limit_ip_station_ip_address", "line": 60, "name": "limit_station_ip", "operation": "change", "path": "core/user/plugins/limit_station_ip.py"}
+{"handler": "limit_ip_station_ip_address", "line": 60, "name": "limit_station_ip", "operation": "delete", "path": "core/user/plugins/limit_station_ip.py"}
+{"handler": "limit_mac_address", "line": 57, "name": "limit_mac", "operation": "change", "path": "core/user/plugins/limit_mac.py"}
+{"handler": "limit_mac_address", "line": 57, "name": "limit_mac", "operation": "delete", "path": "core/user/plugins/limit_mac.py"}
+{"handler": "lock", "line": 40, "name": "lock", "operation": "change", "path": "core/user/plugins/lock.py"}
+{"handler": "lock", "line": 40, "name": "lock", "operation": "delete", "path": "core/user/plugins/lock.py"}
+{"handler": "mail_quota", "line": 49, "name": "mail_quota", "operation": "change", "path": "core/user/plugins/mail_quota.py"}
+{"handler": "mail_quota", "line": 49, "name": "mail_quota", "operation": "delete", "path": "core/user/plugins/mail_quota.py"}
+{"handler": "multi login", "line": 62, "name": "multi_login", "operation": "change", "path": "core/user/plugins/multilogin.py"}
+{"handler": "multi login", "line": 62, "name": "multi_login", "operation": "delete", "path": "core/user/plugins/multilogin.py"}
+{"handler": "name", "line": 52, "name": "name", "operation": "change", "path": "core/user/plugins/comment.py"}
+{"handler": "name", "line": 52, "name": "name", "operation": "delete", "path": "core/user/plugins/comment.py"}
+{"handler": "normal charge", "line": 55, "name": "normal_charge", "operation": "change", "path": "core/user/plugins/normal_charge.py"}
+{"handler": "normal charge", "line": 55, "name": "normal_charge", "operation": "delete", "path": "core/user/plugins/normal_charge.py"}
+{"handler": "normal charge", "line": 55, "name": "normal_charge", "operation": "parse", "path": "core/user/plugins/normal_charge.py"}
+{"handler": "normal user", "line": 249, "name": "normal_generate_password", "operation": "change", "path": "core/user/plugins/normal_user.py"}
+{"handler": "normal user", "line": 249, "name": "normal_generate_password_len", "operation": "change", "path": "core/user/plugins/normal_user.py"}
+{"handler": "normal user", "line": 249, "name": "normal_password", "operation": "change", "path": "core/user/plugins/normal_user.py"}
+{"handler": "normal user", "line": 249, "name": "normal_save_usernames", "operation": "change", "path": "core/user/plugins/normal_user.py"}
+{"handler": "normal user", "line": 249, "name": "normal_username", "operation": "change", "path": "core/user/plugins/normal_user.py"}
+{"handler": "normal user", "line": 249, "name": "normal_username", "operation": "delete", "path": "core/user/plugins/normal_user.py"}
+{"handler": "owner name", "line": 58, "name": "owner_name", "operation": "change", "path": "core/user/plugins/owner.py"}
+{"handler": "phone", "line": 72, "name": "phone", "operation": "change", "path": "core/user/plugins/comment.py"}
+{"handler": "phone", "line": 72, "name": "phone", "operation": "delete", "path": "core/user/plugins/comment.py"}
+{"handler": "plan user", "line": 312, "name": "persistent_lan_mac", "operation": "change", "path": "core/user/plugins/plan_user.py"}
+{"handler": "plan user", "line": 312, "name": "persistent_lan_mac", "operation": "delete", "path": "core/user/plugins/plan_user.py"}
+{"handler": "plan user", "line": 312, "name": "persistent_lan_ras_id", "operation": "parse", "path": "core/user/plugins/plan_user.py"}
+{"handler": "radius_attrs", "line": 62, "name": "radius_attrs", "operation": "change", "path": "core/user/plugins/radius_attrs.py"}
+{"handler": "radius_attrs", "line": 62, "name": "radius_attrs", "operation": "delete", "path": "core/user/plugins/radius_attrs.py"}
+{"handler": "radius_attrs", "line": 62, "name": "radius_attrs", "operation": "parse", "path": "core/user/plugins/radius_attrs.py"}
+{"handler": "rel exp date", "line": 203, "name": "rel_exp_date", "operation": "change", "path": "core/user/plugins/rel_exp.py"}
+{"handler": "rel exp date", "line": 203, "name": "rel_exp_date", "operation": "delete", "path": "core/user/plugins/rel_exp.py"}
+{"handler": "rel exp date", "line": 203, "name": "rel_exp_date", "operation": "parse", "path": "core/user/plugins/rel_exp.py"}
+{"handler": "save_bw_usage", "line": 25, "name": "save_bw_usage", "operation": "change", "path": "core/user/plugins/save_bw_usage.py"}
+{"handler": "save_bw_usage", "line": 25, "name": "save_bw_usage", "operation": "delete", "path": "core/user/plugins/save_bw_usage.py"}
+{"handler": "session_timeout", "line": 44, "name": "session_timeout", "operation": "change", "path": "core/user/plugins/session_timeout.py"}
+{"handler": "session_timeout", "line": 44, "name": "session_timeout", "operation": "delete", "path": "core/user/plugins/session_timeout.py"}
+{"handler": "time_periodic_accounting_daily", "line": 554, "name": "time_periodic_accounting_daily", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "time_periodic_accounting_daily", "line": 554, "name": "time_periodic_accounting_daily", "operation": "delete", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "time_periodic_accounting_daily_usage", "line": 574, "name": "time_periodic_accounting_daily_usage", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "time_periodic_accounting_monthly", "line": 544, "name": "time_periodic_accounting_monthly", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "time_periodic_accounting_monthly", "line": 544, "name": "time_periodic_accounting_monthly", "operation": "delete", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "time_periodic_accounting_monthly_usage", "line": 564, "name": "time_periodic_accounting_monthly_usage", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_daily", "line": 559, "name": "traffic_periodic_accounting_daily", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_daily", "line": 559, "name": "traffic_periodic_accounting_daily", "operation": "delete", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_daily_usage", "line": 579, "name": "traffic_periodic_accounting_daily_usage", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_monthly", "line": 549, "name": "traffic_periodic_accounting_monthly", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_monthly", "line": 549, "name": "traffic_periodic_accounting_monthly", "operation": "delete", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "traffic_periodic_accounting_monthly_usage", "line": 569, "name": "traffic_periodic_accounting_monthly_usage", "operation": "change", "path": "core/user/plugins/periodic_accounting.py"}
+{"handler": "voip charge", "line": 54, "name": "voip_charge", "operation": "change", "path": "core/user/plugins/voip_charge.py"}
+{"handler": "voip charge", "line": 54, "name": "voip_charge", "operation": "delete", "path": "core/user/plugins/voip_charge.py"}
+{"handler": "voip charge", "line": 54, "name": "voip_charge", "operation": "parse", "path": "core/user/plugins/voip_charge.py"}
+{"handler": "voip user", "line": 276, "name": "voip_generate_password", "operation": "change", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip user", "line": 276, "name": "voip_generate_password_len", "operation": "change", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip user", "line": 276, "name": "voip_password", "operation": "change", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip user", "line": 276, "name": "voip_save_usernames", "operation": "change", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip user", "line": 276, "name": "voip_username", "operation": "change", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip user", "line": 276, "name": "voip_username", "operation": "delete", "path": "core/user/plugins/voip_user.py"}
+{"handler": "voip_preferred_language", "line": 28, "name": "voip_preferred_language", "operation": "change", "path": "core/user/plugins/voip_preferred_language.py"}
+{"handler": "voip_preferred_language", "line": 28, "name": "voip_preferred_language", "operation": "delete", "path": "core/user/plugins/voip_preferred_language.py"}
