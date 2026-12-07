@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No mo
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows total: 511; DISCOVERED 502; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows total: 574; DISCOVERED 556; CHARACTERIZED 18 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -74,6 +74,12 @@ Total baseline features UNKNOWN. Ledger rows total: 511; DISCOVERED 502; CHARACT
 - 19/19 live checks including 200/200 bounded concurrent PAP Reject at 100/s, p95 3.742 ms, zero errors, exact credit reconciliation.
 - 454 Python files parsed, 4,464 symbols, 166 RPC bodies linked to ledger, 78 NAS options, 577 UI source contracts, 148 wrappers, 130 addon files, 19 SQL files, 80 license anchors. Added 139 named obligations; ledger 511. [Checkpoint](audit/P00-009.md), [training review](audit/TRAINING-REVIEW.md), [license inventory](audit/LICENSE-INVENTORY.md).
 - P00 still IN_PROGRESS: visual document review, semantic completeness/independent review, unresolved component provenance and historical PyRad patch semantics. No feature or gate waived.
+
+## Checkpoint P00-010 — independent structural review and historical protocol audit
+- Independent structural validator PASS on 86e20f9, all 2147 baseline anchors, 511 prior ledger IDs, 166 runtime RPC, 454 Python files and 4464 declaration lines.
+- Historical upstream PyRad 0.6 is closest sampled tag (normalized similarity 89.2491%); BSD notice identified; detailed nine-module source comparison recorded. 19/19 isolated legacy credential/packet checks passed including RFC 2759, Digest and MPPE field shape.
+- Repaired lab copy of manual rendered all 80 pages and contact sheets visually reviewed; targeted pages 32/68, actual Internet/VoIP import source and report option/column anchors traced. Added 63 named obligations; ledger 574. [Checkpoint](audit/P00-010.md), [fixtures](audit/runtime/pyrad-reference-observations.json), [history](audit/pyrad-history.json).
+- P00 still IN_PROGRESS: remaining comprehensive semantic completeness review and component/downstream rights disposition. No criterion waived or modern parity promotion.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:

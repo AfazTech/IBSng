@@ -15,7 +15,7 @@ Reviewed source notices at pinned 3a3d56c8f2b619b12901ca5d71a93899a14a0ccf. Sour
 | DHTML Calendar 0.9.6 | interface/IBSng/js/calendar/calendar.js | LGPL notice; exact version terms to verify; replace |
 | Jalali JS conversion | interface/IBSng/js/calendar/jalali.js | LGPL-2.1-or-later notice |
 | JDate | interface/IBSng/js/calendar/jdate.js | ParsPooyesh copyright notice; no explicit license in inspected header; do not reuse without verification |
-| Vendored PyRad | radius_server/pyrad headers, upstream 2.6.0 pinned candidate | legacy modification provenance unresolved, upstream BSD-3-Clause; implement reviewed compatibility adapters rather than unreviewed copying |
+| Vendored PyRad | Historical upstream 0.6 README.txt and setup.py, comparison in pyrad-history.json; 2.6.0 target candidate | 0.6 BSD three-condition notice identified; downstream modifications still unresolved. Retain appropriate notices and implement reviewed compatibility adapters rather than unreviewed copying |
 | Other bundled files, fonts/images/docs | 80 candidate source anchors in semantic/license-anchors-00.jsonl and full baseline manifest | component-specific rights review remains, no blanket authorization |
 
 Inventory is not legal clearance or SBOM of the future build. Preserve functionality regardless of dependency replacement; unresolved provenance blocks reuse/distribution of that component. No vendored code was newly imported into the modern application. 
