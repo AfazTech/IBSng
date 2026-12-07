@@ -1,0 +1,22 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "python_files": 454,
+  "python_symbols": 4464,
+  "rpc_bodies": 166,
+  "settings_references": 213,
+  "nas_options": 78,
+  "parse_failures": 0,
+  "ui_files": 577,
+  "ui_control_occurrences": 1089,
+  "php_rpc_wrappers": 148,
+  "unmatched_wrapper_rpc": [],
+  "addons": 18,
+  "addon_files": 130,
+  "sql_files": 19,
+  "sql_operations": 270,
+  "license_candidates": 80,
+  "training_pages": 80,
+  "training_extracted_characters": 61671,
+  "training_empty_text_pages": 1,
+  "scope": "Static source contract extraction and PDF text; not full semantic review."
+}

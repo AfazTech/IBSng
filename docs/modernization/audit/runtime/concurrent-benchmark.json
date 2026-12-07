@@ -1,0 +1,31 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "runtime": "Debian 11, Python 2.7.18, PostgreSQL 13.16, PyGreSQL 5.1.2, documented lab-only shims",
+  "scope": "Synthetic loopback, 5 workers, 200 offered at 100/s; short bounded PAP Reject load after successful integration reconciliation",
+  "exit_code": 0,
+  "assertions_passed": 19,
+  "assertions_failed": 0,
+  "observations": {
+    "sent": 200,
+    "received": 200,
+    "errors": 0,
+    "offered_rps": 100,
+    "successful_rps": 100.277,
+    "workers": 5,
+    "elapsed_s": 1.994,
+    "p50_ms": 3.223,
+    "p95_ms": 3.742,
+    "p99_ms": 4.361,
+    "cpu_seconds": 0.381,
+    "rss_kib": 32464,
+    "errors_by_type": [],
+    "credit_before": 1000,
+    "credit_after": 998.5,
+    "successful_credit": 1.5,
+    "successful_logs": 1
+  },
+  "limitations": [
+    "CPU and RSS include in-process load generator; PostgreSQL process metrics not sampled.",
+    "No cold/soak/full saturation claim. No new runtime or production SLO certification."
+  ]
+}
