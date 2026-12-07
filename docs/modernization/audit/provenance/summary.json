@@ -1,0 +1,26 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "total": 2147,
+  "original_matches": 2135,
+  "modified": 5,
+  "downstream_only": 7,
+  "component_groups": {
+    "downstream-change": 9,
+    "original-distribution-other": 1051,
+    "pexpect": 7,
+    "generated-bytecode": 705,
+    "historical-archive": 1,
+    "ipy": 1,
+    "mschap-crypto": 9,
+    "pysnmp": 8,
+    "media-assets": 208,
+    "calendar-and-jalali": 7,
+    "jpgraph": 55,
+    "smarty": 71,
+    "php-xmlrpc": 1,
+    "radius-dictionaries": 4,
+    "pyrad-legacy": 9,
+    "downstream-manual": 1
+  },
+  "scope": "Derived path-level reuse disposition from original archive comparison and pinned path manifest. Not a legal license grant. No unresolved component is approved for reuse."
+}

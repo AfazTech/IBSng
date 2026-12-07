@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No mo
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows total: 574; DISCOVERED 556; CHARACTERIZED 18 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows total: 577; DISCOVERED 559; CHARACTERIZED 18 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -85,6 +85,12 @@ Total baseline features UNKNOWN. Ledger rows total: 574; DISCOVERED 556; CHARACT
 - 2736 stable source-linked obligations across runtime, UI, addon, migration and configuration catalogs are now independently addressable, with owners, phase, acceptance rule and related LEG IDs where available. [Register](audit/obligations/README.md), [summary](audit/obligations/summary.json).
 - 2232 subordinate obligations have no direct named feature link; these are explicitly tracked, not verified or excluded. Catalog extraction is not full semantic review. Dictionary/error/translation and complete path mapping remain separate sources. Feature ledger remains 574 (18 CHARACTERIZED, 556 DISCOVERED).
 - P00 remains IN_PROGRESS; no modern implementation or gate waiver.
+
+## Checkpoint P00-012 — bytecode, UI graph, reuse disposition
+- 705/705 Python 2.4 bytecode parsed without execution; 10 symbol-drift files, 682 exact declaration anchors, 30/30 comparable archived members identical. Exact recompile blocked by missing C++ compiler. [Evidence](audit/bytecode/summary.json).
+- UI graph: 509 include and 498 template links, 140 distinct RPCs, 258 candidate control/parameter matches. Dynamic locales and missing RAS delete error template traced; full graph transfer blocked by CONNECTION_BUSY. [Observed summary](audit/ui-graph/summary.json).
+- All 2147 baseline paths classified for conservative reuse disposition; no unresolved component approved for copying. [Provenance disposition](audit/provenance/README.md).
+- Ledger 577 (559 DISCOVERED, 18 CHARACTERIZED). [Checkpoint](audit/P00-012.md). P00 still IN_PROGRESS, no phase/gate waiver.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:

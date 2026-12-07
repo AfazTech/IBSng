@@ -19,3 +19,6 @@ Reviewed source notices at pinned 3a3d56c8f2b619b12901ca5d71a93899a14a0ccf. Sour
 | Other bundled files, fonts/images/docs | 80 candidate source anchors in semantic/license-anchors-00.jsonl and full baseline manifest | component-specific rights review remains, no blanket authorization |
 
 Inventory is not legal clearance or SBOM of the future build. Preserve functionality regardless of dependency replacement; unresolved provenance blocks reuse/distribution of that component. No vendored code was newly imported into the modern application. 
+
+## Per-path disposition (P00-012)
+See [provenance register](provenance/README.md): all 2147 tracked files assigned conservative reuse policies. No unresolved license is treated as permission; retained functionality is mandatory. Exact rights and modern dependency SBOM remain qualification gates.

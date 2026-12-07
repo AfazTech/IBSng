@@ -1,0 +1,15 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "input_commit": "4968273aaff9127c141b757dd86a3d80ffeed56e",
+  "ui_sources": 577,
+  "include_edges": 509,
+  "template_edges": 498,
+  "literal_rpc_links": 177,
+  "wrapper_include_links": 172,
+  "distinct_linked_rpc": 140,
+  "controls": 1089,
+  "control_parameter_matches": 258,
+  "control_ledger_candidates": 248,
+  "unresolved_refs": 20,
+  "scope": "Observed output of Netherlands lab p00-review/ui_graph.py. Exact literal graph and candidate parameter name matches. No full control-to-action semantics or authorization proof. Summary transcribed because SFTP returned CONNECTION_BUSY."
+}
