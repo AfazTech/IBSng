@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "independent structural and source-line second pass; not exhaustive semantic verification",
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "head": "53b4682a75a02e6faedab24af33cfd6934abb552",
+  "paths": 2147,
+  "ledger": 607,
+  "rpc": 166,
+  "python_files": 454,
+  "python_symbols": 4464,
+  "ui": 577,
+  "wrappers": 148,
+  "addons": 130,
+  "sql": 19,
+  "nas_options": 78,
+  "benchmark_assertions": 19,
+  "states": {
+    "DISCOVERED": 578,
+    "CHARACTERIZED": 29
+  }
+}

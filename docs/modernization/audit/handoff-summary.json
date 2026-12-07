@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "handoff.jsonl": "eab568e5fb3097a468664f74b2d9e45dbd17bec20ea9ab67b86ebdf0062d5036",
+    "rpc-security-handoff.jsonl": "5e07a254b830fb1f70736751f019b60f533616d0901005cf3914ec2a619c98c0",
+    "schema-handoff.json": "863ce085bd79aca243c448c7e3b5fe99337457a3a7e8b6cf156183fa1bea7dfb"
+  },
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "handoff_records": 12092,
+  "history_contracts": 6,
+  "input_commit": "53b4682a75a02e6faedab24af33cfd6934abb552",
+  "named_features": 607,
+  "paths": 2147,
+  "phase_assignments": {
+    "P01": 890,
+    "P02": 21,
+    "P03": 715,
+    "P04": 3221,
+    "P05": 3050,
+    "P06": 1511,
+    "P07": 5442,
+    "P08": 2640,
+    "P10": 80
+  },
+  "prior_contracts": 2736,
+  "rpc_security": {
+    "direct_permission_markers": 118,
+    "requires_delegation_trace": 48,
+    "total": 166
+  },
+  "schema": {
+    "columns": 236,
+    "constraints": 98,
+    "functions": 17,
+    "indexes": 76,
+    "tables": 51
+  },
+  "scope": "Inventory and handoff verified; not semantic equivalence, release readiness or total feature count.",
+  "source_anchors": 6596,
+  "states": {
+    "CHARACTERIZED": 29,
+    "DISCOVERED": 578
+  }
+}

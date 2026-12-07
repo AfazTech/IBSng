@@ -1,0 +1,18 @@
+{
+  "artifact_hashes": 3,
+  "kinds": {
+    "dictionary": 1752,
+    "historical": 6,
+    "message-key": 358,
+    "named": 607,
+    "path": 2147,
+    "php-config": 15,
+    "prior": 2736,
+    "python-symbol": 4464,
+    "template-config": 7
+  },
+  "records": 12092,
+  "reproducible": true,
+  "status": "PASS",
+  "tested_commit": "53b4682a75a02e6faedab24af33cfd6934abb552"
+}

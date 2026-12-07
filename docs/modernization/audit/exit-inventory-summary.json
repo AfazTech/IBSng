@@ -8,8 +8,8 @@
     "template-config": 7
   },
   "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
-  "input_commit": "245441f07a460cd8c8bb365d7a298456555280b0",
-  "named_features": 577,
+  "input_commit": "53b4682a75a02e6faedab24af33cfd6934abb552",
+  "named_features": 607,
   "paths": 2147,
   "prior_contracts": 2736,
   "scope": "Structural completeness of explicitly enumerated source anchors, not behavioral parity or proof of untracked-feature absence.",
