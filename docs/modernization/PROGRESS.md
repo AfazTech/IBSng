@@ -81,6 +81,11 @@ Total baseline features UNKNOWN. Ledger rows total: 574; DISCOVERED 556; CHARACT
 - Repaired lab copy of manual rendered all 80 pages and contact sheets visually reviewed; targeted pages 32/68, actual Internet/VoIP import source and report option/column anchors traced. Added 63 named obligations; ledger 574. [Checkpoint](audit/P00-010.md), [fixtures](audit/runtime/pyrad-reference-observations.json), [history](audit/pyrad-history.json).
 - P00 still IN_PROGRESS: remaining comprehensive semantic completeness review and component/downstream rights disposition. No criterion waived or modern parity promotion.
 
+## Checkpoint P00-011 — subordinate contract register
+- 2736 stable source-linked obligations across runtime, UI, addon, migration and configuration catalogs are now independently addressable, with owners, phase, acceptance rule and related LEG IDs where available. [Register](audit/obligations/README.md), [summary](audit/obligations/summary.json).
+- 2232 subordinate obligations have no direct named feature link; these are explicitly tracked, not verified or excluded. Catalog extraction is not full semantic review. Dictionary/error/translation and complete path mapping remain separate sources. Feature ledger remains 574 (18 CHARACTERIZED, 556 DISCOVERED).
+- P00 remains IN_PROGRESS; no modern implementation or gate waiver.
+
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
 - Source and target paths, feature IDs:
