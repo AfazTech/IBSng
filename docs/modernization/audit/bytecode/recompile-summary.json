@@ -1,0 +1,11 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "compared": 705,
+  "compiler": "Python 2.4.6 / GCC 10.2.1",
+  "different": 27,
+  "different_named_code_objects": 26,
+  "input_commit": "21c765afc385fa211fe63c271698be5cbd70ae3c",
+  "optimized_double_matches": 194,
+  "same": 678,
+  "scope": "Compare code bytes, constants, flags, stacksize, arguments, names and nested code; ignore filename and line table. Compiler patchlevel, optimization, or stale source can cause differences; no behavioral equivalence inferred from a mismatch."
+}
