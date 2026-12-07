@@ -1,0 +1,16 @@
+{
+  "archive_comparable": 30,
+  "archive_identical": 30,
+  "archive_metadata": 24,
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "bytecode": 705,
+  "exact_function_line_anchors": 682,
+  "input_commit": "4968273aaff9127c141b757dd86a3d80ffeed56e",
+  "pairs": 352,
+  "pairs_same_fingerprint": 149,
+  "parse_failures": 0,
+  "parsed": 705,
+  "scope": "Static xdis code-object inspection; function symbols and line anchors are not semantic equivalence. No legacy bytecode executed. Differences between optimized/unoptimized variants can be expected.",
+  "source_missing": 0,
+  "symbol_drift": 10
+}
