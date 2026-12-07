@@ -92,6 +92,11 @@ Total baseline features UNKNOWN. Ledger rows total: 577; DISCOVERED 559; CHARACT
 - All 2147 baseline paths classified for conservative reuse disposition; no unresolved component approved for copying. [Provenance disposition](audit/provenance/README.md).
 - Ledger 577 (559 DISCOVERED, 18 CHARACTERIZED). [Checkpoint](audit/P00-012.md). P00 still IN_PROGRESS, no phase/gate waiver.
 
+## Checkpoint P00-013 — toolchain installed; exact comparison executed
+- Installed g++ 10.2.1 in isolated chroot only; built Python 2.4.6 with non-root/network namespace. 353 normal + 352 -O + 352 -OO compilations succeeded. Final 678/705 normalized code fingerprints match; 27 mismatches in 18 source files remain for semantic review. [Results](audit/bytecode/recompile-summary.json).
+- Prior UI transfer blocker resolved: all 577 source and 1089 parameter records committed, 20 unresolved static refs retained. [Graph](audit/ui-graph/).
+- [Checkpoint](audit/P00-013.md). P00 IN_PROGRESS; remaining mismatch semantics, full feature mapping and rights review. No modern parity or phase gate waiver.
+
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
 - Source and target paths, feature IDs:
