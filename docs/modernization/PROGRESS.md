@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No mo
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows total: 372; DISCOVERED 363; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows total: 511; DISCOVERED 502; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -69,6 +69,11 @@ Total baseline features UNKNOWN. Ledger rows total: 372; DISCOVERED 363; CHARACT
 - Credit 1000.00 -> 998.50, charge 1.50 for 3072 bytes. 50 sequential Reject requests p95 3.949 ms (repeat p95 5.078 ms); not concurrent throughput.
 - All 793 initialized runtime registry/schema entries mapped to proposed owner module, all 166 RPC and 51 permission entries linked to existing ledger IDs. 13 existing ledger rows now carry partial runtime evidence; count 372 unchanged. [Evidence](audit/P00-008.md), [runtime catalogs](audit/runtime/), [crosswalk](audit/runtime/coverage-crosswalk.jsonl).
 - Phase still IN_PROGRESS: remaining semantic audit, third-party provenance, broader benchmark and independent review. No modern parity or release claim.
+
+## Checkpoint P00-009 — concurrent baseline and source contracts
+- 19/19 live checks including 200/200 bounded concurrent PAP Reject at 100/s, p95 3.742 ms, zero errors, exact credit reconciliation.
+- 454 Python files parsed, 4,464 symbols, 166 RPC bodies linked to ledger, 78 NAS options, 577 UI source contracts, 148 wrappers, 130 addon files, 19 SQL files, 80 license anchors. Added 139 named obligations; ledger 511. [Checkpoint](audit/P00-009.md), [training review](audit/TRAINING-REVIEW.md), [license inventory](audit/LICENSE-INVENTORY.md).
+- P00 still IN_PROGRESS: visual document review, semantic completeness/independent review, unresolved component provenance and historical PyRad patch semantics. No feature or gate waived.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
