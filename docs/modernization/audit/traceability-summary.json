@@ -1,0 +1,36 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "contract_count": 2378,
+  "contracts": {
+    "attributes": 85,
+    "columns": 236,
+    "constraints": 98,
+    "functions": 17,
+    "indexes": 76,
+    "nas": 15,
+    "permission": 51,
+    "rpc": 166,
+    "setting": 25,
+    "ui-html": 556,
+    "ui-smarty": 539,
+    "ui-source": 490,
+    "user_plugins": 24
+  },
+  "ledger": 372,
+  "paths": 2147,
+  "semantic_review_complete": false,
+  "unmapped_permission": 0,
+  "unmapped_rpc": 0,
+  "review_pending": {
+    "linked-ledger": 217,
+    "SEMANTIC_REVIEW_REQUIRED": 149,
+    "MIGRATION_SEMANTICS_REQUIRED": 427,
+    "WORKFLOW_REVIEW_REQUIRED": 1585
+  },
+  "path_review_pending": {
+    "SEMANTIC_REVIEW_REQUIRED": 1232,
+    "CLASSIFICATION_REVIEW_REQUIRED": 915
+  },
+  "structural_check": "PASS",
+  "source": "Netherlands lab traceability output; summary transcribed after SFTP connection failure"
+}
