@@ -1,11 +1,11 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: P00 REVIEW; consolidated baseline evidence and gate assessment. No modern runtime implemented.
+Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 READY, NOT_STARTED. No modern runtime implemented. Exhaustive semantic review remains a mandatory pre-replacement and P11 gate.
 
 | Phase | State |
 |---|---|
-| P00 Audit | REVIEW |
+| P00 Audit | DONE |
 | P01 Foundation | NOT_STARTED |
 | P02 Module kernel | NOT_STARTED |
 | P03 Persistence | NOT_STARTED |
@@ -101,6 +101,11 @@ Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACT
 - Instruction-level review of all 27 bytecode mismatches; 19/19 additional executable policy/pool/snapshot fixtures passed. Ledger 607, 29 CHARACTERIZED.
 - Validated all 2147 pinned paths, existing 2736 subordinate contracts, and 6596 additional source anchors. Historical workflow obligations and 20 static UI reference dispositions recorded. [Exit review](audit/P00-014.md).
 - P00 REVIEW, not DONE under strict semantic completeness and review criteria. No gate waived. P01 NOT_STARTED.
+
+## P00 final exit — DONE (audit scope)
+- Final run on 53b4682: all 2147 paths, 607 named IDs, 2736 prior obligations and 6596 source anchors validated again; reproducible 12092-record phase handoff, 51-table schema map and 166-RPC security map generated. Second-pass PASS and repeat output hash checks PASS.
+- [P00 exit](audit/P00-EXIT.md), [handoff](audit/HANDOFF.md), [ADR-0002](adr/ADR-0002-p00-audit-handoff.md). Strict prior exhaustive semantic completeness not certified; explicitly assigned review before each affected replacement and final independent P11 reconciliation. No status promotion, scope deletion, or release waiver.
+- Next: P01.1 lock supported dependency versions and establish reproducible build foundation. P01 is unblocked but NOT_STARTED until code/test evidence exists.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:

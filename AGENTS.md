@@ -9,6 +9,9 @@ Scope: entire modernization branch. Read [architecture](docs/modernization/ARCHI
 - Never commit secrets, real subscriber data, live captures, generated caches/bytecode or test databases. Use synthetic fixtures; never run legacy installer or unknown plugins on a real host. No default administrator credentials, chmod 777, blanket firewall changes, SELinux disablement or DNS modification.
 - Do not silently relax requirements or substitute mock-only behavior, empty stubs, TODOs, skipped tests or scaffolding for delivered features. No claims of passing tests that were not executed.
 
+## P00 handoff rule
+P00 baseline audit is closed under [ADR-0002](docs/modernization/adr/ADR-0002-p00-audit-handoff.md). Before any phase work, use [handoff](docs/modernization/audit/HANDOFF.md) to identify its source/contract obligations. Before replacing legacy behavior, characterize and resolve each affected obligation, including unlinked anchors and all newly discovered features; record concrete evidence, permissions and tests. Foundation work independent of unrelated domain review can begin. P11 independently reconciles all original/extended IDs and proves completeness; no feature, security or release gate waived.
+
 ## Agent execution loop
 1. Fetch current modernization head; check status and existing work; read PROGRESS and choose first unblocked task (unless owner directs otherwise). Respect other agents' changes. Record task ID, scope, prerequisites, risks and acceptance criteria.
 2. Read actual legacy paths and modern code; update feature ledger with atomic IDs and characterization tests before replacement. Verify upstream versions, support, licenses and security notices. Record architecture decision (ADR) for contract, storage, protocol, financial, dependency or compatibility changes.

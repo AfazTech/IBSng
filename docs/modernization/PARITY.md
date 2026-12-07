@@ -4,6 +4,9 @@ The owner requires NO feature loss, even a tiny option. Additions allowed. This 
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf. Phase 00 must recursively inventory source, templates, menus, help, config, SQL, installers, scripts, addons, dictionaries, XML-RPC methods, errors, translations, permissions, implicit defaults and runtime behavior; inspect training.pdf and legacy docs; compare actual source rather than assume this list is exhaustive. Track unreachable/obsolete/unsupported features as features until owner resolves evidence; no blanket exclusion. Inventory license/provenance too.
 
+## Audit handoff and timing
+P00 baseline audit is closed with a frozen, reproducible [handoff](audit/HANDOFF.md). The exhaustive semantic completeness criterion is not declared proven at P00; it is enforced before replacement of each affected source/feature in its responsible phase, and independently across the complete inventory in P11. Every source path, subordinate anchor and historical obligation remains tracked, including candidates without a named feature link. No unknown or unresolved feature is excused by the phase closure. The release invariant below is unchanged.
+
 ## Ledger schema
 Maintain machine-readable docs/modernization/feature-ledger.jsonl (one atomic feature per row) and generate human summary. Required fields: id, parent/category, title, source_paths, baseline_sha, user_visible_behavior, inputs/defaults, outputs/errors, permission, dependencies, data_semantics, edge_cases, legacy_evidence, target_module, target_contract, tests, status, evidence, blocker. Stable IDs never recycled. Statuses DISCOVERED -> CHARACTERIZED -> IMPLEMENTED -> VERIFIED; BLOCKED when missing evidence/environment. A feature may span multiple tests; parent VERIFIED only if all children verified. Require review of inventory completeness; no feature counted by filename alone.
 
