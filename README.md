@@ -48,4 +48,4 @@ Congratulations! You have successfully installed the IBSNG Radius Server using t
 
 ## License
 
-This project is licensed under the MIT License. Refer to the [LICENSE](LICENSE) file for more information.
+The original IBSng A1.24 distribution includes the GNU General Public License, version 2. See [the restored original COPYING file](docs/COPYING) and [provenance review](docs/modernization/audit/PROVENANCE.md). The earlier MIT statement is not supported by the upstream distribution. Separate third-party components retain their own license terms; rights and provenance of downstream changes must be reviewed before redistribution.
