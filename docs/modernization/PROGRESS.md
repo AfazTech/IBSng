@@ -1,11 +1,11 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: planning documents authored; no modern runtime, SDK, CI, migration or test suite implemented or executed. No parity claims. Audit is preliminary (root, core/plugins, core/db, core/ras, addons, interface/IBSng, radius_server/pyrad inspected); full recursive inventory pending.
+Status: P00.1 IN_PROGRESS; first source-backed feature ledger and checkpoint recorded. No modern runtime, SDK, CI, migration or application tests implemented/executed.
 
 | Phase | State |
 |---|---|
-| P00 Audit | NOT_STARTED |
+| P00 Audit | IN_PROGRESS |
 | P01 Foundation | NOT_STARTED |
 | P02 Module kernel | NOT_STARTED |
 | P03 Persistence | NOT_STARTED |
@@ -19,7 +19,15 @@ Status: planning documents authored; no modern runtime, SDK, CI, migration or te
 | P11 Hardening | NOT_STARTED |
 | P12 Release | NOT_STARTED |
 
-Feature counts: UNKNOWN (not inventoried). Verified count: 0. No test execution evidence. Next task: P00.1 recursively enumerate baseline, create feature-ledger.jsonl per PARITY.md, identify every small feature, record source anchors and inventory review. Follow with characterization fixtures. Do not create a replacement application until baseline audit exit is satisfied. Known open decisions: exact dependency lock, legacy licensing/provenance, hardware availability, benchmark target, credential method inventory. No claim these are resolved.
+## Feature counts
+Total baseline features UNKNOWN. Ledger rows discovered: 79; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+
+## Checkpoint P00.1-001
+- Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
+- Evidence: [checkpoint report](audit/P00.1-001.md), [feature ledger](feature-ledger.jsonl). JSONL parse, required fields, unique IDs, baseline/state checks passed in JS. No functional tests run. Commit contains only audit documentation.
+- Gates: 1 partial; 2 document structure checked, runtime NOT_RUN; 3–6 NOT_RUN; 7 partial; 8 review pending.
+- Blocker/limitation: local Git checkout unavailable due to DNS resolution; connector reads available. Full recursive inventory and reference runtime pending. Exact dependency lock, licensing/provenance, hardware availability, benchmark target and credential method inventory unresolved.
+- Next: P00.1 continue with full recursive baseline path manifest, then core/server XML-RPC and core/admin/user/group/charge inventory; all other source areas, UI, addons, docs and configs remain pending. Follow with characterization fixtures. No replacement application before P00 exit.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
