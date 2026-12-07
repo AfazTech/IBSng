@@ -64,6 +64,12 @@ Total baseline features UNKNOWN. Ledger rows total: 372; DISCOVERED 363; CHARACT
 - Added 21 source-backed ledger rows; total 372. [Runtime evidence and remaining gates](audit/P00-007.md).
 - P00 stays IN_PROGRESS; complete semantic mapping, RADIUS/accounting/benchmark smoke, third-party provenance and independent review outstanding.
 
+## Checkpoint P00-008 — actual AAA, accounting and runtime crosswalk
+- Real legacy Python 2/PostgreSQL core, synthetic admin/group/charge/user/NAS, PAP Accept/Reject, Start/Alive/Stop and DB reconciliation. 17/17 passed with explicit lab-only compatibility shims; repeated catalog run 18/18 passed. Earlier successful AccountingResponse without durable billing reproduced.
+- Credit 1000.00 -> 998.50, charge 1.50 for 3072 bytes. 50 sequential Reject requests p95 3.949 ms (repeat p95 5.078 ms); not concurrent throughput.
+- All 793 initialized runtime registry/schema entries mapped to proposed owner module, all 166 RPC and 51 permission entries linked to existing ledger IDs. 13 existing ledger rows now carry partial runtime evidence; count 372 unchanged. [Evidence](audit/P00-008.md), [runtime catalogs](audit/runtime/), [crosswalk](audit/runtime/coverage-crosswalk.jsonl).
+- Phase still IN_PROGRESS: remaining semantic audit, third-party provenance, broader benchmark and independent review. No modern parity or release claim.
+
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
 - Source and target paths, feature IDs:
