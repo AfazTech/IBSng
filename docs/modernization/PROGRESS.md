@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No mo
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows discovered: 336; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows total: 351; DISCOVERED 342; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -51,6 +51,12 @@ Total baseline features UNKNOWN. Ledger rows discovered: 336; CHARACTERIZED 0; I
 - 22 extracted-source synthetic billing tests executed on Netherlands lab: PASS. [Test harness](tools/characterize_billing.py), [observations](audit/billing-observations.json), [report](audit/P00.1-005.md).
 - Exact VoIP rounding and negative raw traffic delta documented as financial compatibility hazards; no behavior change yet. Six ambiguous RPC registrations located at handler-class level; full mapping pending.
 - Ledger unchanged: 336 DISCOVERED. Full runtime/differential and modern application tests NOT_RUN. Next: map observations to atomic ledger IDs, audit remaining accounting and DB/UI contracts, resolve RPC methods, build isolated legacy fixtures.
+
+## Checkpoint P00-006 — broad audit / closure review
+- Full pinned path manifest and schema/UI/config/addon/NAS/third-party catalogs committed. 2,147 paths indexed; semantic audit still pending.
+- Added 15 ledger rows (6 RPC, 9 narrow billing characterization); 351 total. 166 literal RPC registrations mapped at handler level. No verified parity.
+- Netherlands: 4 deep inventory tests, 248 upstream PyRad packet/dictionary/security tests and 5 roundtrip rerun tests passed; initial combined run had one CoA Timeout; 537 legacy dictionary attributes loaded. [Closure review](audit/P00-006.md), [threat model](audit/THREAT-MODEL.md), [dependency/provenance](audit/DEPENDENCIES.md), [ADR](adr/ADR-0001-legacy-compatibility.md).
+- P00 is IN_PROGRESS; semantic inventory, license, isolated legacy runtime, performance and independent review remain open. No modern application tests executed.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:

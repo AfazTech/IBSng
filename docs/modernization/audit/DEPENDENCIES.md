@@ -1,0 +1,9 @@
+# P00 dependency and provenance review
+
+Source baseline 3a3d56c8f2b619b12901ca5d71a93899a14a0ccf. Static imports in 404 Python files; 80 license notice candidate paths. Full catalogs in deep/. No component is approved for redistribution merely by appearing here.
+
+- Project README claims MIT and links LICENSE; no LICENSE/COPYING/COPYRIGHT file found at any tracked path by exact basename scan. Original IBSng rights and license text unconfirmed. Obtain authoritative original license and source provenance before redistribution or stable release; no invented license file.
+- Vendored PyRad copyright identifies Wichert Akkerman (2002–2003), no standalone license found in baseline. Upstream PyRad 2.6.0 tag at 1f00009e0100c0a724e9dd63e117a87254887eaa has BSD-3-Clause and Python >=3.10, netaddr >=0.8.0. Preserve upstream notices and confirm legacy patch rights.
+- JpGraph 1.19 and 2.0beta include QPL.txt; Smarty, PHP XML-RPC, calendar/Jalali JS, PySNMP, MS-CHAP implementations and addons need component-specific attribution/license review. Do not copy incompatible vendor code into new implementation. Retain feature via compatible replacements if required.
+- Python 2 runtime imports include pg (PyGreSQL), Twisted, legacy xmlrpclib, BaseHTTPServer, SocketServer, md5/sha, asyncore, pickle, telnetlib, fcntl, syslog, termios/pty. These are compatibility candidates; some are internal/vendored, some stdlib, and exact versions remain unknown. Python dependency graph requires semantic review. PHP/Smarty/JpGraph/XML-RPC and DB-specific SQL require separate version and provenance mapping.
+- Reference lab Ubuntu 24.04, Python 3.12.3, PHP 8.3.6, no Python 2/psql/Docker, ~3.8 GiB available. Non-root process + isolated net namespace works. No system packages/services modified. Legacy full-service baseline and end-to-end throughput still blocked by isolated runtime dependencies; do not run old installer on host.

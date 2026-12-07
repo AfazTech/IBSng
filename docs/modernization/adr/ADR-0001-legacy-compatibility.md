@@ -1,0 +1,7 @@
+# ADR-0001 — preserve legacy protocol and accounting semantics during modernization
+
+Status: proposed, based on P00 evidence. Date: 2026-12-07.
+Context: user requires zero lost features; Laravel/Eloquent owns persistence, Python/PyRad owns wire protocol, OS independence. P00 observed specific legacy protocol extensions and financial edge cases.
+Decision proposal: retain upstream PyRad 2.6.0 candidate, add versioned compatibility adapters for missing legacy API behavior after fixture verification; do not assume replacement is drop-in. Keep exact decimal/integer accounting in Laravel; carry legacy tariff calculation fixtures and explicit legacy-policy option until financial migration decision approved. Use documented versioned data contracts, no direct Python database access. Use non-root isolated reference execution and read-only source audits. Do not certify any database driver or OS before actual tests.
+Alternatives: wholesale vendored PyRad port (larger security and maintenance burden); replacing Python protocol stack (unnecessary compatibility risk); direct DB access from both runtimes (breaks owner constraint). None selected.
+Consequences: additional adapter and fixture work; upstream CoA timeout and missing methods remain gates; exact money migration must reconcile totals. Rollback: preserve original baseline and data; no production deployment or schema mutation during audit. Approval: owner must resolve material financial/provenance conflicts; this ADR does not waive parity.
