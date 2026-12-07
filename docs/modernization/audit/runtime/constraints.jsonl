@@ -1,0 +1,98 @@
+{"conname": "add_user_save_details_add_user_save_id_fkey", "definition": "FOREIGN KEY (add_user_save_id) REFERENCES add_user_saves(add_user_save_id)", "table_name": "add_user_save_details"}
+{"conname": "add_user_save_details_pkey", "definition": "PRIMARY KEY (add_user_save_id, user_id)", "table_name": "add_user_save_details"}
+{"conname": "add_user_saves_admin_id_fkey", "definition": "FOREIGN KEY (admin_id) REFERENCES admins(admin_id)", "table_name": "add_user_saves"}
+{"conname": "add_user_saves_pkey", "definition": "PRIMARY KEY (add_user_save_id)", "table_name": "add_user_saves"}
+{"conname": "admin_deposit_change_pkey", "definition": "PRIMARY KEY (admin_deposit_change_id)", "table_name": "admin_deposit_change"}
+{"conname": "admin_locks_admin_id_fkey", "definition": "FOREIGN KEY (admin_id) REFERENCES admins(admin_id)", "table_name": "admin_locks"}
+{"conname": "admin_locks_locker_admin_id_fkey", "definition": "FOREIGN KEY (locker_admin_id) REFERENCES admins(admin_id)", "table_name": "admin_locks"}
+{"conname": "admin_locks_pkey", "definition": "PRIMARY KEY (lock_id)", "table_name": "admin_locks"}
+{"conname": "admin_messages_pkey", "definition": "PRIMARY KEY (message_id)", "table_name": "admin_messages"}
+{"conname": "admin_messages_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "admin_messages"}
+{"conname": "admin_perm_templates_detail_pkey", "definition": "PRIMARY KEY (template_id, perm_name)", "table_name": "admin_perm_templates_detail"}
+{"conname": "admin_perm_templates_detail_template_id_fkey", "definition": "FOREIGN KEY (template_id) REFERENCES admin_perm_templates(template_id)", "table_name": "admin_perm_templates_detail"}
+{"conname": "admin_perm_templates_pkey", "definition": "PRIMARY KEY (template_id)", "table_name": "admin_perm_templates"}
+{"conname": "admin_perms_admin_id_fkey", "definition": "FOREIGN KEY (admin_id) REFERENCES admins(admin_id)", "table_name": "admin_perms"}
+{"conname": "admin_perms_pkey", "definition": "PRIMARY KEY (admin_id, perm_name)", "table_name": "admin_perms"}
+{"conname": "admins_extended_attrs_admin_id_fkey", "definition": "FOREIGN KEY (admin_id) REFERENCES admins(admin_id)", "table_name": "admins_extended_attrs"}
+{"conname": "admins_extended_attrs_pkey", "definition": "PRIMARY KEY (admin_id, attr_name)", "table_name": "admins_extended_attrs"}
+{"conname": "admins_pkey", "definition": "PRIMARY KEY (admin_id)", "table_name": "admins"}
+{"conname": "admins_username_key", "definition": "UNIQUE (username)", "table_name": "admins"}
+{"conname": "bw_interface_pkey", "definition": "PRIMARY KEY (interface_id)", "table_name": "bw_interface"}
+{"conname": "bw_leaf_interface_id_fkey", "definition": "FOREIGN KEY (interface_id) REFERENCES bw_interface(interface_id)", "table_name": "bw_leaf"}
+{"conname": "bw_leaf_parent_id_fkey", "definition": "FOREIGN KEY (parent_id) REFERENCES bw_node(node_id)", "table_name": "bw_leaf"}
+{"conname": "bw_leaf_pkey", "definition": "PRIMARY KEY (leaf_id)", "table_name": "bw_leaf"}
+{"conname": "bw_leaf_services_leaf_id_fkey", "definition": "FOREIGN KEY (leaf_id) REFERENCES bw_leaf(leaf_id)", "table_name": "bw_leaf_services"}
+{"conname": "bw_leaf_services_pkey", "definition": "PRIMARY KEY (leaf_service_id)", "table_name": "bw_leaf_services"}
+{"conname": "bw_node_interface_id_fkey", "definition": "FOREIGN KEY (interface_id) REFERENCES bw_interface(interface_id)", "table_name": "bw_node"}
+{"conname": "bw_node_parent_id_fkey", "definition": "FOREIGN KEY (parent_id) REFERENCES bw_node(node_id)", "table_name": "bw_node"}
+{"conname": "bw_node_pkey", "definition": "PRIMARY KEY (node_id)", "table_name": "bw_node"}
+{"conname": "bw_static_ip_ip_key", "definition": "UNIQUE (ip)", "table_name": "bw_static_ip"}
+{"conname": "bw_static_ip_pkey", "definition": "PRIMARY KEY (bw_static_ip_id)", "table_name": "bw_static_ip"}
+{"conname": "bw_static_ip_receive_leaf_id_fkey", "definition": "FOREIGN KEY (receive_leaf_id) REFERENCES bw_leaf(leaf_id)", "table_name": "bw_static_ip"}
+{"conname": "bw_static_ip_transmit_leaf_id_fkey", "definition": "FOREIGN KEY (transmit_leaf_id) REFERENCES bw_leaf(leaf_id)", "table_name": "bw_static_ip"}
+{"conname": "caller_id_users_pkey", "definition": "PRIMARY KEY (caller_id)", "table_name": "caller_id_users"}
+{"conname": "caller_id_users_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "caller_id_users"}
+{"conname": "charge_rule_day_of_weeks_pkey", "definition": "PRIMARY KEY (charge_rule_id, day_of_week)", "table_name": "charge_rule_day_of_weeks"}
+{"conname": "charge_rule_ports_pkey", "definition": "PRIMARY KEY (charge_rule_id, ras_port)", "table_name": "charge_rule_ports"}
+{"conname": "charge_rules_charge_id_fkey", "definition": "FOREIGN KEY (charge_id) REFERENCES charges(charge_id)", "table_name": "charge_rules"}
+{"conname": "charge_rules_pkey", "definition": "PRIMARY KEY (charge_rule_id)", "table_name": "charge_rules"}
+{"conname": "charge_rules_ras_id_fkey", "definition": "FOREIGN KEY (ras_id) REFERENCES ras(ras_id)", "table_name": "charge_rules"}
+{"conname": "charges_admin_id_fkey", "definition": "FOREIGN KEY (admin_id) REFERENCES admins(admin_id)", "table_name": "charges"}
+{"conname": "charges_name_key", "definition": "UNIQUE (name)", "table_name": "charges"}
+{"conname": "charges_pkey", "definition": "PRIMARY KEY (charge_id)", "table_name": "charges"}
+{"conname": "connection_log_details_connection_log_id_fkey", "definition": "FOREIGN KEY (connection_log_id) REFERENCES connection_log(connection_log_id)", "table_name": "connection_log_details"}
+{"conname": "connection_log_details_pkey", "definition": "PRIMARY KEY (connection_log_id, name)", "table_name": "connection_log_details"}
+{"conname": "connection_log_pkey", "definition": "PRIMARY KEY (connection_log_id)", "table_name": "connection_log"}
+{"conname": "credit_change_pkey", "definition": "PRIMARY KEY (credit_change_id)", "table_name": "credit_change"}
+{"conname": "credit_change_userid_credit_change_id_fkey", "definition": "FOREIGN KEY (credit_change_id) REFERENCES credit_change(credit_change_id)", "table_name": "credit_change_userid"}
+{"conname": "credit_change_userid_pkey", "definition": "PRIMARY KEY (credit_change_id, user_id)", "table_name": "credit_change_userid"}
+{"conname": "defs_pkey", "definition": "PRIMARY KEY (name)", "table_name": "defs"}
+{"conname": "group_attrs_group_id_fkey", "definition": "FOREIGN KEY (group_id) REFERENCES groups(group_id)", "table_name": "group_attrs"}
+{"conname": "group_attrs_pkey", "definition": "PRIMARY KEY (group_id, attr_name)", "table_name": "group_attrs"}
+{"conname": "groups_group_name_key", "definition": "UNIQUE (group_name)", "table_name": "groups"}
+{"conname": "groups_owner_id_fkey", "definition": "FOREIGN KEY (owner_id) REFERENCES admins(admin_id)", "table_name": "groups"}
+{"conname": "groups_pkey", "definition": "PRIMARY KEY (group_id)", "table_name": "groups"}
+{"conname": "ias_event_extended_event_id_fkey", "definition": "FOREIGN KEY (event_id) REFERENCES ias_event(event_id)", "table_name": "ias_event_extended"}
+{"conname": "ias_event_extended_pkey", "definition": "PRIMARY KEY (event_id, name)", "table_name": "ias_event_extended"}
+{"conname": "ias_event_pkey", "definition": "PRIMARY KEY (event_id)", "table_name": "ias_event"}
+{"conname": "ibs_states_pkey", "definition": "PRIMARY KEY (name)", "table_name": "ibs_states"}
+{"conname": "internet_bw_snapshot_pkey", "definition": "PRIMARY KEY (user_id, snp_date)", "table_name": "internet_bw_snapshot"}
+{"conname": "internet_bw_snapshot_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "internet_bw_snapshot"}
+{"conname": "internet_charge_rules_bw_receive_leaf_id_fkey", "definition": "FOREIGN KEY (bw_receive_leaf_id) REFERENCES bw_leaf(leaf_id)", "table_name": "internet_charge_rules"}
+{"conname": "internet_charge_rules_bw_transmit_leaf_id_fkey", "definition": "FOREIGN KEY (bw_transmit_leaf_id) REFERENCES bw_leaf(leaf_id)", "table_name": "internet_charge_rules"}
+{"conname": "internet_charge_rules_pkey", "definition": "PRIMARY KEY (charge_rule_id)", "table_name": "internet_charge_rules"}
+{"conname": "internet_onlines_snapshot_pkey", "definition": "PRIMARY KEY (snp_date, ras_id)", "table_name": "internet_onlines_snapshot"}
+{"conname": "ippool_ips_ippool_id_fkey", "definition": "FOREIGN KEY (ippool_id) REFERENCES ippool(ippool_id)", "table_name": "ippool_ips"}
+{"conname": "ippool_ips_pkey", "definition": "PRIMARY KEY (ippool_id, ip)", "table_name": "ippool_ips"}
+{"conname": "ippool_pkey", "definition": "PRIMARY KEY (ippool_id)", "table_name": "ippool"}
+{"conname": "normal_users_normal_username_key", "definition": "UNIQUE (normal_username)", "table_name": "normal_users"}
+{"conname": "normal_users_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "normal_users"}
+{"conname": "persistent_lan_users_persistent_lan_ras_id_fkey", "definition": "FOREIGN KEY (persistent_lan_ras_id) REFERENCES ras(ras_id)", "table_name": "persistent_lan_users"}
+{"conname": "persistent_lan_users_pkey", "definition": "PRIMARY KEY (persistent_lan_mac, persistent_lan_ip)", "table_name": "persistent_lan_users"}
+{"conname": "persistent_lan_users_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "persistent_lan_users"}
+{"conname": "ras_attrs_pkey", "definition": "PRIMARY KEY (ras_id, attr_name)", "table_name": "ras_attrs"}
+{"conname": "ras_attrs_ras_id_fkey", "definition": "FOREIGN KEY (ras_id) REFERENCES ras(ras_id)", "table_name": "ras_attrs"}
+{"conname": "ras_ippools_ippool_id_fkey", "definition": "FOREIGN KEY (ippool_id) REFERENCES ippool(ippool_id)", "table_name": "ras_ippools"}
+{"conname": "ras_ippools_pkey", "definition": "PRIMARY KEY (serial)", "table_name": "ras_ippools"}
+{"conname": "ras_ippools_ras_id_fkey", "definition": "FOREIGN KEY (ras_id) REFERENCES ras(ras_id)", "table_name": "ras_ippools"}
+{"conname": "ras_pkey", "definition": "PRIMARY KEY (ras_id)", "table_name": "ras"}
+{"conname": "ras_ports_pkey", "definition": "PRIMARY KEY (ras_id, port_name)", "table_name": "ras_ports"}
+{"conname": "ras_ports_ras_id_fkey", "definition": "FOREIGN KEY (ras_id) REFERENCES ras(ras_id)", "table_name": "ras_ports"}
+{"conname": "ras_ras_description_key", "definition": "UNIQUE (ras_description)", "table_name": "ras"}
+{"conname": "ras_ras_ip_key", "definition": "UNIQUE (ras_ip)", "table_name": "ras"}
+{"conname": "tariff_prefix_list_pkey", "definition": "PRIMARY KEY (prefix_id)", "table_name": "tariff_prefix_list"}
+{"conname": "tariff_prefix_list_tariff_id_fkey", "definition": "FOREIGN KEY (tariff_id) REFERENCES voip_charge_rule_tariff(tariff_id)", "table_name": "tariff_prefix_list"}
+{"conname": "user_attrs_pkey", "definition": "PRIMARY KEY (user_id, attr_name)", "table_name": "user_attrs"}
+{"conname": "user_attrs_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "user_attrs"}
+{"conname": "user_audit_log_pkey", "definition": "PRIMARY KEY (user_audit_log)", "table_name": "user_audit_log"}
+{"conname": "user_messages_pkey", "definition": "PRIMARY KEY (message_id)", "table_name": "user_messages"}
+{"conname": "user_messages_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "user_messages"}
+{"conname": "users_owner_id_fkey", "definition": "FOREIGN KEY (owner_id) REFERENCES admins(admin_id)", "table_name": "users"}
+{"conname": "users_pkey", "definition": "PRIMARY KEY (user_id)", "table_name": "users"}
+{"conname": "voip_charge_rule_tariff_pkey", "definition": "PRIMARY KEY (tariff_id)", "table_name": "voip_charge_rule_tariff"}
+{"conname": "voip_charge_rules_pkey", "definition": "PRIMARY KEY (charge_rule_id)", "table_name": "voip_charge_rules"}
+{"conname": "voip_charge_rules_tariff_id_fkey", "definition": "FOREIGN KEY (tariff_id) REFERENCES voip_charge_rule_tariff(tariff_id)", "table_name": "voip_charge_rules"}
+{"conname": "voip_onlines_snapshot_pkey", "definition": "PRIMARY KEY (snp_date, ras_id)", "table_name": "voip_onlines_snapshot"}
+{"conname": "voip_users_user_id_fkey", "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)", "table_name": "voip_users"}
+{"conname": "voip_users_voip_username_key", "definition": "UNIQUE (voip_username)", "table_name": "voip_users"}
+{"conname": "web_analyzer_log_pkey", "definition": "PRIMARY KEY (log_id)", "table_name": "web_analyzer_log"}

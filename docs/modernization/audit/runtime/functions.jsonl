@@ -1,0 +1,17 @@
+{"arguments": "bigint", "proname": "delete_normal_user", "result": "integer"}
+{"arguments": "bigint, numeric", "proname": "change_user_credit", "result": "integer"}
+{"arguments": "bigint, numeric, integer, integer", "proname": "add_user", "result": "integer"}
+{"arguments": "bigint, numeric, timestamp without time zone, timestamp without time zone, boolean, smallint, integer, text[], text[]", "proname": "insert_connection_log", "result": "integer"}
+{"arguments": "bigint, smallint, text, numeric, text, text", "proname": "insert_ias_event", "result": "integer"}
+{"arguments": "bigint, text", "proname": "delete_group_attr", "result": "integer"}
+{"arguments": "bigint, text", "proname": "delete_user_attr", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "insert_group_attr", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "insert_normal_user", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "insert_user_attr", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "update_group_attr", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "update_normal_user", "result": "integer"}
+{"arguments": "bigint, text, text", "proname": "update_user_attr", "result": "integer"}
+{"arguments": "integer, boolean, bigint, text, text, text", "proname": "insert_user_audit_log", "result": "integer"}
+{"arguments": "text", "proname": "get_mail_dir", "result": "text"}
+{"arguments": "text", "proname": "get_mail_quota", "result": "integer"}
+{"arguments": "timestamp without time zone, bigint, inet, text, integer, integer, smallint, smallint, smallint, smallint, integer", "proname": "insert_web_analyzer_log", "result": "integer"}

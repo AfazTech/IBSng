@@ -1,0 +1,149 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "runtime": "Python 2.7.18 / PostgreSQL 13.16 / PyGreSQL 5.1.2",
+  "scope": "isolated synthetic reference, lab compatibility shim and canonical missing defaults",
+  "observations": [
+    {
+      "detail": {
+        "attributes": 85,
+        "columns": 236,
+        "constraints": 98,
+        "functions": 17,
+        "indexes": 76,
+        "nas": 15,
+        "permissions": 51,
+        "rpc": 166,
+        "settings": 25,
+        "user_plugins": 24
+      },
+      "status": "PASS",
+      "test": "runtime.catalog"
+    },
+    {
+      "detail": [
+        "Asterisk",
+        "BSAE",
+        "ChilliSpot",
+        "Cisco",
+        "CiscoVPDN",
+        "GnuGk",
+        "MVTS",
+        "Mikrotik",
+        "Persistent Lan",
+        "PortMaster",
+        "Portslave",
+        "Quintum Tenor",
+        "Ser",
+        "Total Control",
+        "pppd"
+      ],
+      "status": "PASS",
+      "test": "rpc.admin_authenticated"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.wrong_password_denied"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.anonymous_protected_denied"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.group_creation"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.charge_creation"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.tariff_rule_created"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.user_created"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.user_readback"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "rpc.nas_created"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "radius.pap_reject"
+    },
+    {
+      "detail": {
+        "p50_ms": 3.077,
+        "p95_ms": 5.078,
+        "p99_ms": 13.622,
+        "requests": 50,
+        "sequential": true
+      },
+      "status": "PASS",
+      "test": "baseline.radius_reject_50"
+    },
+    {
+      "detail": 2,
+      "status": "PASS",
+      "test": "radius.pap_accept"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "radius.accounting_start"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "radius.accounting_interim"
+    },
+    {
+      "detail": null,
+      "status": "PASS",
+      "test": "radius.accounting_stop"
+    },
+    {
+      "detail": {
+        "credit": 998.5,
+        "successful_credit": 1.5,
+        "successful_logs": 1,
+        "total_logs": 52
+      },
+      "test": "db.reconciliation_observed"
+    },
+    {
+      "detail": {
+        "credit": 998.5,
+        "successful_credit": 1.5,
+        "successful_logs": 1,
+        "total_logs": 52
+      },
+      "status": "PASS",
+      "test": "db.successful_connection_log"
+    },
+    {
+      "detail": {
+        "credit": 998.5,
+        "successful_credit": 1.5,
+        "successful_logs": 1,
+        "total_logs": 52
+      },
+      "status": "PASS",
+      "test": "db.credit_reconciliation"
+    }
+  ]
+}

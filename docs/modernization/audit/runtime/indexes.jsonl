@@ -1,0 +1,76 @@
+{"indexdef": "CREATE INDEX caller_id_users_user_id ON public.caller_id_users USING btree (user_id)", "indexname": "caller_id_users_user_id", "tablename": "caller_id_users"}
+{"indexdef": "CREATE INDEX connection_log_details_name_value_index ON public.connection_log_details USING btree (name, value)", "indexname": "connection_log_details_name_value_index", "tablename": "connection_log_details"}
+{"indexdef": "CREATE INDEX connection_log_login_time_index ON public.connection_log USING btree (login_time)", "indexname": "connection_log_login_time_index", "tablename": "connection_log"}
+{"indexdef": "CREATE INDEX connection_log_userid_index ON public.connection_log USING btree (user_id)", "indexname": "connection_log_userid_index", "tablename": "connection_log"}
+{"indexdef": "CREATE INDEX credit_change_userid_index ON public.credit_change_userid USING btree (user_id)", "indexname": "credit_change_userid_index", "tablename": "credit_change_userid"}
+{"indexdef": "CREATE INDEX group_attrs_name_value ON public.group_attrs USING btree (attr_name, attr_value)", "indexname": "group_attrs_name_value", "tablename": "group_attrs"}
+{"indexdef": "CREATE INDEX persistent_lan_ras_id_index ON public.persistent_lan_users USING btree (persistent_lan_ras_id)", "indexname": "persistent_lan_ras_id_index", "tablename": "persistent_lan_users"}
+{"indexdef": "CREATE INDEX persistent_lan_user_id ON public.persistent_lan_users USING btree (user_id)", "indexname": "persistent_lan_user_id", "tablename": "persistent_lan_users"}
+{"indexdef": "CREATE INDEX user_attrs_abs_exp_date ON public.user_attrs USING btree (attr_name, ((attr_value)::bigint)) WHERE (attr_name = ANY (ARRAY['abs_exp_date'::text, 'first_login'::text]))", "indexname": "user_attrs_abs_exp_date", "tablename": "user_attrs"}
+{"indexdef": "CREATE INDEX user_attrs_name_value ON public.user_attrs USING btree (attr_name, attr_value)", "indexname": "user_attrs_name_value", "tablename": "user_attrs"}
+{"indexdef": "CREATE INDEX users_group_id ON public.users USING btree (group_id)", "indexname": "users_group_id", "tablename": "users"}
+{"indexdef": "CREATE INDEX web_analyzer_log_date_index ON public.web_analyzer_log USING btree (_date)", "indexname": "web_analyzer_log_date_index", "tablename": "web_analyzer_log"}
+{"indexdef": "CREATE INDEX web_analyzer_log_user_id_index ON public.web_analyzer_log USING btree (user_id)", "indexname": "web_analyzer_log_user_id_index", "tablename": "web_analyzer_log"}
+{"indexdef": "CREATE UNIQUE INDEX add_user_save_details_pkey ON public.add_user_save_details USING btree (add_user_save_id, user_id)", "indexname": "add_user_save_details_pkey", "tablename": "add_user_save_details"}
+{"indexdef": "CREATE UNIQUE INDEX add_user_saves_pkey ON public.add_user_saves USING btree (add_user_save_id)", "indexname": "add_user_saves_pkey", "tablename": "add_user_saves"}
+{"indexdef": "CREATE UNIQUE INDEX admin_deposit_change_pkey ON public.admin_deposit_change USING btree (admin_deposit_change_id)", "indexname": "admin_deposit_change_pkey", "tablename": "admin_deposit_change"}
+{"indexdef": "CREATE UNIQUE INDEX admin_locks_pkey ON public.admin_locks USING btree (lock_id)", "indexname": "admin_locks_pkey", "tablename": "admin_locks"}
+{"indexdef": "CREATE UNIQUE INDEX admin_messages_pkey ON public.admin_messages USING btree (message_id)", "indexname": "admin_messages_pkey", "tablename": "admin_messages"}
+{"indexdef": "CREATE UNIQUE INDEX admin_perm_templates_detail_pkey ON public.admin_perm_templates_detail USING btree (template_id, perm_name)", "indexname": "admin_perm_templates_detail_pkey", "tablename": "admin_perm_templates_detail"}
+{"indexdef": "CREATE UNIQUE INDEX admin_perm_templates_pkey ON public.admin_perm_templates USING btree (template_id)", "indexname": "admin_perm_templates_pkey", "tablename": "admin_perm_templates"}
+{"indexdef": "CREATE UNIQUE INDEX admin_perms_pkey ON public.admin_perms USING btree (admin_id, perm_name)", "indexname": "admin_perms_pkey", "tablename": "admin_perms"}
+{"indexdef": "CREATE UNIQUE INDEX admins_extended_attrs_pkey ON public.admins_extended_attrs USING btree (admin_id, attr_name)", "indexname": "admins_extended_attrs_pkey", "tablename": "admins_extended_attrs"}
+{"indexdef": "CREATE UNIQUE INDEX admins_pkey ON public.admins USING btree (admin_id)", "indexname": "admins_pkey", "tablename": "admins"}
+{"indexdef": "CREATE UNIQUE INDEX admins_username_key ON public.admins USING btree (username)", "indexname": "admins_username_key", "tablename": "admins"}
+{"indexdef": "CREATE UNIQUE INDEX bw_interface_pkey ON public.bw_interface USING btree (interface_id)", "indexname": "bw_interface_pkey", "tablename": "bw_interface"}
+{"indexdef": "CREATE UNIQUE INDEX bw_leaf_pkey ON public.bw_leaf USING btree (leaf_id)", "indexname": "bw_leaf_pkey", "tablename": "bw_leaf"}
+{"indexdef": "CREATE UNIQUE INDEX bw_leaf_services_pkey ON public.bw_leaf_services USING btree (leaf_service_id)", "indexname": "bw_leaf_services_pkey", "tablename": "bw_leaf_services"}
+{"indexdef": "CREATE UNIQUE INDEX bw_node_pkey ON public.bw_node USING btree (node_id)", "indexname": "bw_node_pkey", "tablename": "bw_node"}
+{"indexdef": "CREATE UNIQUE INDEX bw_static_ip_ip_key ON public.bw_static_ip USING btree (ip)", "indexname": "bw_static_ip_ip_key", "tablename": "bw_static_ip"}
+{"indexdef": "CREATE UNIQUE INDEX bw_static_ip_pkey ON public.bw_static_ip USING btree (bw_static_ip_id)", "indexname": "bw_static_ip_pkey", "tablename": "bw_static_ip"}
+{"indexdef": "CREATE UNIQUE INDEX caller_id_users_pkey ON public.caller_id_users USING btree (caller_id)", "indexname": "caller_id_users_pkey", "tablename": "caller_id_users"}
+{"indexdef": "CREATE UNIQUE INDEX charge_rule_day_of_weeks_pkey ON public.charge_rule_day_of_weeks USING btree (charge_rule_id, day_of_week)", "indexname": "charge_rule_day_of_weeks_pkey", "tablename": "charge_rule_day_of_weeks"}
+{"indexdef": "CREATE UNIQUE INDEX charge_rule_ports_pkey ON public.charge_rule_ports USING btree (charge_rule_id, ras_port)", "indexname": "charge_rule_ports_pkey", "tablename": "charge_rule_ports"}
+{"indexdef": "CREATE UNIQUE INDEX charge_rules_pkey ON public.charge_rules USING btree (charge_rule_id)", "indexname": "charge_rules_pkey", "tablename": "charge_rules"}
+{"indexdef": "CREATE UNIQUE INDEX charges_name_key ON public.charges USING btree (name)", "indexname": "charges_name_key", "tablename": "charges"}
+{"indexdef": "CREATE UNIQUE INDEX charges_pkey ON public.charges USING btree (charge_id)", "indexname": "charges_pkey", "tablename": "charges"}
+{"indexdef": "CREATE UNIQUE INDEX connection_log_details_pkey ON public.connection_log_details USING btree (connection_log_id, name)", "indexname": "connection_log_details_pkey", "tablename": "connection_log_details"}
+{"indexdef": "CREATE UNIQUE INDEX connection_log_pkey ON public.connection_log USING btree (connection_log_id)", "indexname": "connection_log_pkey", "tablename": "connection_log"}
+{"indexdef": "CREATE UNIQUE INDEX credit_change_pkey ON public.credit_change USING btree (credit_change_id)", "indexname": "credit_change_pkey", "tablename": "credit_change"}
+{"indexdef": "CREATE UNIQUE INDEX credit_change_userid_pkey ON public.credit_change_userid USING btree (credit_change_id, user_id)", "indexname": "credit_change_userid_pkey", "tablename": "credit_change_userid"}
+{"indexdef": "CREATE UNIQUE INDEX defs_pkey ON public.defs USING btree (name)", "indexname": "defs_pkey", "tablename": "defs"}
+{"indexdef": "CREATE UNIQUE INDEX group_attrs_pkey ON public.group_attrs USING btree (group_id, attr_name)", "indexname": "group_attrs_pkey", "tablename": "group_attrs"}
+{"indexdef": "CREATE UNIQUE INDEX groups_group_name_key ON public.groups USING btree (group_name)", "indexname": "groups_group_name_key", "tablename": "groups"}
+{"indexdef": "CREATE UNIQUE INDEX groups_pkey ON public.groups USING btree (group_id)", "indexname": "groups_pkey", "tablename": "groups"}
+{"indexdef": "CREATE UNIQUE INDEX ias_event_extended_pkey ON public.ias_event_extended USING btree (event_id, name)", "indexname": "ias_event_extended_pkey", "tablename": "ias_event_extended"}
+{"indexdef": "CREATE UNIQUE INDEX ias_event_pkey ON public.ias_event USING btree (event_id)", "indexname": "ias_event_pkey", "tablename": "ias_event"}
+{"indexdef": "CREATE UNIQUE INDEX ibs_states_pkey ON public.ibs_states USING btree (name)", "indexname": "ibs_states_pkey", "tablename": "ibs_states"}
+{"indexdef": "CREATE UNIQUE INDEX internet_bw_snapshot_pkey ON public.internet_bw_snapshot USING btree (user_id, snp_date)", "indexname": "internet_bw_snapshot_pkey", "tablename": "internet_bw_snapshot"}
+{"indexdef": "CREATE UNIQUE INDEX internet_charge_rules_pkey ON public.internet_charge_rules USING btree (charge_rule_id)", "indexname": "internet_charge_rules_pkey", "tablename": "internet_charge_rules"}
+{"indexdef": "CREATE UNIQUE INDEX internet_onlines_snapshot_pkey ON public.internet_onlines_snapshot USING btree (snp_date, ras_id)", "indexname": "internet_onlines_snapshot_pkey", "tablename": "internet_onlines_snapshot"}
+{"indexdef": "CREATE UNIQUE INDEX ippool_ips_index ON public.ippool_ips USING btree (ippool_id, ip)", "indexname": "ippool_ips_index", "tablename": "ippool_ips"}
+{"indexdef": "CREATE UNIQUE INDEX ippool_ips_pkey ON public.ippool_ips USING btree (ippool_id, ip)", "indexname": "ippool_ips_pkey", "tablename": "ippool_ips"}
+{"indexdef": "CREATE UNIQUE INDEX ippool_pkey ON public.ippool USING btree (ippool_id)", "indexname": "ippool_pkey", "tablename": "ippool"}
+{"indexdef": "CREATE UNIQUE INDEX normal_users_normal_username_key ON public.normal_users USING btree (normal_username)", "indexname": "normal_users_normal_username_key", "tablename": "normal_users"}
+{"indexdef": "CREATE UNIQUE INDEX normal_users_user_id ON public.normal_users USING btree (user_id)", "indexname": "normal_users_user_id", "tablename": "normal_users"}
+{"indexdef": "CREATE UNIQUE INDEX persistent_lan_users_pkey ON public.persistent_lan_users USING btree (persistent_lan_mac, persistent_lan_ip)", "indexname": "persistent_lan_users_pkey", "tablename": "persistent_lan_users"}
+{"indexdef": "CREATE UNIQUE INDEX prefix_name_index ON public.tariff_prefix_list USING btree (tariff_id, prefix_code)", "indexname": "prefix_name_index", "tablename": "tariff_prefix_list"}
+{"indexdef": "CREATE UNIQUE INDEX ras_attrs_index ON public.ras_attrs USING btree (ras_id, attr_name)", "indexname": "ras_attrs_index", "tablename": "ras_attrs"}
+{"indexdef": "CREATE UNIQUE INDEX ras_attrs_pkey ON public.ras_attrs USING btree (ras_id, attr_name)", "indexname": "ras_attrs_pkey", "tablename": "ras_attrs"}
+{"indexdef": "CREATE UNIQUE INDEX ras_ippools_pkey ON public.ras_ippools USING btree (serial)", "indexname": "ras_ippools_pkey", "tablename": "ras_ippools"}
+{"indexdef": "CREATE UNIQUE INDEX ras_pkey ON public.ras USING btree (ras_id)", "indexname": "ras_pkey", "tablename": "ras"}
+{"indexdef": "CREATE UNIQUE INDEX ras_ports_index ON public.ras_ports USING btree (ras_id, port_name)", "indexname": "ras_ports_index", "tablename": "ras_ports"}
+{"indexdef": "CREATE UNIQUE INDEX ras_ports_pkey ON public.ras_ports USING btree (ras_id, port_name)", "indexname": "ras_ports_pkey", "tablename": "ras_ports"}
+{"indexdef": "CREATE UNIQUE INDEX ras_ras_description_key ON public.ras USING btree (ras_description)", "indexname": "ras_ras_description_key", "tablename": "ras"}
+{"indexdef": "CREATE UNIQUE INDEX ras_ras_ip_key ON public.ras USING btree (ras_ip)", "indexname": "ras_ras_ip_key", "tablename": "ras"}
+{"indexdef": "CREATE UNIQUE INDEX tariff_prefix_list_pkey ON public.tariff_prefix_list USING btree (prefix_id)", "indexname": "tariff_prefix_list_pkey", "tablename": "tariff_prefix_list"}
+{"indexdef": "CREATE UNIQUE INDEX user_attrs_pkey ON public.user_attrs USING btree (user_id, attr_name)", "indexname": "user_attrs_pkey", "tablename": "user_attrs"}
+{"indexdef": "CREATE UNIQUE INDEX user_audit_log_pkey ON public.user_audit_log USING btree (user_audit_log)", "indexname": "user_audit_log_pkey", "tablename": "user_audit_log"}
+{"indexdef": "CREATE UNIQUE INDEX user_messages_pkey ON public.user_messages USING btree (message_id)", "indexname": "user_messages_pkey", "tablename": "user_messages"}
+{"indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (user_id)", "indexname": "users_pkey", "tablename": "users"}
+{"indexdef": "CREATE UNIQUE INDEX voip_charge_rule_tariff_pkey ON public.voip_charge_rule_tariff USING btree (tariff_id)", "indexname": "voip_charge_rule_tariff_pkey", "tablename": "voip_charge_rule_tariff"}
+{"indexdef": "CREATE UNIQUE INDEX voip_charge_rules_pkey ON public.voip_charge_rules USING btree (charge_rule_id)", "indexname": "voip_charge_rules_pkey", "tablename": "voip_charge_rules"}
+{"indexdef": "CREATE UNIQUE INDEX voip_onlines_snapshot_pkey ON public.voip_onlines_snapshot USING btree (snp_date, ras_id)", "indexname": "voip_onlines_snapshot_pkey", "tablename": "voip_onlines_snapshot"}
+{"indexdef": "CREATE UNIQUE INDEX voip_users_user_id ON public.voip_users USING btree (user_id)", "indexname": "voip_users_user_id", "tablename": "voip_users"}
+{"indexdef": "CREATE UNIQUE INDEX voip_users_voip_username_key ON public.voip_users USING btree (voip_username)", "indexname": "voip_users_voip_username_key", "tablename": "voip_users"}
+{"indexdef": "CREATE UNIQUE INDEX web_analyzer_log_pkey ON public.web_analyzer_log USING btree (log_id)", "indexname": "web_analyzer_log_pkey", "tablename": "web_analyzer_log"}
