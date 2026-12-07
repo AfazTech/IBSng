@@ -1,0 +1,106 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "scope": "Actual legacy source classes in initialized isolated Python2.7/PostgreSQL lab, synthetic User and Msg inputs, no live NAS",
+  "passed": 19,
+  "total": 19,
+  "observations": [
+    {
+      "case": "ippool.allocate_fifo",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "ippool.exhausted",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "ippool.duplicate_reservation",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "ippool.release",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "ippool.reload_removed_used",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "snapshot.retention_observed",
+      "detail": {
+        "configured": 2,
+        "observed": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "multilogin.default_one",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "multilogin.nas_veto",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "timeouts.reply",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "mac.allowed_and_absent",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "mac.denied",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "station_ip.allowed_and_absent",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "station_ip.denied",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "caller_id.regex",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "caller_id.missing_denied",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "caller_id.missing_allowed",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "absolute_expiration",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "relative_expiration.no_commit",
+      "detail": null,
+      "status": "PASS"
+    },
+    {
+      "case": "relative_expiration.first_login",
+      "detail": null,
+      "status": "PASS"
+    }
+  ]
+}
