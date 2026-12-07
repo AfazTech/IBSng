@@ -1,0 +1,128 @@
+{
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "cases": [
+    {
+      "expected": 90,
+      "name": "internet.time_only",
+      "observed": 90
+    },
+    {
+      "expected": 6,
+      "name": "internet.traffic_only",
+      "observed": 6
+    },
+    {
+      "expected": 96,
+      "name": "internet.combined",
+      "observed": 96
+    },
+    {
+      "expected": 0,
+      "name": "internet.zero_rates",
+      "observed": 0
+    },
+    {
+      "expected": 1,
+      "name": "internet.fractional_kib",
+      "observed": 1
+    },
+    {
+      "expected": 0,
+      "name": "internet.nonpositive_rates",
+      "observed": 0
+    },
+    {
+      "expected": 20,
+      "name": "voip.free_seconds",
+      "observed": 20
+    },
+    {
+      "expected": 0,
+      "name": "voip.within_free",
+      "observed": 0
+    },
+    {
+      "expected": 30,
+      "name": "voip.minimum",
+      "observed": 30
+    },
+    {
+      "expected": 120,
+      "name": "voip.round_up",
+      "observed": 120
+    },
+    {
+      "expected": 120,
+      "name": "voip.exact_multiple_extra_unit",
+      "observed": 120
+    },
+    {
+      "expected": 61,
+      "name": "voip.no_round",
+      "observed": 61
+    },
+    {
+      "expected": 0,
+      "name": "voip.zero_rate",
+      "observed": 0
+    },
+    {
+      "expected": 0,
+      "name": "rule.both_wildcard",
+      "observed": 0
+    },
+    {
+      "expected": 1,
+      "name": "rule.port_specific",
+      "observed": 1
+    },
+    {
+      "expected": 2,
+      "name": "rule.nas_specific",
+      "observed": 2
+    },
+    {
+      "expected": 3,
+      "name": "rule.both_specific",
+      "observed": 3
+    },
+    {
+      "expected": "b",
+      "name": "prefix.longest",
+      "observed": "b"
+    },
+    {
+      "expected": null,
+      "name": "prefix.no_match",
+      "observed": null
+    },
+    {
+      "expected": null,
+      "name": "prefix.empty_not_fallback",
+      "observed": null
+    },
+    {
+      "expected": [
+        300,
+        500
+      ],
+      "name": "traffic.delta",
+      "observed": [
+        300,
+        500
+      ]
+    },
+    {
+      "expected": [
+        -90,
+        -180
+      ],
+      "name": "traffic.counter_reset_negative",
+      "observed": [
+        -90,
+        -180
+      ]
+    }
+  ],
+  "method": "extracted-source Python 3 synthetic fixtures"
+}

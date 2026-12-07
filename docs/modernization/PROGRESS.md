@@ -47,6 +47,11 @@ Total baseline features UNKNOWN. Ledger rows discovered: 336; CHARACTERIZED 0; I
 - [Evidence and caveats](audit/P00.1-004.md), [extractor](tools/contract_inventory.py), [unit tests](tools/test_contract_inventory.py), [catalogs](audit/contracts/). Executed five extractor unit tests on Netherlands lab: PASS. JSONL counts, unique IDs and prefix checked. No application tests or verified parity.
 - Next: semantic review of plugin/permission/RPC bodies, resolve six ambiguous RPC entries, SQL field and migration mapping, UI inventory and legacy fixture environment. No phase completion claimed.
 
+## Checkpoint P00.1-005 — billing source characterization
+- 22 extracted-source synthetic billing tests executed on Netherlands lab: PASS. [Test harness](tools/characterize_billing.py), [observations](audit/billing-observations.json), [report](audit/P00.1-005.md).
+- Exact VoIP rounding and negative raw traffic delta documented as financial compatibility hazards; no behavior change yet. Six ambiguous RPC registrations located at handler-class level; full mapping pending.
+- Ledger unchanged: 336 DISCOVERED. Full runtime/differential and modern application tests NOT_RUN. Next: map observations to atomic ledger IDs, audit remaining accounting and DB/UI contracts, resolve RPC methods, build isolated legacy fixtures.
+
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
 - Source and target paths, feature IDs:
