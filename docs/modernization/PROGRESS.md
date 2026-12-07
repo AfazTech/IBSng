@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No mo
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows total: 351; DISCOVERED 342; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows total: 372; DISCOVERED 363; CHARACTERIZED 9 (extracted-source scope only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -57,6 +57,12 @@ Total baseline features UNKNOWN. Ledger rows total: 351; DISCOVERED 342; CHARACT
 - Added 15 ledger rows (6 RPC, 9 narrow billing characterization); 351 total. 166 literal RPC registrations mapped at handler level. No verified parity.
 - Netherlands: 4 deep inventory tests, 248 upstream PyRad packet/dictionary/security tests and 5 roundtrip rerun tests passed; initial combined run had one CoA Timeout; 537 legacy dictionary attributes loaded. [Closure review](audit/P00-006.md), [threat model](audit/THREAT-MODEL.md), [dependency/provenance](audit/DEPENDENCIES.md), [ADR](adr/ADR-0001-legacy-compatibility.md).
 - P00 is IN_PROGRESS; semantic inventory, license, isolated legacy runtime, performance and independent review remain open. No modern application tests executed.
+
+## Checkpoint P00-007 — original provenance and isolated legacy runtime
+- Original A1.24 GPLv2 source provenance recovered; COPYING restored and unsupported MIT claim corrected. [Provenance](audit/PROVENANCE.md).
+- Built actual isolated Debian 11/Python 2.7.18/PostgreSQL 13.16/PyGreSQL 5.1.2 runtime. Four SQL files imported, 51 tables, 17 public functions; Core init succeeded after explicit lab-only driver shim and two canonical missing seed values. Four live XML-RPC checks passed; charge Boolean encoding failure observed, further test retry blocked by SSH CONNECTION_BUSY.
+- Added 21 source-backed ledger rows; total 372. [Runtime evidence and remaining gates](audit/P00-007.md).
+- P00 stays IN_PROGRESS; complete semantic mapping, RADIUS/accounting/benchmark smoke, third-party provenance and independent review outstanding.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
