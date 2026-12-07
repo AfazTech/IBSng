@@ -1,7 +1,7 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: P00.1 IN_PROGRESS; first source-backed feature ledger and checkpoint recorded. No modern runtime, SDK, CI, migration or application tests implemented/executed.
+Status: P00.1 IN_PROGRESS; two source-backed feature discovery checkpoints recorded. No modern runtime, SDK, CI, migration or application tests implemented/executed.
 
 | Phase | State |
 |---|---|
@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; first source-backed feature ledger and checkpoint rec
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows discovered: 79; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows discovered: 173; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -28,6 +28,12 @@ Total baseline features UNKNOWN. Ledger rows discovered: 79; CHARACTERIZED 0; IM
 - Gates: 1 partial; 2 document structure checked, runtime NOT_RUN; 3–6 NOT_RUN; 7 partial; 8 review pending.
 - Blocker/limitation: local Git checkout unavailable due to DNS resolution; connector reads available. Full recursive inventory and reference runtime pending. Exact dependency lock, licensing/provenance, hardware availability, benchmark target and credential method inventory unresolved.
 - Next: P00.1 continue with full recursive baseline path manifest, then core/server XML-RPC and core/admin/user/group/charge inventory; all other source areas, UI, addons, docs and configs remain pending. Follow with characterization fixtures. No replacement application before P00 exit.
+
+## Checkpoint P00.1-002
+- Scope: RPC transport/request/response, login, admin and permission APIs, group/charge/user handlers and selected domain authorization.
+- Added 94 rows, total 173; previous rows unchanged. [Evidence and hazards](audit/P00.1-002.md). JSONL parse, required keys, unique IDs, baseline/state and previous-prefix checks passed in JS. No functional tests.
+- Gates: 1 partial; 2 structure checked, runtime NOT_RUN; 3–6 NOT_RUN; 7 partial; 8 review pending.
+- Next: full recursive path manifest; permission definitions, user plugins, action managers, financial rules, VoIP tariffs; remaining UI/config/addons and runtime characterization. No replacement application before P00 exit.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
