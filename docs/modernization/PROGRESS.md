@@ -35,6 +35,13 @@ Total baseline features UNKNOWN. Ledger rows discovered: 173; CHARACTERIZED 0; I
 - Gates: 1 partial; 2 structure checked, runtime NOT_RUN; 3–6 NOT_RUN; 7 partial; 8 review pending.
 - Next: full recursive path manifest; permission definitions, user plugins, action managers, financial rules, VoIP tariffs; remaining UI/config/addons and runtime characterization. No replacement application before P00 exit.
 
+## Checkpoint P00.1-003 — remote lab and automated inventory
+- Remote checkout and pinned baseline fetch succeeded on Netherlands Ubuntu lab. Previous DNS blocker does not apply there.
+- Full recursive inventory: 2147 tracked paths. Lexical candidate index generated (8676 candidates, NOT feature count). [Inventory script](tools/inventory.py), [summary](audit/baseline-summary.json), [lab evidence](audit/P00.1-003.md).
+- Structural inventory checks PASS; no legacy application tests. Ledger unchanged at 173 DISCOVERED. Full semantic inventory and runtime characterization remain pending.
+- Constraints: ~4.1 GB free, PHP/Python older than proposed baseline, no Docker/Node/psql; root SSH account, use non-root isolated runtime before executing legacy code.
+- Next: bulk review candidate index; no need for per-file GitHub reads.
+
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
 - Source and target paths, feature IDs:
