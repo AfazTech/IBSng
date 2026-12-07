@@ -1,7 +1,7 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: P00.1 IN_PROGRESS; two source-backed feature discovery checkpoints recorded. No modern runtime, SDK, CI, migration or application tests implemented/executed.
+Status: P00.1 IN_PROGRESS; bulk source-backed contract discovery underway. No modern runtime, SDK, CI, migration or application tests implemented/executed.
 
 | Phase | State |
 |---|---|
@@ -20,7 +20,7 @@ Status: P00.1 IN_PROGRESS; two source-backed feature discovery checkpoints recor
 | P12 Release | NOT_STARTED |
 
 ## Feature counts
-Total baseline features UNKNOWN. Ledger rows discovered: 173; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
+Total baseline features UNKNOWN. Ledger rows discovered: 336; CHARACTERIZED 0; IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
 ## Checkpoint P00.1-001
 - Scope: selected source paths at pinned baseline, ledger initialization, source-derived hazards and planned scenarios.
@@ -41,6 +41,11 @@ Total baseline features UNKNOWN. Ledger rows discovered: 173; CHARACTERIZED 0; I
 - Structural inventory checks PASS; no legacy application tests. Ledger unchanged at 173 DISCOVERED. Full semantic inventory and runtime characterization remain pending.
 - Constraints: ~4.1 GB free, PHP/Python older than proposed baseline, no Docker/Node/psql; root SSH account, use non-root isolated runtime before executing legacy code.
 - Next: bulk review candidate index; no need for per-file GitHub reads.
+
+## Checkpoint P00.1-004 — bulk contract inventory
+- 423 static contract candidates across RPC, permissions, user extensions and SQL. Added 163 DISCOVERED ledger entries (112 RPC, 51 permission registry definitions); 336 total; previous entries preserved. Six unresolved RPC registrations remain in catalog.
+- [Evidence and caveats](audit/P00.1-004.md), [extractor](tools/contract_inventory.py), [unit tests](tools/test_contract_inventory.py), [catalogs](audit/contracts/). Executed five extractor unit tests on Netherlands lab: PASS. JSONL counts, unique IDs and prefix checked. No application tests or verified parity.
+- Next: semantic review of plugin/permission/RPC bodies, resolve six ambiguous RPC entries, SQL field and migration mapping, UI inventory and legacy fixture environment. No phase completion claimed.
 
 ## Checkpoint template (append per task)
 - Task / state / date UTC:
