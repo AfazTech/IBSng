@@ -44,7 +44,7 @@ type Snapshot struct {
 	StartedAt *time.Time `json:"started_at,omitempty"`
 	ReadyAt   *time.Time `json:"ready_at,omitempty"`
 	Failures  []Failure  `json:"failures"`
-	UptimeMS int64 `json:"uptime_ms"`
+	UptimeMS  int64      `json:"uptime_ms"`
 }
 
 type Controller struct {

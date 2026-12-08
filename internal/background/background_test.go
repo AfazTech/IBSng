@@ -92,3 +92,56 @@ func TestPublicStartAndStoppedTick(t *testing.T) {
 		t.Fatal("still active")
 	}
 }
+
+func TestUnexpectedSchedulerStop(t *testing.T) {
+	var out bytes.Buffer
+	log := slog.New(slog.NewJSONHandler(&out, nil))
+	b, err := start(context.Background(), workers.DefaultLimits(), log, time.Hour, time.Millisecond)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b.schedule.Stop()
+	select {
+	case <-b.done:
+	case <-time.After(time.Second):
+		t.Fatal("failed scheduler not detected")
+	}
+	if b.Snapshot().Active || !strings.Contains(out.String(), "jobs.scheduler_failed") {
+		t.Fatal("failure not visible")
+	}
+	if err := b.Stop(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestStopDeadline(t *testing.T) {
+	log := slog.New(slog.NewJSONHandler(io.Discard, nil))
+	b, err := Start(context.Background(), workers.DefaultLimits(), log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	entered := make(chan struct{})
+	release := make(chan struct{})
+	ch, err := b.pool.Submit(context.Background(), workers.Main, func(ctx context.Context) error { close(entered); <-ctx.Done(); <-release; return ctx.Err() })
+	if err != nil {
+		t.Fatal(err)
+	}
+	<-entered
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Millisecond)
+	defer cancel()
+	if err := b.Stop(ctx); !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatal(err)
+	}
+	close(release)
+	select {
+	case err := <-ch:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatal(err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("worker not canceled")
+	}
+	if err := b.Stop(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}

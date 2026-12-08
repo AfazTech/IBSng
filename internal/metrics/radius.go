@@ -18,19 +18,19 @@ const (
 var ErrMetric = errors.New("invalid or exhausted RADIUS metric")
 
 type PacketSnapshot struct {
-	Handled uint64 `json:"handled"`
-	Duplicates uint64 `json:"duplicates"`
+	Handled     uint64  `json:"handled"`
+	Duplicates  uint64  `json:"duplicates"`
 	MeanSeconds float64 `json:"mean_seconds"`
-	MaxSeconds float64 `json:"max_seconds"`
+	MaxSeconds  float64 `json:"max_seconds"`
 }
 
 type RadiusSnapshot struct {
 	Authentication PacketSnapshot `json:"authentication"`
-	Accounting PacketSnapshot `json:"accounting"`
+	Accounting     PacketSnapshot `json:"accounting"`
 }
 
 type Radius struct {
-	mu sync.Mutex
+	mu     sync.Mutex
 	values [2]PacketSnapshot
 }
 
