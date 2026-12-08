@@ -1,0 +1,124 @@
+package logging
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"testing"
+)
+
+func TestStreamsAndRotation(t *testing.T) {
+	dir := t.TempDir()
+	s, err := Open(dir, 4096, 2, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 4; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := 0; j < 80; j++ {
+				s.App.Info("startup event", "event", "test.app")
+			}
+		}()
+	}
+	wg.Wait()
+	s.Access.Info("request", "event", "test.access", "status", 200)
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"app.log", "app.log.1", "app.log.2", "api-access.log"} {
+		data, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil || len(data) == 0 || len(data) > 4096 {
+			t.Fatalf("%s: size %d, err %v", name, len(data), err)
+		}
+		for _, line := range bytes.Split(bytes.TrimSpace(data), []byte("\n")) {
+			var event map[string]any
+			if err := json.Unmarshal(line, &event); err != nil {
+				t.Fatal(err)
+			}
+			want := "app"
+			if name == "api-access.log" {
+				want = "api-access"
+			}
+			if event["category"] != want || !strings.HasSuffix(event["time"].(string), "Z") {
+				t.Fatalf("unexpected event: %v", event)
+			}
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "app.log.3")); !os.IsNotExist(err) || s.Dropped() != 0 {
+		t.Fatal("retention or writes failed")
+	}
+	reopened, err := Open(dir, 4096, 2, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reopened.Access.Info("restart")
+	if err := reopened.Close(); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := os.ReadFile(filepath.Join(dir, "api-access.log"))
+	if !bytes.Contains(data, []byte("test.access")) || !bytes.Contains(data, []byte("restart")) {
+		t.Fatal("restart did not append")
+	}
+}
+
+func TestDroppedAndConsole(t *testing.T) {
+	var out bytes.Buffer
+	s, err := Open(t.TempDir(), 4096, 1, &out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info(strings.Repeat("x", 5000))
+	if s.Dropped() != 1 || !strings.Contains(out.String(), "logging.write_failed") {
+		t.Fatal("missing dropped event diagnostic")
+	}
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info("closed")
+	if s.Dropped() != 2 {
+		t.Fatal("missing closed diagnostic")
+	}
+	console, err := Open("", 4096, 1, &out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	console.Access.Info("console")
+	if !strings.Contains(out.String(), "\"category\":\"api-access\"") {
+		t.Fatal("missing console event")
+	}
+}
+
+func TestUnsafePaths(t *testing.T) {
+	if _, err := Open("relative", 4096, 1, io.Discard); err == nil {
+		t.Fatal("relative directory accepted")
+	}
+	if _, err := Open("", 1, 0, io.Discard); err == nil {
+		t.Fatal("invalid limits accepted")
+	}
+	dir := t.TempDir()
+	if runtime.GOOS != "windows" {
+		if err := os.Chmod(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Open(dir, 4096, 1, io.Discard); err == nil {
+			t.Fatal("public directory accepted")
+		}
+		if err := os.Chmod(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Mkdir(filepath.Join(dir, "app.log"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Open(dir, 4096, 1, io.Discard); err == nil {
+		t.Fatal("non-regular log accepted")
+	}
+}

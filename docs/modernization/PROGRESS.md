@@ -41,6 +41,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - gofmt/vet, 4 named tests, race tests, statically linked Linux build and real HTTP/SIGTERM/JSON log smoke passed. CLI coverage 57.8%, HTTP 90.0%; target Go 1.27.4, CI and remaining quality gates not yet qualified. P01 remains IN_PROGRESS.
 - Next: target toolchain and dependency qualification, CLI coverage, embedded Vue build and separated logging foundation. No legacy feature status changes.
 
+## P01.2-001 — config and operational log streams (2026-12-08)
+- Independent foundation slice while exact target toolchain/dependency qualification remains open; no legacy behavior replaced. Implement strict bounded JSON configuration, optional CLI config file and explicit listen override; split app/API access JSON streams, UTC timestamps, size rotation, fixed archive count, private directory/file checks, drop counter/fallback, HTTP log data minimization. Tests added. All required additional log categories and durable audit remain pending.
+- No legacy ledger promotion. New foundation behaviors tracked as NEW-FND-001 and NEW-FND-002 in [new-features](foundation/new-features.jsonl). This implementation commit does not claim tests executed yet. P01 remains IN_PROGRESS.
+- Next: verify this exact source and record evidence; qualify target toolchain, add missing logging controls and embedded Vue. No phase gate waiver.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

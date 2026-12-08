@@ -6,14 +6,15 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"log/slog"
 	"net"
 	"os"
 	"os/signal"
 	"runtime"
 	"syscall"
 
+	"github.com/AfazTech/IBSng/internal/config"
 	"github.com/AfazTech/IBSng/internal/httpserver"
+	"github.com/AfazTech/IBSng/internal/logging"
 )
 
 func main() {
@@ -46,7 +47,8 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 	case "serve":
 		fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 		fs.SetOutput(errOut)
-		listen := fs.String("listen", "127.0.0.1:8080", "local numeric loopback IP and port")
+		listen := fs.String("listen", "", "override local numeric loopback IP and port")
+		configPath := fs.String("config", "", "path to JSON configuration")
 		if err := fs.Parse(args[1:]); err != nil {
 			if errors.Is(err, flag.ErrHelp) {
 				return 0
@@ -57,12 +59,32 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			fmt.Fprintln(errOut, "unexpected arguments")
 			return 2
 		}
-		addr, err := httpserver.ParseListen(*listen)
+		cfg, err := config.Load(*configPath)
 		if err != nil {
 			fmt.Fprintln(errOut, err)
 			return 2
 		}
-		log := slog.New(slog.NewJSONHandler(errOut, nil)).With("category", "app", "module", "http")
+		fs.Visit(func(f *flag.Flag) {
+			if f.Name == "listen" {
+				cfg.Listen = *listen
+			}
+		})
+		addr, err := httpserver.ParseListen(cfg.Listen)
+		if err != nil {
+			fmt.Fprintln(errOut, err)
+			return 2
+		}
+		logs, err := logging.Open(cfg.Logging.Directory, cfg.Logging.MaxBytes, cfg.Logging.Backups, errOut)
+		if err != nil {
+			fmt.Fprintln(errOut, err)
+			return 1
+		}
+		defer func() {
+			if err := logs.Close(); err != nil {
+				fmt.Fprintln(errOut, "cannot close log streams")
+			}
+		}()
+		log := logs.App.With("module", "http")
 		var lc net.ListenConfig
 		ln, err := lc.Listen(ctx, "tcp", addr.String())
 		if err != nil {
@@ -70,7 +92,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			return 1
 		}
 		defer ln.Close()
-		if err := httpserver.Serve(ctx, ln, log); err != nil {
+		if err := httpserver.Serve(ctx, ln, log, logs.Access); err != nil {
 			log.Error("HTTP server stopped with error", "event", "http.failed")
 			return 1
 		}

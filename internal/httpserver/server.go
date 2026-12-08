@@ -33,10 +33,43 @@ func Handler() http.Handler {
 	return mux
 }
 
+type statusWriter struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *statusWriter) WriteHeader(status int) {
+	if w.status == 0 {
+		w.status = status
+		w.ResponseWriter.WriteHeader(status)
+	}
+}
+
+func (w *statusWriter) Write(p []byte) (int, error) {
+	if w.status == 0 {
+		w.WriteHeader(http.StatusOK)
+	}
+	return w.ResponseWriter.Write(p)
+}
+
+// AccessHandler records only a fixed event name, status and elapsed time.
+// No raw URL, header, client address, body or arbitrary method is logged.
+func AccessHandler(next http.Handler, log *slog.Logger) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		started := time.Now()
+		rec := &statusWriter{ResponseWriter: w}
+		next.ServeHTTP(rec, r)
+		if rec.status == 0 {
+			rec.status = http.StatusOK
+		}
+		log.Info("HTTP request completed", "event", "http.request", "module", "http", "status", rec.status, "duration_us", time.Since(started).Microseconds())
+	})
+}
+
 // Serve owns the HTTP lifecycle until cancellation or a listener failure.
-func Serve(ctx context.Context, ln net.Listener, log *slog.Logger) error {
+func Serve(ctx context.Context, ln net.Listener, log, access *slog.Logger) error {
 	srv := &http.Server{
-		Handler:           Handler(),
+		Handler:           AccessHandler(Handler(), access),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

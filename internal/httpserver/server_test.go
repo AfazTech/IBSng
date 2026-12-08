@@ -1,6 +1,8 @@
 package httpserver
 
 import (
+	"bytes"
+	"strings"
 	"context"
 	"io"
 	"log/slog"
@@ -57,7 +59,7 @@ func TestServeLifecycle(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	result := make(chan error, 1)
-	go func() { result <- Serve(ctx, ln, slog.New(slog.NewJSONHandler(io.Discard, nil))) }()
+	go func() { result <- Serve(ctx, ln, slog.New(slog.NewJSONHandler(io.Discard, nil)), slog.New(slog.NewJSONHandler(io.Discard, nil))) }()
 	client := &http.Client{Timeout: 2 * time.Second}
 	resp, err := client.Get("http://" + ln.Addr().String() + "/health/live")
 	if err != nil {
@@ -75,5 +77,18 @@ func TestServeLifecycle(t *testing.T) {
 		}
 	case <-time.After(7 * time.Second):
 		t.Fatal("server did not stop")
+	}
+}
+
+func TestAccessLogRedaction(t *testing.T) {
+	var output bytes.Buffer
+	log := slog.New(slog.NewJSONHandler(&output, nil))
+	h := AccessHandler(Handler(), log)
+	req := httptest.NewRequest("GET", "/secret-canary?token=secret-canary", nil)
+	req.Header.Set("Authorization", "secret-canary")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != 404 || !strings.Contains(output.String(), "\"status\":404") || strings.Contains(output.String(), "secret-canary") {
+		t.Fatalf("unexpected access log or status: %d", rec.Code)
 	}
 }

@@ -1,0 +1,56 @@
+package config
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestLoad(t *testing.T) {
+	cfg, err := Load("")
+	if err != nil || cfg != Default() {
+		t.Fatalf("defaults: %v %v", cfg, err)
+	}
+	for _, tc := range []struct {
+		name, input string
+		ok bool
+	}{
+		{"defaults", "{}", true},
+		{"overrides", "{\"listen\":\"127.0.0.1:9000\",\"logging\":{\"max_bytes\":4096,\"backups\":2}}", true},
+		{"unknown", "{\"password\":\"secret-canary\"}", false},
+		{"nested", "{\"logging\":{\"other\":true}}", false},
+		{"trailing", "{} {}", false},
+		{"null", "null", false},
+		{"empty", "", false},
+		{"wrong-version", "{\"version\":2}", false},
+		{"listen", "{\"listen\":\"\"}", false},
+		{"relative", "{\"logging\":{\"directory\":\"logs\"}}", false},
+		{"size", "{\"logging\":{\"max_bytes\":10}}", false},
+		{"backups", "{\"logging\":{\"backups\":0}}", false},
+		{"large", strings.Repeat(" ", 65537), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			p := filepath.Join(t.TempDir(), "config.json")
+			if err := os.WriteFile(p, []byte(tc.input), 0600); err != nil {
+				t.Fatal(err)
+			}
+			got, err := Load(p)
+			if (err == nil) != tc.ok {
+				t.Fatalf("got %v, error %v", got, err)
+			}
+			if err != nil && strings.Contains(err.Error(), "secret-canary") {
+				t.Fatal("secret leaked")
+			}
+			if tc.name == "overrides" && (got.Listen != "127.0.0.1:9000" || got.Logging.Backups != 2 || got.Logging.MaxBytes != 4096) {
+				t.Fatalf("incorrect overrides: %+v", got)
+			}
+		})
+	}
+	if _, err := Load(filepath.Join(t.TempDir(), "missing")); err == nil {
+		t.Fatal("missing file accepted")
+	}
+	if _, err := Load(t.TempDir()); err == nil {
+		t.Fatal("directory accepted")
+	}
+}
