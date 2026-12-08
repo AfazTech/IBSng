@@ -166,8 +166,8 @@ type rotator struct {
 	maxAge   time.Duration
 	openedAt time.Time
 	compress bool
-	minFree int64
-	free func(string)(uint64,error)
+	minFree  int64
+	free     func(string) (uint64, error)
 }
 
 func privateFile(path string) error {
@@ -221,7 +221,9 @@ func (r *rotator) Write(p []byte) (int, error) {
 			return 0, err
 		}
 	}
-	if err:=r.checkSpace(uint64(len(p)));err!=nil{return 0,err}
+	if err := r.checkSpace(uint64(len(p))); err != nil {
+		return 0, err
+	}
 	n, err := r.file.Write(p)
 	r.size += int64(n)
 	return n, err
@@ -244,8 +246,12 @@ func (r *rotator) rotate() error {
 	openErr := r.open()
 	if shiftErr == nil && r.compress {
 		// Reserve worst-case temporary gzip overhead. Raw archive is retained on error.
-		info, statErr:=os.Stat(r.archive(1))
-		if statErr!=nil{shiftErr=statErr}else if shiftErr=r.checkSpace(uint64(info.Size())+uint64(info.Size())/100+4096);shiftErr==nil{shiftErr = compressArchive(r.archive(1))}
+		info, statErr := os.Stat(r.archive(1))
+		if statErr != nil {
+			shiftErr = statErr
+		} else if shiftErr = r.checkSpace(uint64(info.Size()) + uint64(info.Size())/100 + 4096); shiftErr == nil {
+			shiftErr = compressArchive(r.archive(1))
+		}
 	}
 	return errors.Join(shiftErr, openErr)
 }

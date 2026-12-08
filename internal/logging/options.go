@@ -15,7 +15,7 @@ type Options struct {
 	Backups       int                        `json:"backups"`
 	Level         string                     `json:"level"`
 	Queue         int                        `json:"queue"`
-	MinFreeBytes int64 `json:"min_free_bytes"`
+	MinFreeBytes  int64                      `json:"min_free_bytes"`
 	MaxAgeSeconds int                        `json:"max_age_seconds"`
 	Compress      bool                       `json:"compress"`
 	Streams       map[Category]StreamOptions `json:"streams"`

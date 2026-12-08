@@ -4,6 +4,6 @@ package logging
 
 import "errors"
 
-func availableBytes(string)(uint64,error){
- return 0,errors.New("unsupported free-space query")
+func availableBytes(string) (uint64, error) {
+	return 0, errors.New("unsupported free-space query")
 }

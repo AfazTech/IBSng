@@ -42,9 +42,11 @@ func (r *rotator) shift() error {
 	}
 	// Explicitly configured retention also prunes historical higher slots on
 	// rotation. Only registered stream archive names are touched.
-	for i:=r.backups;i<=10;i++{
-		if p:=slots[i];p!=""{
-			if err:=os.Remove(p);err!=nil{return err}
+	for i := r.backups; i <= 10; i++ {
+		if p := slots[i]; p != "" {
+			if err := os.Remove(p); err != nil {
+				return err
+			}
 		}
 	}
 	for i := r.backups - 1; i >= 1; i-- {
