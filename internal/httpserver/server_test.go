@@ -220,3 +220,15 @@ func TestBackgroundHealth(t *testing.T) {
 		t.Fatal(rec.Code, rec.Body.String())
 	}
 }
+
+func FuzzParseListen(f *testing.F) {
+	for _, seed := range []string{"127.0.0.1:8080", "[::1]:8080", "0.0.0.0:80", "localhost:80", "127.0.0.1:0", "bad"} {
+		f.Add(seed)
+	}
+	f.Fuzz(func(t *testing.T, input string) {
+		addr, err := ParseListen(input)
+		if err == nil && (!addr.IsValid() || !addr.Addr().IsLoopback() || addr.Port() == 0 || addr.Addr().Zone() != "") {
+			t.Fatal("unsafe listener accepted")
+		}
+	})
+}

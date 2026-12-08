@@ -44,6 +44,7 @@ type Snapshot struct {
 	StartedAt *time.Time `json:"started_at,omitempty"`
 	ReadyAt   *time.Time `json:"ready_at,omitempty"`
 	Failures  []Failure  `json:"failures"`
+	UptimeMS int64 `json:"uptime_ms"`
 }
 
 type Controller struct {
@@ -83,7 +84,7 @@ func (c *Controller) Start(ctx context.Context, hooks []Hook) error {
 	c.cancel = cancel
 	c.active = true
 	c.state = Starting
-	c.started = time.Now().UTC()
+	c.started = time.Now()
 	c.mu.Unlock()
 	defer cancel()
 
@@ -171,8 +172,9 @@ func (c *Controller) Snapshot() Snapshot {
 	defer c.mu.Unlock()
 	s := Snapshot{State: c.state, Failures: append([]Failure{}, c.failures...)}
 	if !c.started.IsZero() {
-		v := c.started
+		v := c.started.UTC()
 		s.StartedAt = &v
+		s.UptimeMS = time.Since(c.started).Milliseconds()
 	}
 	if !c.ready.IsZero() {
 		v := c.ready

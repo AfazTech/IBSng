@@ -91,6 +91,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Runtime wiring tested on Go 1.27.4 with actual Vue and clean-path smoke; backlog checker corrected to main worker priority 10 and ERROR severity with sanitized age only. Follow-up endpoint test coverage HTTP 96.0%; background and CLI package coverage still below 90 (84.6%, 88.2%), exact commit e7f77d3fbbd2af1c3619e35c486de719b1c7bbbc CI pending.
 - Added portable best-effort free-space guard (Linux/macOS statfs, Windows GetDiskFreeSpaceEx), default reserve 64MiB, compression temporary-space guard and retention reduction on rotation. No global disk reservation or OS mutation. Tests added; target execution pending. P01 remains IN_PROGRESS.
 
+## P01.4-008 — metrics contracts and fuzz gates (2026-12-08)
+- Go 1.27.4 lab disk reserve and archive retention tests, full embedded UI build and standalone smoke passed; logging statement coverage 91.2%. Exact formatted source 78a04937c6ee7563217d8f0b63fdacd6630e144b.
+- Added immutable typed RADIUS handled/duplicate/mean/max metric contract (LEG-0018–0025, 0036) with no fabricated packet events; real transport wiring and differential timing remain P04. Local process snapshot gains monotonic uptime. Config and loopback parsing bounded fuzz targets and CI execution added. Tests pending execution.
+- P01 remains IN_PROGRESS; semantic dispositions, full logging controls, performance and independent phase review remain required. No ledger promotion.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

@@ -50,6 +50,14 @@ func Load(path string) (Config, error) {
 	if err != nil || len(data) > maxConfigBytes {
 		return Config{}, errors.New("cannot read configuration or size limit exceeded")
 	}
+	return decode(data)
+}
+
+func decode(data []byte) (Config, error) {
+	cfg := Default()
+	if len(data) > maxConfigBytes {
+		return Config{}, errors.New("configuration size limit exceeded")
+	}
 	if err := checkObject(json.NewDecoder(bytes.NewReader(data)), ""); err != nil {
 		return Config{}, err
 	}
