@@ -30,11 +30,9 @@ def read_profile(path):
                 raise ValueError("unexpected source outside modern runtime")
             key = (file, int(sl), int(sc), int(el), int(ec))
             size = int(size)
-            if size < 1:
-                raise ValueError("invalid statement count")
             if key in blocks:
                 raise ValueError("duplicate coverage block")
-            if key[1:3] >= key[3:5]:
+            if key[1:3] > key[3:5] or (size and key[1:3] == key[3:5]):
                 raise ValueError("invalid block extent")
             blocks[key] = (size, int(hit))
     if not blocks:
