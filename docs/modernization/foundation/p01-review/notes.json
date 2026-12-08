@@ -473,6 +473,11 @@
       "migration",
       "Upgrade adds missing cleanup/fast dial settings",
       "Idempotent migration and fresh/upgrade equivalence"
+    ],
+    "core/lib/pysnmp/__init__.py": [
+      "snmp",
+      "Module docstring identifies SNMP v1/v2c and ASN.1 toolkit and Ilya Etingof 1999–2002 copyright; no executable body.",
+      "Retain provenance and license review; no-copy replacement, confirm package import behavior."
     ]
   },
   "configGroups": {
