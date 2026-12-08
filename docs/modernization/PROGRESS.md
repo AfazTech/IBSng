@@ -63,6 +63,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Target qualification and exit review](foundation/P01.3-001.md): real Go 1.27.4, locked Vue build, static executable and native smoke, 19 tests + 19 subtests, reproducible build; candidate SQLite/RADIUS and driver checks PASS. Final code e27d5aae3fc61f209c69bdb1f1d37e90ced32aed CI [48006145583](https://github.com/AfazTech/IBSng/actions/runs/48006145583) green on Linux, Windows and macOS.
 - Frozen P01 handoff: 890 assigned records (48 named, 75 prior, 165 paths, 602 symbols). [Deterministic pending-review queue](tools/p01_review_register.py) verified twice against frozen hash; no dispositions claimed. Remaining semantic, logging, performance, security and independent review gates prevent P01 DONE. P02 NOT_STARTED. No legacy promotion.
 
+## P01 source review — 2026-12-08
+- [Review checkpoint](foundation/p01-review/README.md), [manifest](foundation/p01-review/summary.json), [notes](foundation/p01-review/notes.json): all 890 assigned IDs screened against 172 pinned baseline sources, 1,170 text files indexed. 48 named source observations, 75 config records (52 keys), 602 tokenized symbol spans, 165 file records; 100 matching bytecode fingerprints, six drift records, seven empty package markers, one archive and 51 source/config/provenance records.
+- Generator `171238902c268ca5f773defd887502252fec11da` ran twice with identical output; GitHub evidence commit `f54acf6790a452b7ea9938e906eb959bcf52e0cb` fetched and all 14 shard hashes/notes hash/exact 890 ID set validated PASS. No new runtime tests or legacy promotion. Detailed semantic, call-site/permission/data and independent review remain open; P01 IN_PROGRESS. Next: implement and test lifecycle, scheduler, workers, config, metrics/logging and reconcile shared library/reference obligations before closure.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
