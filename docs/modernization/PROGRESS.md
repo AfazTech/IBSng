@@ -147,6 +147,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Go 1.27.4 lab gofmt, go vet ./internal/metrics and go test -count=20 -cover ./internal/metrics PASS (100% statements), formatted code from fb979b0. [Statistics crosswalk](foundation/p01-review/statistics-review.jsonl) (8 source/call-site notes supporting LEG-0603, separate from frozen P01 symbol IDs; partial only). No phase closure or VERIFIED promotion.
 - Dependency inventory observation: main Go module has no external Go dependency; candidate qualification module includes GPL-compatible-review-required third-party notices, including MPL-2.0 MySQL candidate and SQLite/libc multi-license notices. Frontend lock contains 108 entries, 71 installed Linux packages, all declared license metadata present; license labels are not distribution approval. Full candidate/transitive and embedded frontend notice/security review still open.
 
+## P01 dependency inventory and final local verification
+- [Dependency review](foundation/P01-DEPENDENCY-REVIEW.md) and [actual notice hash inventory](foundation/dependency-license-inventory.json): 17 used qualification Go modules, 108 npm lock entries (71 installed Linux), 24 non-dev entries with actual notice files; root binary has no third-party Go modules. No final license clearance.
+- Exact app 51bd69f: tagged vet/tests 14 packages, 7 qualification tests, four coverage harness tests, combined 1888/2018 = 93.558%, static build and expanded standalone smoke PASS. Coverage-gate CI 48061302214 green all three OS; final source CI not confirmed at capture. P01 IN_PROGRESS; no frozen scope or gate waiver.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

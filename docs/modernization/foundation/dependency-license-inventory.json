@@ -1,0 +1,1319 @@
+{
+  "go_runtime_external_modules": [],
+  "go_toolchain_notices": [
+    {
+      "file": "LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "file": "PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    }
+  ],
+  "go_qualification_used": [
+    {
+      "module": "filippo.io/edwards25519",
+      "version": "v1.2.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        }
+      ]
+    },
+    {
+      "module": "github.com/dustin/go-humanize",
+      "version": "v1.1.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71"
+        }
+      ]
+    },
+    {
+      "module": "github.com/go-sql-driver/mysql",
+      "version": "v1.11.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ]
+    },
+    {
+      "module": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgpassfile",
+      "version": "v1.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "adb1663fda031df8f4344aa68f299fd87d80353e31339406742ded21dae65702"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgservicefile",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fc505773403fe869ed64cc2235cdd13988a427bb7e3a7e7004a3f4b27420f8fc"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgx/v5",
+      "version": "v5.13.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/puddle/v2",
+      "version": "v2.2.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2d50e98a4900b4d6457a38d39c1432fdc156fc2f7b365f2e33ec9344acbb0057"
+        }
+      ]
+    },
+    {
+      "module": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d"
+        }
+      ]
+    },
+    {
+      "module": "github.com/sergle/radius/v2",
+      "version": "v2.3.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "814219942efb61ec4d5d800ab44f37b1ade79fba26771734b036be39913670b8"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sync",
+      "version": "v0.24.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.49.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/text",
+      "version": "v0.41.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "modernc.org/libc",
+      "version": "v1.80.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "95ff867eb55a56935fa7492406cfa953fb7c13ca73f4c0a86ae05756b4605600"
+        },
+        {
+          "file": "LICENSE-3RD-PARTY.md",
+          "sha256": "f597097efe3d97021f89170746bd3a0fb9a8b6fb26b82043ed68a4e0283bee6c"
+        }
+      ]
+    },
+    {
+      "module": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "bfa9bf72a72ca009fd62a8f84fca3dca67e51d93af96352723646599898b6cf5"
+        }
+      ]
+    },
+    {
+      "module": "modernc.org/memory",
+      "version": "v1.12.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "59895e669f48f168b6b858358f6005779cdf40a265f7828813061b56af67b496"
+        },
+        {
+          "file": "LICENSE-GO",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        },
+        {
+          "file": "LICENSE-LOGO",
+          "sha256": "5ae5bee3072a841376451b48d8cfcec7188e10543926d5870828d36c8a750dc5"
+        },
+        {
+          "file": "LICENSE-MMAP-GO",
+          "sha256": "c2eba69f20d05414538c3a5df7694dde392e065ff70882e1625e90f5d6659fff"
+        }
+      ]
+    },
+    {
+      "module": "modernc.org/sqlite",
+      "version": "v1.64.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822"
+        },
+        {
+          "file": "LICENSE-3RD-PARTY.md",
+          "sha256": "f4a00ade8f4057ab0ea49097d9c459df8559fcf10ca78da0c950343fb7428d37"
+        },
+        {
+          "file": "LICENSE-SQLITE",
+          "sha256": "8438c9c89b849131ead81d5435cb97fcf052df5b0b286dda8a2d4c29e6cb3fd0"
+        },
+        {
+          "file": "LICENSE-SQLITE_VEC",
+          "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea"
+        }
+      ]
+    }
+  ],
+  "npm_lock": [
+    {
+      "path": "node_modules/@babel/helper-string-parser",
+      "version": "7.29.17",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@babel/parser",
+      "version": "7.29.17",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2e97627cb278aa7556fb9e8817368302301a595b6c7582512b8d74c57b773652"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@babel/types",
+      "version": "7.29.17",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@jridgewell/remapping",
+      "version": "2.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@oxc-project/types",
+      "version": "0.160.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-android-arm-eabi",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-android-arm64",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-darwin-arm64",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-darwin-x64",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-freebsd-x64",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-x64-musl",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-openharmony-arm64",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-wasm32-wasi",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@rolldown/pluginutils",
+      "version": "1.1.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/node",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-android-arm64",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-darwin-arm64",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-darwin-x64",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-freebsd-x64",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-linux-arm-gnueabihf",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-linux-arm64-gnu",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-linux-arm64-musl",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-linux-x64-musl",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core",
+      "version": "1.11.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime",
+      "version": "1.11.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+      "version": "1.2.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
+      "version": "1.2.2",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util",
+      "version": "0.10.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib",
+      "version": "2.8.1",
+      "license_metadata": "0BSD",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "0BSD",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-win32-arm64-msvc",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/@tailwindcss/vite",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@vitejs/plugin-vue",
+      "version": "6.1.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@volar/language-core",
+      "version": "2.4.32",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@volar/language-service",
+      "version": "2.4.32",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@volar/source-map",
+      "version": "2.4.32",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@volar/typescript",
+      "version": "2.4.32",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@vue/compiler-core",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/compiler-dom",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/compiler-sfc",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/compiler-sfc/node_modules/magic-string",
+      "version": "0.30.21",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/compiler-ssr",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/language-core",
+      "version": "3.4.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/@vue/reactivity",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/runtime-core",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/runtime-dom",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/server-renderer",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/@vue/shared",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/alien-signals",
+      "version": "3.2.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/csstype",
+      "version": "3.2.4",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/detect-libc",
+      "version": "2.1.2",
+      "license_metadata": "Apache-2.0",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "Apache-2.0",
+      "notices": []
+    },
+    {
+      "path": "node_modules/enhanced-resolve",
+      "version": "5.27.2",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/entities",
+      "version": "7.0.1",
+      "license_metadata": "BSD-2-Clause",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "BSD-2-Clause",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/estree-walker",
+      "version": "2.0.2",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "8a6dcbabe7179f9c8489c08a7d874d0f1e093ae7449e03756ccf87cb9d0e296e"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/fdir",
+      "version": "6.5.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/fsevents",
+      "version": "2.3.3",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/graceful-fs",
+      "version": "4.2.12",
+      "license_metadata": "BlueOak-1.0.0",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "BlueOak-1.0.0",
+      "notices": []
+    },
+    {
+      "path": "node_modules/jiti",
+      "version": "2.7.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MPL-2.0",
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-android-arm64",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MPL-2.0",
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license_metadata": "MPL-2.0",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/magic-string",
+      "version": "1.4.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/muggle-string",
+      "version": "0.4.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/nanoid",
+      "version": "3.3.20",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/napi-windows-process-start-time",
+      "version": "0.1.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": false,
+      "installed_license": null,
+      "notices": []
+    },
+    {
+      "path": "node_modules/path-browserify",
+      "version": "1.0.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/picocolors",
+      "version": "1.1.1",
+      "license_metadata": "ISC",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "ISC",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/picomatch",
+      "version": "4.0.7",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/postcss",
+      "version": "8.5.34",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/rolldown",
+      "version": "1.3.4",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/source-map-js",
+      "version": "1.3.0",
+      "license_metadata": "BSD-3-Clause",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "BSD-3-Clause",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/tailwindcss",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/tapable",
+      "version": "2.3.6",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/tinyglobby",
+      "version": "0.2.17",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/typescript",
+      "version": "5.9.3",
+      "license_metadata": "Apache-2.0",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "LICENSE.txt",
+          "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/vite",
+      "version": "8.4.1",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vscode-jsonrpc",
+      "version": "10.0.2",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vscode-languageserver-protocol",
+      "version": "3.18.7",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vscode-languageserver-textdocument",
+      "version": "1.0.16",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vscode-languageserver-types",
+      "version": "3.18.6",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vscode-uri",
+      "version": "3.2.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    },
+    {
+      "path": "node_modules/vue",
+      "version": "3.5.47",
+      "license_metadata": "MIT",
+      "dev": false,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "path": "node_modules/vue-tsc",
+      "version": "3.4.0",
+      "license_metadata": "MIT",
+      "dev": true,
+      "installed_linux": true,
+      "installed_license": "MIT",
+      "notices": []
+    }
+  ]
+}
