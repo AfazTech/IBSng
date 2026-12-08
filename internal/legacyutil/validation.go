@@ -16,8 +16,8 @@ var (
 
 // LegacyMAC preserves the Python regex's terminal-newline quirk for inspection.
 // ValidMAC is the strict form required for a live device identifier.
-func LegacyMAC(s string) bool { return macPattern.MatchString(strings.TrimSuffix(s, "\n")) }
-func ValidMAC(s string) bool { return macPattern.MatchString(s) }
+func LegacyMAC(s string) bool       { return macPattern.MatchString(strings.TrimSuffix(s, "\n")) }
+func ValidMAC(s string) bool        { return macPattern.MatchString(s) }
 func ValidLegacyName(s string) bool { return namePattern.MatchString(s) }
 
 // LegacyInteger is a bounded compatibility conversion, not a financial parser.

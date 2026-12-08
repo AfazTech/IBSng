@@ -134,6 +134,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Checkpoint](foundation/P01-TRANSPORT-HEALTH.md): tested application a4c5b9ec6ac55b8c9de71011e62f19e1c6aab683; independent transport running-slot reserve, process metrics and local admission/drain; 20 repeated targeted tests, full tagged root tests, vet, static build and existing standalone smoke PASS. Root coverage 85.1%. Exact application CI 48049686307 green; expanded smoke on 2ded980 passed on Linux. Expanded cross-platform CI 48049932569 not yet confirmed.
 - P01 IN_PROGRESS. All 890 frozen obligations retained; no VERIFIED promotion or P02 advancement.
 
+## P01.4 — network and validation compatibility utilities
+- Source-characterized pinned IPy/iplib, maclib, general and report_lib using isolated Python 2 reference. Go helpers preserve observed address formats, strict prefix alignment, historical range rounding with explicit activation blocker, bounded enumeration, MAC inspection vs strict activation, ASCII names/email/integer conversion, report bounds and old XML-RPC 0–10 list conversion quirk.
+- Go 1.27.4 lab tests: address initial revision 8b0c970 PASS; formatted 77dec24 code vetted and repeated 20 times PASS (legacyutil 95.9% statement coverage). FuzzLegacyAddress 97,478 executions/3s/2 workers PASS after initial SSH timeout. New CI fuzz step added; exact matrix pending. Last pre-change full expanded smoke CI 48049932569 green; subsequent doc-head runs 48050108597 and 48050205851 Linux/Windows passed, macOS cancelled, not a green matrix.
+- [17-row network/validation crosswalk](foundation/p01-review/network-validation-review.jsonl): partial contracts only, no full vendored IPy or XML-RPC/domain adapter parity. Original 890 records unchanged. P01 IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
