@@ -101,6 +101,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Workflow-only fix 733c1f9 corrects malformed fuzz insertion; final [CI 48029744070](https://github.com/AfazTech/IBSng/actions/runs/48029744070) queued when checked. No green claim for final revision.
 - P01 remains IN_PROGRESS: 48 named partial/absent crosswalk, remaining 842 subordinate/path records not individually resolved, all 890 still unverified. No frozen ledger mutation, P02 not started. Quality and zero-loss gates unchanged.
 
+## P01.4-009 — normalized legacy settings and packet labels
+- Previous corrected workflow CI 48029744070 completed SUCCESS. Source review: core/defs.py, core/defs_lib/defs_defaults.py, core/db/dbpool.py, core/db/db_check.py, radius_server/rad_server.py, core/user/plugins/fast_dial.py. Added typed normalized JSON import catalog for all 52 settings / 75 prior IDs; historical defaults are not live config. WEB_ANALYZER_PASSWORD deliberately excluded from non-secret values and requires secure import. Added exact diagnostic packet labels; actual transport and DB/VoIP behavior remain open. No legacy Python evaluation, no automatic public bind or shell execution. Target tests pending; no verified promotion.
+- [Config crosswalk](foundation/p01-review/config-implementation.jsonl); original 890 records unchanged. P01 IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

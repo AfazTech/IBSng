@@ -1,0 +1,370 @@
+[
+  {
+    "key": "BW_IPTABLES_COMMAND",
+    "kind": "text",
+    "legacy_default": "iptables",
+    "requires_explicit_secret": false,
+    "owner": "bandwidth"
+  },
+  {
+    "key": "BW_TC_COMMAND",
+    "kind": "text",
+    "legacy_default": "tc",
+    "requires_explicit_secret": false,
+    "owner": "bandwidth"
+  },
+  {
+    "key": "CHECK_ONLINE_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 60,
+    "requires_explicit_secret": false,
+    "owner": "sessions"
+  },
+  {
+    "key": "CHECK_ONLINE_MAX_FAILS",
+    "kind": "integer",
+    "legacy_default": 2,
+    "requires_explicit_secret": false,
+    "owner": "sessions"
+  },
+  {
+    "key": "DB_POOL_CHECK_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 60,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DB_POOL_DEFAULT_CONNECTIONS",
+    "kind": "integer",
+    "legacy_default": 3,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DB_POOL_MAX_CONNECTIONS",
+    "kind": "integer",
+    "legacy_default": 20,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DB_POOL_MAX_RELEASE_TIME",
+    "kind": "seconds",
+    "legacy_default": 3600,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_ALL",
+    "kind": "integer",
+    "legacy_default": 3,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_ERRORS",
+    "kind": "integer",
+    "legacy_default": 1,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_LEVEL",
+    "kind": "integer",
+    "legacy_default": 3,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_NOTHING",
+    "kind": "integer",
+    "legacy_default": 0,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_THREADS",
+    "kind": "integer",
+    "legacy_default": 4,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "DEBUG_WARNINGS",
+    "kind": "integer",
+    "legacy_default": 2,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "FASTDIAL_PREFIX",
+    "kind": "text",
+    "legacy_default": "",
+    "requires_explicit_secret": false,
+    "owner": "voip"
+  },
+  {
+    "key": "IAS_ENABLED",
+    "kind": "flag",
+    "legacy_default": 0,
+    "requires_explicit_secret": false,
+    "owner": "ias"
+  },
+  {
+    "key": "IBS_ADDONS",
+    "kind": "text",
+    "legacy_default": "/usr/local/IBSng/addons/",
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "IBS_CORE",
+    "kind": "text",
+    "legacy_default": "/usr/local/IBSng/core",
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "IBS_ROOT",
+    "kind": "text",
+    "legacy_default": "/usr/local/IBSng",
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "IBS_SERVER_IP",
+    "kind": "ip",
+    "legacy_default": "127.0.0.1",
+    "requires_explicit_secret": false,
+    "owner": "legacy-xmlrpc"
+  },
+  {
+    "key": "IBS_SERVER_PORT",
+    "kind": "port",
+    "legacy_default": 1235,
+    "requires_explicit_secret": false,
+    "owner": "legacy-xmlrpc"
+  },
+  {
+    "key": "KILL_USERS_ON_SHUTDOWN",
+    "kind": "flag",
+    "legacy_default": 1,
+    "requires_explicit_secret": false,
+    "owner": "sessions"
+  },
+  {
+    "key": "KILL_USERS_SHUTDOWN_WAIT_TIME",
+    "kind": "seconds",
+    "legacy_default": 20,
+    "requires_explicit_secret": false,
+    "owner": "sessions"
+  },
+  {
+    "key": "LOG_DATABASE_QUERIES",
+    "kind": "boolean",
+    "legacy_default": true,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "LOG_EVENTS",
+    "kind": "boolean",
+    "legacy_default": false,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "LOG_RADIUS_REQUESTS",
+    "kind": "boolean",
+    "legacy_default": true,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "LOG_RADIUS_RESPONSES",
+    "kind": "boolean",
+    "legacy_default": true,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "LOG_SERVER_REQUESTS",
+    "kind": "boolean",
+    "legacy_default": true,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAXLONG",
+    "kind": "integer",
+    "legacy_default": 2147483647,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAX_EVENT_THREADS",
+    "kind": "integer",
+    "legacy_default": 4,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAX_OTHER_THREADS",
+    "kind": "integer",
+    "legacy_default": 6,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAX_RADIUS_THREADS",
+    "kind": "integer",
+    "legacy_default": 5,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAX_SERVER_THREADS",
+    "kind": "integer",
+    "legacy_default": 4,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "MAX_USER_POOL_SIZE",
+    "kind": "integer",
+    "legacy_default": 10000,
+    "requires_explicit_secret": false,
+    "owner": "sessions"
+  },
+  {
+    "key": "POSTGRES_MAGIC_NUMBER",
+    "kind": "integer",
+    "legacy_default": 35,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "RADIUS_SERVER_ACCT_PORT",
+    "kind": "port",
+    "legacy_default": 1813,
+    "requires_explicit_secret": false,
+    "owner": "radius"
+  },
+  {
+    "key": "RADIUS_SERVER_AUTH_PORT",
+    "kind": "port",
+    "legacy_default": 1812,
+    "requires_explicit_secret": false,
+    "owner": "radius"
+  },
+  {
+    "key": "RADIUS_SERVER_BIND_IP",
+    "kind": "ips",
+    "legacy_default": [
+      "0.0.0.0"
+    ],
+    "requires_explicit_secret": false,
+    "owner": "radius"
+  },
+  {
+    "key": "RADIUS_SERVER_CLEANUP_TIME",
+    "kind": "seconds",
+    "legacy_default": 20,
+    "requires_explicit_secret": false,
+    "owner": "radius"
+  },
+  {
+    "key": "RADIUS_SERVER_ENABLED",
+    "kind": "flag",
+    "legacy_default": 1,
+    "requires_explicit_secret": false,
+    "owner": "radius"
+  },
+  {
+    "key": "REALTIME_BW_SNAPSHOT_HOURS",
+    "kind": "integer",
+    "legacy_default": 5,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "REALTIME_BW_SNAPSHOT_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 15,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "REALTIME_ONLINES_SNAPSHOT_HOURS",
+    "kind": "integer",
+    "legacy_default": 5,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "REALTIME_ONLINES_SNAPSHOT_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 15,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "SNAPSHOT_BW_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 60,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "SNAPSHOT_ONLINES_INTERVAL",
+    "kind": "seconds",
+    "legacy_default": 300,
+    "requires_explicit_secret": false,
+    "owner": "monitoring"
+  },
+  {
+    "key": "THREAD_POOL_DEFAULT_SIZE",
+    "kind": "integer",
+    "legacy_default": 7,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "THREAD_POOL_MAX_RELEASE_TIME",
+    "kind": "seconds",
+    "legacy_default": 600,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "THREAD_POOL_MAX_SIZE",
+    "kind": "integer",
+    "legacy_default": 30,
+    "requires_explicit_secret": false,
+    "owner": "configuration"
+  },
+  {
+    "key": "TRUSTED_CLIENTS",
+    "kind": "ips",
+    "legacy_default": [
+      "127.0.0.1"
+    ],
+    "requires_explicit_secret": false,
+    "owner": "legacy-xmlrpc"
+  },
+  {
+    "key": "USER_AUDIT_LOG",
+    "kind": "flag",
+    "legacy_default": 1,
+    "requires_explicit_secret": false,
+    "owner": "audit"
+  },
+  {
+    "key": "WEB_ANALYZER_PASSWORD",
+    "kind": "secret",
+    "legacy_default": null,
+    "requires_explicit_secret": true,
+    "owner": "web-analyzer"
+  }
+]
