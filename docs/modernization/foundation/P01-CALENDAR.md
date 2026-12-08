@@ -29,3 +29,21 @@ The Jalali branch now uses the same civil parser as Gregorian input and the lega
 ## Relative date scaling and presentation
 
 `RelativeDateSeconds` implements the typed input portion of legacy `RelativeDate`, preserving fixed 30-day months, 365-day years and the 20-year upper limit before storage. Arithmetic outside the signed 64-bit range is rejected. `FormatRelativeDate` preserves automatic unit selection, including floor division for negative minutes and the historical year-display threshold. Seven presentation fixtures passed against the isolated pinned class with Python 2 integer division and typed integer inputs. Go tests cover all six scale factors, invalid units and overflow. Targeted Go race tests passed at 97.1% statement coverage and tagged repository vet passed. Coercion from heterogeneous caller values and domain storage acceptance remain open.
+
+## Source ID reconciliation
+
+The suffixes in the table expand to the immutable IDs `python-symbol:core/lib/<file>:<line>:<method>` in the frozen register. The state applies to the Foundation slice exercised here. It does not promote downstream application parity.
+
+| Source ID suffix | Foundation evidence | Remaining behavior |
+|---|---|---|
+| `date.py:11:RelativeDate.__init__`, `date.py:21:RelativeDate.__getUnitFactor`, `date.py:67:RelativeDate.check` | `RelativeDateSeconds` tests all six units, overflow handling and the 20-year upper bound. | Input coercion and actual activation/report call sites. |
+| `date.py:50:RelativeDate.__findUnit`, `date.py:84:RelativeDate.getFormattedDate` | `FormatRelativeDate` and seven direct source fixtures, including negative floor division and the years threshold. | Consumer display and snapshots. |
+| `date.py:74:RelativeDate.getDateSeconds`, `date.py:77:RelativeDate.getDBDate` | Exact typed seconds returned by `RelativeDateSeconds`. | Actual legacy storage and migrated record reconciliation. |
+| `date.py:96:AbsDate.__init__`, `date.py:112:AbsDate.__splitDate`, `date.py:150:AbsDate.__load`, `date.py:167:AbsDate.__checkDateValues` | Gregorian and Jalali parse functions, supported year bounds, rejection of impossible dates and four source spelling fixtures. | Legacy callers that supplied values that normalized across calendar boundaries. |
+| `date.py:175:AbsDate.getGregorianDateList`, `date.py:186:AbsDate.__getGregorianFromJalali`, `jalali.py:71:JalaliToGregorian.__init__`, `jalali.py:80:JalaliToGregorian.getGregorianList`, `jalali.py:84:JalaliToGregorian.__jalaliToGregorian` | `ParseJalaliDate` resolves four direct source calendar results. | Callers needing raw civil components or historical zone behavior. |
+| `date.py:180:AbsDate.getJalaliDateList`, `date.py:190:AbsDate.__getJalaliFromGregorian`, `jalali.py:8:GregorianToJalali.__init__`, `jalali.py:18:GregorianToJalali.getJalaliList`, `jalali.py:21:GregorianToJalali.__gregorianToJalali` | `FormatJalaliDate` checks four baseline conversions and round-trips the supported input years. | Callers needing raw civil components and conversion outside the supported input years. |
+| `date.py:201:AbsDate.getJalaliDate`, `date.py:204:AbsDate.__getFormattedDate`, `date.py:211:AbsDate.__zeroLeftPadTo` | Local Jalali presentation with zero padding and minute resolution. | Gregorian display endpoints and caller-specific localization. |
+| `date.py:216:AbsDate.getEpochDate` | Existing zone resolver and new parse entry points exercise normal, missing and repeated instants. | Reconcile original persisted offsets and epochs. |
+| `date.py:194:AbsDate.getGregorianDate`, `date.py:220:AbsDate.getRelativeDate`, `date.py:252:AbsDate.getDate`, `date.py:266:AbsDateWithUnit.__init__`, `date.py:286:AbsDateWithUnit.__getDateInSeconds`, `date.py:299:AbsDateFromEpoch`, `date.py:302:test` | Open. No per-obligation implementation acceptance recorded here. | Finish presentation, relative offsets, epoch conversion and disposition of the legacy self-test. |
+
+Reproduce the 19 baseline characterizations from the repository root with `python3 docs/modernization/tools/legacy-reference/p01-calendar.py`. The harness loads the frozen source classes and isolated methods without loading compiled legacy bytecode.

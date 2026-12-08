@@ -81,3 +81,9 @@ The RelativeDate slice now includes typed unit scaling, the legacy upper bound, 
 Operational log fields representing status, duration, protocol numbers and job or query identifiers accept non-negative integers. Caller attributes cannot replace the generated record envelope, stream category or identity. Regression tests exercise direct and pre-attached raw values and mirrored error records. Five logging race runs and tagged repository vet passed. Free-form message and remaining text field controls still require review.
 
 Request correlation IDs now require exactly 16 hexadecimal bytes and listener addresses require a numeric IP and port without an interface zone. The grammar rejects arbitrary text in those fields. Tests cover IPv4, IPv6, malformed IDs and invalid address forms. Five logging race runs and tagged repository vet passed.
+
+## Local evidence for 0091936
+
+Tagged vet, the tagged race suite and the independent SQLite qualification module passed for `0091936dd569889d345c19a1195b56eff9350d26`. Combined statement coverage was 2,177/2,313 (94.1202%). Two pinned Vite/Go builds produced the same CGO-free binary, SHA-256 `ce74997cb8b612ff28fbf4bb2c96bdd72995ecafebcc15385e15a2f7f162264c`. The standalone UI and HTTP smoke test passed.
+
+The 16-client loopback soak passed 400,000/400,000 requests in 59.72 s with zero HTTP failures. p95 was 6.046 ms and peak RSS was 15,708 KiB. The bounded operational queue recorded 356 drops and the logging health endpoint reported HTTP 503. Durable audit acceptance remains a separate requirement. The [calendar review](P01-CALENDAR.md) now connects the current evidence and remaining work to the exact frozen date and calendar symbol IDs.

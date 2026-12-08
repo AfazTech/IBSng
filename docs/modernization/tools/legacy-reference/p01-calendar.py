@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Check Foundation calendar expectations against isolated frozen source."""
+
+import ast
+import re
+import subprocess
+import textwrap
+
+BASELINE = "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf"
+
+
+def source(path):
+    return subprocess.check_output(["git", "show", f"{BASELINE}:{path}"], text=True)
+
+
+class Python2IntegerDivision(ast.NodeTransformer):
+    def visit_Div(self, _):
+        return ast.FloorDiv()
+
+
+def load(source_text, path, scope):
+    tree = Python2IntegerDivision().visit(ast.parse(source_text))
+    exec(compile(tree, path, "exec"), scope)
+
+
+def main():
+    date_path = "core/lib/date.py"
+    date = source(date_path)
+    scope = {"to_int": lambda value, _: int(value)}
+    relative = date[date.index("class RelativeDate:"):date.index("class AbsDate:")]
+    split = date[date.index("    def __splitDate"):date.index("    def __load")]
+    load(relative, date_path, scope)
+    load(textwrap.dedent(split), date_path, scope)
+    jalali_path = "core/lib/jalali.py"
+    load(source(jalali_path), jalali_path, scope)
+
+    fixture = type("DateFixture", (), {"split_pattern": re.compile(r"[-/]")})()
+    for value, expected in {
+        "2024/2-29": (2024, 2, 29, 0, 0, 0),
+        " 2024-2-29  7 ": (2024, 2, 29, 7, 0, 0),
+        "2024-2-29 7:3": (2024, 2, 29, 7, 3, 0),
+        "2024-2-29 7:3:9.55": (2024, 2, 29, 7, 3, 9),
+    }.items():
+        fixture.date = value
+        assert scope["__splitDate"](fixture) == expected, value
+
+    for key, method, cases in (
+        ("JalaliToGregorian", "getGregorianList", {
+            (1402, 1, 1): (2023, 3, 21), (1403, 12, 30): (2025, 3, 20),
+            (1404, 1, 1): (2025, 3, 21), (2500, 1, 1): (3121, 3, 21),
+        }),
+        ("GregorianToJalali", "getJalaliList", {
+            (2025, 3, 20): (1403, 12, 30), (2025, 3, 21): (1404, 1, 1),
+            (2023, 3, 20): (1401, 12, 29), (2024, 9, 22): (1403, 7, 1),
+        }),
+    ):
+        for value, expected in cases.items():
+            assert getattr(scope[key](*value), method)() == expected, value
+
+    for seconds, expected in {
+        -1: (-1, "Minutes"), 59: (0, "Minutes"), 5400: (90, "Minutes"),
+        7200: (2, "Hours"), 172800: (2, "Days"), 5184000: (2, "Months"),
+        946080000: (30, "Years"),
+    }.items():
+        assert scope["RelativeDate"](seconds, "Seconds").getFormattedDate() == expected, seconds
+
+    print("19 pinned calendar reference fixtures passed")
+
+
+if __name__ == "__main__":
+    main()
