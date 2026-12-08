@@ -18,7 +18,7 @@ type Config struct {
 	Version int             `json:"version"`
 	Listen  string          `json:"listen"`
 	Logging logging.Options `json:"logging"`
-	Workers workers.Limits `json:"workers"`
+	Workers workers.Limits  `json:"workers"`
 }
 
 func Default() Config {
@@ -78,7 +78,9 @@ func (c Config) Validate() error {
 	if c.Listen == "" {
 		return errors.New("listen is required")
 	}
-	if err:=c.Workers.Validate();err!=nil{return err}
+	if err := c.Workers.Validate(); err != nil {
+		return err
+	}
 	return c.Logging.Validate()
 }
 
@@ -106,9 +108,11 @@ func checkObject(dec *json.Decoder, path string) error {
 			if key == "logging" {
 				child = "logging"
 			}
-			if key == "workers" {child="workers"}
+			if key == "workers" {
+				child = "workers"
+			}
 		case "workers":
-			valid=key=="global"||key=="main"||key=="server"||key=="event"||key=="radius"||key=="queue"
+			valid = key == "global" || key == "main" || key == "server" || key == "event" || key == "radius" || key == "queue"
 		case "logging":
 			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "max_age_seconds" || key == "compress"
 			if key == "streams" {

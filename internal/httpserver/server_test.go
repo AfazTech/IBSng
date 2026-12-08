@@ -12,7 +12,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/AfazTech/IBSng/internal/background"
 	"github.com/AfazTech/IBSng/internal/lifecycle"
+	"github.com/AfazTech/IBSng/internal/workers"
 )
 
 func TestParseListen(t *testing.T) {
@@ -193,5 +195,28 @@ func TestServeFailureAndCanceled(t *testing.T) {
 	cancel()
 	if err := Serve(ctx, ln, log, log); err != context.Canceled {
 		t.Fatalf("canceled startup: %v", err)
+	}
+}
+
+func TestBackgroundHealth(t *testing.T) {
+	ctx := context.Background()
+	log := slog.New(slog.NewJSONHandler(io.Discard, nil))
+	jobs, err := background.Start(ctx, workers.DefaultLimits(), log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := handlerWithBackground(nil, nil, jobs)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/health/background", nil))
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "\"active\":true") || !strings.Contains(rec.Body.String(), "\"completed\":1") {
+		t.Fatal(rec.Code, rec.Body.String())
+	}
+	if err := jobs.Stop(ctx); err != nil {
+		t.Fatal(err)
+	}
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/health/background", nil))
+	if rec.Code != 503 || !strings.Contains(rec.Body.String(), "\"active\":false") {
+		t.Fatal(rec.Code, rec.Body.String())
 	}
 }

@@ -94,13 +94,16 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			return 1
 		}
 		defer ln.Close()
-		jobsLog,_:=logs.Logger(logging.Jobs)
-		jobs,err:=background.Start(ctx,cfg.Workers,jobsLog)
-		if err!=nil{log.Error("background startup failed","event","jobs.start_failed");return 1}
-		serveErr:=httpserver.ServeWithBackground(ctx,ln,log,logs.Access,logs.Dropped,jobs)
-		stop,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+		jobsLog, _ := logs.Logger(logging.Jobs)
+		jobs, err := background.Start(ctx, cfg.Workers, jobsLog)
+		if err != nil {
+			log.Error("background startup failed", "event", "jobs.start_failed")
+			return 1
+		}
+		serveErr := httpserver.ServeWithBackground(ctx, ln, log, logs.Access, logs.Dropped, jobs)
+		stop, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		if err := errors.Join(serveErr,jobs.Stop(stop)); err != nil {
+		if err := errors.Join(serveErr, jobs.Stop(stop)); err != nil {
 			log.Error("HTTP server stopped with error", "event", "http.failed")
 			return 1
 		}

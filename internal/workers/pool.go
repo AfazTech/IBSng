@@ -29,11 +29,11 @@ var (
 
 type Limits struct {
 	Global int `json:"global"`
-	Main int `json:"main"`
+	Main   int `json:"main"`
 	Server int `json:"server"`
-	Event int `json:"event"`
+	Event  int `json:"event"`
 	Radius int `json:"radius"`
-	Queue int `json:"queue"`
+	Queue  int `json:"queue"`
 }
 
 func DefaultLimits() Limits {
@@ -41,7 +41,9 @@ func DefaultLimits() Limits {
 }
 
 func (l Limits) Validate() error {
-	if !l.validate(){return ErrConfig}
+	if !l.validate() {
+		return ErrConfig
+	}
 	return nil
 }
 
