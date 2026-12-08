@@ -46,6 +46,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - No legacy ledger promotion. New foundation behaviors tracked as NEW-FND-001 and NEW-FND-002 in [new-features](foundation/new-features.jsonl). This implementation commit does not claim tests executed yet. P01 remains IN_PROGRESS.
 - Next: verify this exact source and record evidence; qualify target toolchain, add missing logging controls and embedded Vue. No phase gate waiver.
 
+## P01.2-001 verification — preliminary (2026-12-08)
+- [Evidence](foundation/P01.2-001.md); tested c47decd579f8d375e6e4c18ab71923a2cc1917af, exact source blobs, temporary Go 1.23.2 module directive override only. Initial fixture/format failures corrected; final gofmt/vet, 13 tests plus 13 subtests, race detection and static Linux build PASS. Coverage CLI 90.0%, config 94.9%, HTTP 90.7%, logging 91.0% (package statements, not diff coverage).
+- Operational log/config implementation is partial and target-toolchain/CI/security/OS/full logging gates remain pending. No P01 closure or legacy feature promotion. Next: qualify dependencies and target Go, extend log/config controls, embedded Vue and CI.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
