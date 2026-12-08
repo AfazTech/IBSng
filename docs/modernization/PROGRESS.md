@@ -139,6 +139,9 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Go 1.27.4 lab tests: address initial revision 8b0c970 PASS; formatted 77dec24 code vetted and repeated 20 times PASS (legacyutil 95.9% statement coverage). FuzzLegacyAddress 97,478 executions/3s/2 workers PASS after initial SSH timeout. New CI fuzz step added; exact matrix pending. Last pre-change full expanded smoke CI 48049932569 green; subsequent doc-head runs 48050108597 and 48050205851 Linux/Windows passed, macOS cancelled, not a green matrix.
 - [17-row network/validation crosswalk](foundation/p01-review/network-validation-review.jsonl): partial contracts only, no full vendored IPy or XML-RPC/domain adapter parity. Original 890 records unchanged. P01 IN_PROGRESS.
 
+## P01 combined coverage gate
+- [Coverage evidence](foundation/P01-COVERAGE.md): exact runtime source 4544169, root vet/test PASS (14 packages), seven actual qualification tests PASS, combined statement coverage 1835/1965 = 93.3842% >=90%; root alone 85.8%. Baseline has no Go files; modern runtime Go coverage treated as new statement scope. CI coverage union validates source block identity and count; four harness tests pass. Fixed legitimate zero-statement block handling. Exact application CI 48060723888 SUCCESS; new coverage-gate CI 48061302214 pending at query. Remaining phase criteria unchanged.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
