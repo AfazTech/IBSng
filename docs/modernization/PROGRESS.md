@@ -87,6 +87,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Target Go tests for independent log stream policy, gzip rotation and bounded delivery passed; logging coverage 91.6% after archive conflict tests; formatted code f573194f8511ef215d0f8dcacaa6444422bc3a02.
 - Worker limits are now strict typed runtime config; actual CLI starts bounded worker/scheduler service and built-in backlog check (startup and every 300s, 60s warning threshold), exposes local /health/background and stops/join/drains on service shutdown. No durable jobs, full RADIUS metrics or subscriber admission claims. Tests pending; P01 IN_PROGRESS.
  
+## P01.4-007 — operational log disk reserve (2026-12-08)
+- Runtime wiring tested on Go 1.27.4 with actual Vue and clean-path smoke; backlog checker corrected to main worker priority 10 and ERROR severity with sanitized age only. Follow-up endpoint test coverage HTTP 96.0%; background and CLI package coverage still below 90 (84.6%, 88.2%), exact commit e7f77d3fbbd2af1c3619e35c486de719b1c7bbbc CI pending.
+- Added portable best-effort free-space guard (Linux/macOS statfs, Windows GetDiskFreeSpaceEx), default reserve 64MiB, compression temporary-space guard and retention reduction on rotation. No global disk reservation or OS mutation. Tests added; target execution pending. P01 remains IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

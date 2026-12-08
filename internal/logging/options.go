@@ -15,6 +15,7 @@ type Options struct {
 	Backups       int                        `json:"backups"`
 	Level         string                     `json:"level"`
 	Queue         int                        `json:"queue"`
+	MinFreeBytes int64 `json:"min_free_bytes"`
 	MaxAgeSeconds int                        `json:"max_age_seconds"`
 	Compress      bool                       `json:"compress"`
 	Streams       map[Category]StreamOptions `json:"streams"`
@@ -84,7 +85,7 @@ func (o Options) policy(c Category) (policy, error) {
 }
 
 func (o Options) Validate() error {
-	if o.Queue < 0 || o.Queue > 256 || o.Directory != "" && !filepath.IsAbs(o.Directory) {
+	if o.MinFreeBytes < 0 || o.MinFreeBytes > 1<<40 || o.Queue < 0 || o.Queue > 256 || o.Directory != "" && !filepath.IsAbs(o.Directory) {
 		return errors.New("invalid logging directory or queue limit")
 	}
 	if _, err := o.policy(""); err != nil {

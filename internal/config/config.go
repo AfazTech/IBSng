@@ -22,7 +22,7 @@ type Config struct {
 }
 
 func Default() Config {
-	return Config{Version: 1, Listen: "127.0.0.1:8080", Logging: logging.Options{MaxBytes: 10 << 20, Backups: 5, Level: "INFO", Queue: 64}, Workers: workers.DefaultLimits()}
+	return Config{Version: 1, Listen: "127.0.0.1:8080", Logging: logging.Options{MaxBytes: 10 << 20, Backups: 5, Level: "INFO", Queue: 64, MinFreeBytes: 64 << 20}, Workers: workers.DefaultLimits()}
 }
 
 // Load reads one regular file; a blank path uses defaults. No secret values
@@ -114,7 +114,7 @@ func checkObject(dec *json.Decoder, path string) error {
 		case "workers":
 			valid = key == "global" || key == "main" || key == "server" || key == "event" || key == "radius" || key == "queue"
 		case "logging":
-			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "max_age_seconds" || key == "compress"
+			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "min_free_bytes" || key == "max_age_seconds" || key == "compress"
 			if key == "streams" {
 				child = "streams"
 			}

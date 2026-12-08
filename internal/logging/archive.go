@@ -32,17 +32,19 @@ func (r *rotator) existingArchive(i int) (string, error) {
 
 func (r *rotator) shift() error {
 	// Inspect all retained slots before mutation.
-	slots := make([]string, r.backups+1)
-	for i := 1; i <= r.backups; i++ {
+	slots := make([]string, 11)
+	for i := 1; i <= 10; i++ {
 		p, err := r.existingArchive(i)
 		if err != nil {
 			return err
 		}
 		slots[i] = p
 	}
-	if p := slots[r.backups]; p != "" {
-		if err := os.Remove(p); err != nil {
-			return err
+	// Explicitly configured retention also prunes historical higher slots on
+	// rotation. Only registered stream archive names are touched.
+	for i:=r.backups;i<=10;i++{
+		if p:=slots[i];p!=""{
+			if err:=os.Remove(p);err!=nil{return err}
 		}
 	}
 	for i := r.backups - 1; i >= 1; i-- {

@@ -24,6 +24,8 @@ func TestLoad(t *testing.T) {
 		{"stream-policy", "{\"logging\":{\"level\":\"WARN\",\"queue\":8,\"compress\":true,\"streams\":{\"app\":{\"level\":\"DEBUG\",\"max_age_seconds\":60,\"backups\":3}}}}", true},
 		{"bad-stream", "{\"logging\":{\"streams\":{\"../escape\":{}}}}", false},
 		{"bad-level", "{\"logging\":{\"level\":\"TRACE\"}}", false},
+		{"free-space", "{\"logging\":{\"min_free_bytes\":1048576}}", true},
+		{"negative-free", "{\"logging\":{\"min_free_bytes\":-1}}", false},
 		{"bad-queue", "{\"logging\":{\"queue\":257}}", false},
 		{"bad-retention", "{\"logging\":{\"streams\":{\"app\":{\"backups\":0}}}}", false},
 		{"nested-duplicate", "{\"logging\":{\"streams\":{\"app\":{\"level\":\"INFO\",\"level\":\"WARN\"}}}}", false},

@@ -91,7 +91,7 @@ func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
 		policy, _ := options.policy(category)
 		var dst io.Writer = console
 		if dir != "" {
-			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: policy.size, backups: policy.backups, maxAge: policy.age, compress: policy.compress}
+			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: policy.size, backups: policy.backups, maxAge: policy.age, compress: policy.compress, minFree: options.MinFreeBytes, free: availableBytes}
 			if err := sink.open(); err != nil {
 				_ = s.Close()
 				return nil, errors.New("cannot open private log stream")
@@ -166,6 +166,8 @@ type rotator struct {
 	maxAge   time.Duration
 	openedAt time.Time
 	compress bool
+	minFree int64
+	free func(string)(uint64,error)
 }
 
 func privateFile(path string) error {
@@ -219,6 +221,7 @@ func (r *rotator) Write(p []byte) (int, error) {
 			return 0, err
 		}
 	}
+	if err:=r.checkSpace(uint64(len(p)));err!=nil{return 0,err}
 	n, err := r.file.Write(p)
 	r.size += int64(n)
 	return n, err
@@ -240,7 +243,9 @@ func (r *rotator) rotate() error {
 	shiftErr := r.shift()
 	openErr := r.open()
 	if shiftErr == nil && r.compress {
-		shiftErr = compressArchive(r.archive(1))
+		// Reserve worst-case temporary gzip overhead. Raw archive is retained on error.
+		info, statErr:=os.Stat(r.archive(1))
+		if statErr!=nil{shiftErr=statErr}else if shiftErr=r.checkSpace(uint64(info.Size())+uint64(info.Size())/100+4096);shiftErr==nil{shiftErr = compressArchive(r.archive(1))}
 	}
 	return errors.Join(shiftErr, openErr)
 }
