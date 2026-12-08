@@ -141,3 +141,5 @@ Tail repair now retains append semantics for stream writes. Truncation uses a se
 ## Transient stream reopen
 
 A rotation that closes the current file and cannot reopen it now leaves a retryable state. The next log write can recover once the obstruction clears. Explicit close and failed tail verification still seal the stream. An isolated filesystem fixture covers an obstructed path, recovery through batch writing and final shutdown. Five full logging race runs and vet passed.
+
+The calendar slice now preserves the legacy epoch-zero sentinel and wall-clock calculation for seconds from midnight. Four additional baseline fixtures passed and twenty-five targeted Go race runs passed. The [calendar review](P01-CALENDAR.md) records the distinct interval and billing caller responsibilities.

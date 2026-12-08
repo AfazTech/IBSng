@@ -107,6 +107,23 @@ func NewOrderedDays(names ...string) (OrderedDays, error) {
 func (d OrderedDays) Names() []string { return append([]string{}, d.names...) }
 func (d OrderedDays) Mask() Days      { return d.mask }
 
+// LegacySecondsFromMorning returns clock-face seconds. The source treats
+// epoch zero as a request to use the current time, supplied explicitly here.
+func LegacySecondsFromMorning(epoch int64, now time.Time, loc *time.Location) (int, error) {
+	if loc == nil {
+		return 0, ErrTime
+	}
+	at := now
+	if epoch != 0 {
+		at = time.Unix(epoch, 0)
+	}
+	return wallSeconds(at.In(loc)), nil
+}
+
+func wallSeconds(local time.Time) int {
+	return local.Hour()*3600 + local.Minute()*60 + local.Second()
+}
+
 type Interval struct {
 	Days       Days
 	Start, End LegacyTime
@@ -124,7 +141,7 @@ func NewInterval(days Days, start, end LegacyTime, loc *time.Location) (Interval
 func (i Interval) Contains(t time.Time) bool {
 	local := t.In(i.Location)
 	d := (int(local.Weekday()) + 6) % 7
-	secs := local.Hour()*3600 + local.Minute()*60 + local.Second()
+	secs := wallSeconds(local)
 	return i.Days&(1<<d) != 0 && secs >= i.Start.Seconds && secs < i.End.Seconds
 }
 func (i Interval) Overlaps(other Interval) bool {

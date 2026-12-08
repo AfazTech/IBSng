@@ -157,7 +157,18 @@ def main():
             raise AssertionError(value)
     assert scope["dbTimeToList"]("2025-01-02 03:04:60")[5] == 60
 
-    print("44 pinned calendar reference fixtures passed")
+    now = datetime.fromisoformat("2024-03-10T07:03:09+00:00").timestamp()
+    scope["time"] = SimpleNamespace(
+        localtime=lambda epoch=now: datetime.fromtimestamp(epoch, zone).timetuple(),
+    )
+    since_morning = time_source[time_source.index("def secondsFromMorning"):time_source.index("class Time:")]
+    load(since_morning, time_path, scope)
+    for epoch, expected in {
+        0: 10989, int(now): 10989, int(now) - 15*60: 6489, -1: 68399,
+    }.items():
+        assert scope["secondsFromMorning"](epoch) == expected, epoch
+
+    print("48 pinned calendar reference fixtures passed")
 
 
 if __name__ == "__main__":

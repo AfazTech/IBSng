@@ -181,3 +181,25 @@ func TestOrderedDays(t *testing.T) {
 		t.Fatal("empty list should serialize as an array")
 	}
 }
+
+func TestLegacySecondsFromMorning(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2024, 3, 10, 7, 3, 9, 0, time.UTC)
+	for epoch, want := range map[int64]int{
+		0:                  3*3600 + 3*60 + 9,
+		now.Unix():         3*3600 + 3*60 + 9,
+		now.Unix() - 15*60: 1*3600 + 48*60 + 9,
+		-1:                 18*3600 + 59*60 + 59,
+	} {
+		got, err := LegacySecondsFromMorning(epoch, now, loc)
+		if got != want || err != nil {
+			t.Errorf("%d: got %d, %v; want %d", epoch, got, err, want)
+		}
+	}
+	if _, err := LegacySecondsFromMorning(0, now, nil); err != ErrTime {
+		t.Fatalf("missing timezone: %v", err)
+	}
+}

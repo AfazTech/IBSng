@@ -49,7 +49,7 @@ The suffixes in the table expand to the immutable IDs `python-symbol:core/lib/<f
 | `date.py:194:AbsDate.getGregorianDate`, `date.py:299:AbsDateFromEpoch` | Three pinned source fixtures confirm Gregorian minute-level display for stored epochs. Netrix carries the original epoch through a repeated civil hour. | Reconcile consumers that reconstruct an epoch from the display. |
 | `date.py:252:AbsDate.getDate`, `date.py:302:test` | Open. | Reconcile the legacy multi-type dispatch at its call sites and disposition the legacy self-test. |
 
-Reproduce the 44 baseline characterizations from the repository root with `python3 docs/modernization/tools/legacy-reference/p01-calendar.py`. The harness loads the frozen source classes and isolated methods without loading compiled legacy bytecode.
+Reproduce the 48 baseline characterizations from the repository root with `python3 docs/modernization/tools/legacy-reference/p01-calendar.py`. The harness loads the frozen source classes and isolated methods without loading compiled legacy bytecode.
 
 ## Stored database wall time
 
@@ -58,3 +58,7 @@ Reproduce the 44 baseline characterizations from the repository root with `pytho
 Eleven new pinned source fixtures confirm accepted spellings, rejected suffix order and leap-second parsing. The Python 3 reference harness resolves unambiguous civil components using explicit zone rules and preserves the legacy `tm_isdst=-1` check. Its full run passed all 44 fixtures. Five repetitions of `go test -race -count=5 -cover ./internal/legacyutil` passed with 96.9% statement coverage. `go vet ./internal/legacyutil` also passed on Linux amd64 with Go 1.27.4.
 
 Netrix returns typed reconciliation errors for gaps and folds and rejects leap seconds and years before 1900. Historical CPython 2.4.6 `mktime` applies a two-digit year policy for values below 1900 and reports overflow for epoch `-1`. Netrix preserves that valid negative epoch. Persisted end-to-end migration and original timezone reconciliation remain in the assigned phases. [CPython 2.4.6 time conversion](https://github.com/python/cpython/blob/v2.4.6/Modules/timemodule.c)
+
+## Seconds from local midnight
+
+`python-symbol:core/lib/time_lib.py:15:secondsFromMorning` measures wall-clock seconds and treats epoch zero as a request for the current time. `LegacySecondsFromMorning` takes the reference clock and timezone explicitly and preserves this sentinel. Four pinned source fixtures cover zero, a negative epoch and both sides of a spring clock change. Twenty-five Go race repetitions and package vet passed. The interval engine continues to evaluate the supplied instant directly. Accounting and charge-rule call-site acceptance remain open.
