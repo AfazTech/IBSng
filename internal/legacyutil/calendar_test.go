@@ -1,0 +1,79 @@
+package legacyutil
+
+import (
+	"math"
+	"testing"
+	"time"
+	_ "time/tzdata"
+)
+
+func TestNextJalaliMonth(t *testing.T) {
+	loc, err := time.LoadLocation("Asia/Tehran")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ from, want string }{
+		{"2025-01-15", "2025-01-20"},
+		{"2025-03-10", "2025-03-21"},
+		{"2025-03-21", "2025-04-21"},
+		{"2025-11-15", "2025-11-22"},
+		{"1600-03-19", "1600-03-20"},
+		{"1600-03-20", "1600-04-20"},
+	} {
+		from, err := time.ParseInLocation(time.DateOnly, tc.from, loc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		at, err := NextJalaliMonth(from, loc)
+		if err != nil || at.Format(time.DateTime) != tc.want+" 00:00:00" || at.Location() != loc {
+			t.Errorf("%s: got %v, %v; want %s at local midnight", tc.from, at, err, tc.want)
+		}
+	}
+	// The same instant is already New Year in Tehran but still Esfand in UTC.
+	instant := time.Date(2025, time.March, 20, 21, 0, 0, 0, time.UTC)
+	at, err := NextJalaliMonth(instant, loc)
+	if err != nil || at.Format(time.DateOnly) != "2025-04-21" {
+		t.Fatalf("local date boundary: %v, %v", at, err)
+	}
+	if _, err := NextJalaliMonth(instant, nil); err != ErrTime {
+		t.Fatal("expected explicit timezone validation")
+	}
+	if _, err := NextJalaliMonth(time.Time{}, loc); err != ErrTime {
+		t.Fatal("expected historical year bound")
+	}
+	apia, err := time.LoadLocation("Pacific/Apia")
+	if err != nil {
+		t.Fatal(err)
+	}
+	skipped := time.Date(2011, time.December, 30, 0, 0, 0, 0, time.UTC)
+	if _, err := localMidnight(skipped, apia); err != ErrTime {
+		t.Fatal("expected rejection for skipped civil date")
+	}
+}
+
+func TestDurationSeconds(t *testing.T) {
+	for _, tc := range []struct {
+		value int64
+		unit  string
+		want  int64
+	}{
+		{math.MaxInt64, "seconds", math.MaxInt64},
+		{math.MinInt64, "seconds", math.MinInt64},
+		{2, "minutes", 120},
+		{-1, "hours", -3600},
+		{1, "days", 86400},
+	} {
+		got, err := DurationSeconds(tc.value, tc.unit)
+		if err != nil || got != tc.want {
+			t.Errorf("%d %s: got %d, %v; want %d", tc.value, tc.unit, got, err, tc.want)
+		}
+	}
+	if _, err := DurationSeconds(2, "fortnights"); err != ErrTime {
+		t.Fatal("accepted unknown unit")
+	}
+	for _, value := range []int64{math.MinInt64, math.MaxInt64} {
+		if _, err := DurationSeconds(value, "minutes"); err != ErrTime {
+			t.Fatal("accepted overflow")
+		}
+	}
+}
