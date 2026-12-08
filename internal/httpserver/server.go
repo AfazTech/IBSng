@@ -11,6 +11,7 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"strings"
 	"time"
 
 	"github.com/AfazTech/IBSng/internal/background"
@@ -166,12 +167,13 @@ func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Log
 }
 
 func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64, jobs *background.Service) error {
+	defer ln.Close()
 	life := lifecycle.Create()
 	if err := life.Start(ctx, nil); err != nil {
 		return err
 	}
 	srv := &http.Server{
-		Handler:           AccessHandler(handlerWithBackground(dropped, life, jobs), access),
+		Handler:           AccessHandler(loopbackHost(handlerWithBackground(dropped, life, jobs)), access),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
@@ -208,6 +210,26 @@ func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog
 		_ = life.Finish(err == nil && serveErr == nil)
 		return errors.Join(err, serveErr)
 	}
+}
+
+// Binding to loopback constrains the network path. Checking the effective
+// authority also keeps requests for arbitrary DNS names out of local routes.
+func loopbackHost(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		host := r.Host
+		if h, _, err := net.SplitHostPort(host); err == nil {
+			host = h
+		} else if strings.HasPrefix(host, "[") && strings.HasSuffix(host, "]") {
+			host = host[1 : len(host)-1]
+		}
+		ip, err := netip.ParseAddr(host)
+		if !strings.EqualFold(host, "localhost") && (err != nil || ip.Zone() != "" || !ip.IsLoopback()) {
+			w.Header().Set("Cache-Control", "no-store")
+			http.Error(w, "misdirected request", http.StatusMisdirectedRequest)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 // Keep diagnostic routes reachable while ordinary local HTTP requests drain.

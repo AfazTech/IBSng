@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net"
@@ -76,6 +77,19 @@ func TestServeLifecycle(t *testing.T) {
 	_ = resp.Body.Close()
 	if resp.StatusCode != 200 {
 		t.Fatalf("status %d", resp.StatusCode)
+	}
+	req, err := http.NewRequest(http.MethodGet, "http://"+ln.Addr().String()+"/health/live", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Host = "foundation.invalid"
+	blocked, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = blocked.Body.Close()
+	if blocked.StatusCode != http.StatusMisdirectedRequest || blocked.Header.Get("Cache-Control") != "no-store" {
+		t.Fatalf("unexpected response to nonlocal authority: %d", blocked.StatusCode)
 	}
 	cancel()
 	select {
@@ -197,6 +211,9 @@ func TestServeFailureAndCanceled(t *testing.T) {
 	cancel()
 	if err := Serve(ctx, ln, log, log); err != context.Canceled {
 		t.Fatalf("canceled startup: %v", err)
+	}
+	if _, err := ln.Accept(); !errors.Is(err, net.ErrClosed) {
+		t.Fatalf("canceled startup left listener open: %v", err)
 	}
 }
 
