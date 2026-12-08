@@ -16,15 +16,15 @@ import (
 )
 
 type Set struct {
-	App *slog.Logger
-	Access *slog.Logger
-	sinks []*rotator
+	App     *slog.Logger
+	Access  *slog.Logger
+	sinks   []*rotator
 	dropped atomic.Uint64
 }
 
 type lockedWriter struct {
 	mu sync.Mutex
-	w io.Writer
+	w  io.Writer
 }
 
 func (w *lockedWriter) Write(p []byte) (int, error) {
@@ -34,9 +34,9 @@ func (w *lockedWriter) Write(p []byte) (int, error) {
 }
 
 type monitoredWriter struct {
-	target io.Writer
+	target   io.Writer
 	fallback io.Writer
-	dropped *atomic.Uint64
+	dropped  *atomic.Uint64
 }
 
 func (w monitoredWriter) Write(p []byte) (int, error) {
@@ -112,12 +112,12 @@ func (s *Set) Close() error {
 }
 
 type rotator struct {
-	mu sync.Mutex
-	path string
+	mu       sync.Mutex
+	path     string
 	maxBytes int64
-	backups int
-	file *os.File
-	size int64
+	backups  int
+	file     *os.File
+	size     int64
 }
 
 func privateFile(path string) error {

@@ -13,15 +13,15 @@ import (
 const maxConfigBytes = 64 << 10
 
 type Config struct {
-	Version int    `json:"version"`
-	Listen  string `json:"listen"`
+	Version int     `json:"version"`
+	Listen  string  `json:"listen"`
 	Logging Logging `json:"logging"`
 }
 
 type Logging struct {
 	Directory string `json:"directory"`
-	MaxBytes int64 `json:"max_bytes"`
-	Backups int `json:"backups"`
+	MaxBytes  int64  `json:"max_bytes"`
+	Backups   int    `json:"backups"`
 }
 
 func Default() Config {
@@ -35,12 +35,17 @@ func Load(path string) (Config, error) {
 	if path == "" {
 		return cfg, nil
 	}
+	// Reject non-regular paths before open (including FIFOs and symlinks).
+	info, err := os.Lstat(path)
+	if err != nil || !info.Mode().IsRegular() {
+		return Config{}, errors.New("configuration must be a regular file")
+	}
 	f, err := os.Open(path)
 	if err != nil {
 		return Config{}, errors.New("cannot open configuration")
 	}
 	defer f.Close()
-	info, err := f.Stat()
+	info, err = f.Stat()
 	if err != nil || !info.Mode().IsRegular() {
 		return Config{}, errors.New("configuration must be a regular file")
 	}

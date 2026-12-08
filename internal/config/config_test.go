@@ -14,7 +14,7 @@ func TestLoad(t *testing.T) {
 	}
 	for _, tc := range []struct {
 		name, input string
-		ok bool
+		ok          bool
 	}{
 		{"defaults", "{}", true},
 		{"overrides", "{\"listen\":\"127.0.0.1:9000\",\"logging\":{\"max_bytes\":4096,\"backups\":2}}", true},

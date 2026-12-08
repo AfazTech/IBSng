@@ -13,7 +13,7 @@ import (
 )
 
 func TestStreamsAndRotation(t *testing.T) {
-	dir := t.TempDir()
+	dir := filepath.Join(t.TempDir(), "logs")
 	s, err := Open(dir, 4096, 2, io.Discard)
 	if err != nil {
 		t.Fatal(err)
@@ -71,7 +71,7 @@ func TestStreamsAndRotation(t *testing.T) {
 
 func TestDroppedAndConsole(t *testing.T) {
 	var out bytes.Buffer
-	s, err := Open(t.TempDir(), 4096, 1, &out)
+	s, err := Open(filepath.Join(t.TempDir(), "logs"), 4096, 1, &out)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -120,5 +120,38 @@ func TestUnsafePaths(t *testing.T) {
 	}
 	if _, err := Open(dir, 4096, 1, io.Discard); err == nil {
 		t.Fatal("non-regular log accepted")
+	}
+}
+
+func TestArchiveCollisionAndWriteFailure(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "logs")
+	var fallback bytes.Buffer
+	s, err := Open(dir, 4096, 1, &fallback)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	archive := filepath.Join(dir, "app.log.1")
+	if err := os.Mkdir(archive, 0700); err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info(strings.Repeat("x", 3000))
+	s.App.Info(strings.Repeat("y", 3000))
+	if s.Dropped() != 1 {
+		t.Fatalf("unsafe archive should reject rotation, dropped=%d", s.Dropped())
+	}
+	if err := os.Remove(archive); err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info(strings.Repeat("z", 3000))
+	if s.Dropped() != 1 {
+		t.Fatal("rotation did not recover")
+	}
+	if err := s.sinks[0].file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info("write after file closed")
+	if s.Dropped() != 2 || strings.Count(fallback.String(), "logging.write_failed") != 2 {
+		t.Fatal("failed write not reported")
 	}
 }
