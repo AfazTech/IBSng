@@ -1,0 +1,182 @@
+// Package lifecycle tracks local process startup and draining, not domain readiness.
+package lifecycle
+
+import (
+	"context"
+	"errors"
+	"regexp"
+	"sync"
+	"time"
+)
+
+type State string
+
+const (
+	New State = "new"
+	Starting State = "starting"
+	Ready State = "ready"
+	Degraded State = "degraded"
+	Draining State = "draining"
+	Stopped State = "stopped"
+	Failed State = "failed"
+)
+
+var (
+	ErrState = errors.New("invalid lifecycle transition")
+	ErrHook = errors.New("invalid lifecycle hook")
+	ErrStartup = errors.New("required startup hook failed")
+	idPattern = regexp.MustCompile(`^[a-z][a-z0-9._-]{0,63}$`)
+)
+
+type Hook struct {
+	ID string
+	Required bool
+	Run func(context.Context) error
+}
+
+type Failure struct {
+	ID string `json:"id"`
+	Panic bool `json:"panic"`
+}
+
+type Snapshot struct {
+	State State `json:"state"`
+	StartedAt *time.Time `json:"started_at,omitempty"`
+	ReadyAt *time.Time `json:"ready_at,omitempty"`
+	Failures []Failure `json:"failures"`
+}
+
+type Controller struct {
+	mu sync.Mutex
+	state State
+	started time.Time
+	ready time.Time
+	failures []Failure
+	cancel context.CancelFunc
+	active bool
+}
+
+func Create() *Controller {
+	return &Controller{state: New}
+}
+
+// Start invokes statically supplied hooks in order. Hooks must cooperate with
+// cancellation. Mandatory failure prevents readiness; optional failure is
+// reported as degraded. Error values and panic payloads are never exported.
+func (c *Controller) Start(ctx context.Context, hooks []Hook) error {
+	if len(hooks) > 128 {
+		return ErrHook
+	}
+	seen := make(map[string]bool,len(hooks))
+	for _, h := range hooks {
+		if !idPattern.MatchString(h.ID) || seen[h.ID] || h.Run == nil {
+			return ErrHook
+		}
+		seen[h.ID] = true
+	}
+	c.mu.Lock()
+	if c.state != New {
+		c.mu.Unlock()
+		return ErrState
+	}
+	runCtx, cancel := context.WithCancel(ctx)
+	c.cancel = cancel
+	c.active = true
+	c.state = Starting
+	c.started = time.Now().UTC()
+	c.mu.Unlock()
+	defer cancel()
+
+	var result error
+	for _, h := range hooks {
+		if runCtx.Err() != nil {
+			break
+		}
+		failed, panicked := invoke(runCtx,h.Run)
+		if failed {
+			c.mu.Lock()
+			c.failures = append(c.failures,Failure{ID:h.ID,Panic:panicked})
+			c.mu.Unlock()
+			if h.Required {
+				result = ErrStartup
+				break
+			}
+		}
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.active = false
+	c.cancel = nil
+	if runCtx.Err() != nil {
+		result = runCtx.Err()
+	}
+	if c.state == Draining {
+		return context.Canceled
+	}
+	if result != nil {
+		c.state = Failed
+		return result
+	}
+	c.ready = time.Now().UTC()
+	c.state = Ready
+	if len(c.failures) != 0 {
+		c.state = Degraded
+	}
+	return nil
+}
+
+func invoke(ctx context.Context, run func(context.Context) error) (failed, panicked bool) {
+	defer func() {
+		if recover() != nil {
+			failed, panicked = true,true
+		}
+	}()
+	return run(ctx) != nil,false
+}
+
+// BeginDrain closes local admission before shutdown and cancels active startup.
+func (c *Controller) BeginDrain() error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	switch c.state {
+	case Starting,Ready,Degraded,Failed:
+		c.state = Draining
+		if c.cancel != nil {
+			c.cancel()
+		}
+		return nil
+	case Draining:
+		return nil
+	default:
+		return ErrState
+	}
+}
+
+// Finish records the result only after the caller has joined startup and drain.
+func (c *Controller) Finish(success bool) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.state != Draining || c.active {
+		return ErrState
+	}
+	c.state = Stopped
+	if !success {
+		c.state = Failed
+	}
+	return nil
+}
+
+func (c *Controller) Snapshot() Snapshot {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	s := Snapshot{State:c.state,Failures:append([]Failure{},c.failures...)}
+	if !c.started.IsZero() {
+		v := c.started
+		s.StartedAt = &v
+	}
+	if !c.ready.IsZero() {
+		v := c.ready
+		s.ReadyAt = &v
+	}
+	return s
+}

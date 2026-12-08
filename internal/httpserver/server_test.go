@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/AfazTech/IBSng/internal/lifecycle"
 )
 
 func TestParseListen(t *testing.T) {
@@ -129,4 +131,31 @@ func TestRequestIdentity(t *testing.T) {
 	if second.Header().Get("X-Request-ID") == id {
 		t.Fatal("duplicate request identity")
 	}
+}
+
+func TestFoundationHealth(t *testing.T) {
+	c := lifecycle.Create()
+	h := handlerWithLifecycle(nil,c)
+	check := func(status int,state string){
+		rec:=httptest.NewRecorder()
+		h.ServeHTTP(rec,httptest.NewRequest("GET","/health/foundation",nil))
+		if rec.Code!=status||!strings.Contains(rec.Body.String(),"\"state\":\""+state+"\""){t.Fatalf("health: %d %s",rec.Code,rec.Body.String())}
+	}
+	check(503,"new")
+	if err:=c.Start(context.Background(),nil);err!=nil{t.Fatal(err)}
+	check(200,"ready")
+	if err:=c.BeginDrain();err!=nil{t.Fatal(err)}
+	check(503,"draining")
+}
+
+func TestPanicRedaction(t *testing.T){
+	var output bytes.Buffer
+	log:=slog.New(slog.NewJSONHandler(&output,nil))
+	h:=AccessHandler(http.HandlerFunc(func(http.ResponseWriter,*http.Request){panic("secret-canary")}),log)
+	rec:=httptest.NewRecorder()
+	h.ServeHTTP(rec,httptest.NewRequest("GET","/",nil))
+	if rec.Code!=500||strings.Contains(output.String()+rec.Body.String(),"secret-canary")||!strings.Contains(output.String(),"http.handler_panic"){t.Fatal("panic leaked or not handled")}
+	h=AccessHandler(http.HandlerFunc(func(w http.ResponseWriter,_ *http.Request){w.WriteHeader(200);panic("secret-canary")}),log)
+	defer func(){if recover()!=http.ErrAbortHandler{t.Fatal("unsafe abort")}}()
+	h.ServeHTTP(httptest.NewRecorder(),httptest.NewRequest("GET","/",nil))
 }

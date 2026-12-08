@@ -13,6 +13,7 @@ import (
 	"net/netip"
 	"time"
 
+	"github.com/AfazTech/IBSng/internal/lifecycle"
 	"github.com/AfazTech/IBSng/internal/webui"
 )
 
@@ -32,6 +33,10 @@ func Handler() http.Handler {
 }
 
 func handler(dropped func() uint64) http.Handler {
+	return handlerWithLifecycle(dropped, nil)
+}
+
+func handlerWithLifecycle(dropped func() uint64, life *lifecycle.Controller) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health/live", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -59,6 +64,18 @@ func handler(dropped func() uint64) http.Handler {
 			Dropped uint64 `json:"dropped"`
 		}{status, n})
 	})
+	if life != nil {
+		mux.HandleFunc("GET /health/foundation", func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("X-Content-Type-Options", "nosniff")
+			snapshot := life.Snapshot()
+			if snapshot.State != lifecycle.Ready {
+				w.WriteHeader(http.StatusServiceUnavailable)
+			}
+			_ = json.NewEncoder(w).Encode(snapshot)
+		})
+	}
 	webui.Register(mux)
 	return mux
 }
@@ -95,11 +112,20 @@ func AccessHandler(next http.Handler, log *slog.Logger) http.Handler {
 		requestID := hex.EncodeToString(id[:])
 		w.Header().Set("X-Request-ID", requestID)
 		rec := &statusWriter{ResponseWriter: w}
+		defer func() {
+			if recover() != nil {
+				log.Error("HTTP handler aborted", "event", "http.handler_panic", "module", "http", "request_id", requestID)
+				if rec.status != 0 {
+					panic(http.ErrAbortHandler)
+				}
+				http.Error(rec, "internal server error", http.StatusInternalServerError)
+			}
+			if rec.status == 0 {
+				rec.status = http.StatusOK
+			}
+			log.Info("HTTP request completed", "event", "http.request", "module", "http", "status", rec.status, "request_id", requestID, "duration_us", time.Since(started).Microseconds())
+		}()
 		next.ServeHTTP(rec, r)
-		if rec.status == 0 {
-			rec.status = http.StatusOK
-		}
-		log.Info("HTTP request completed", "event", "http.request", "module", "http", "status", rec.status, "request_id", requestID, "duration_us", time.Since(started).Microseconds())
 	})
 }
 
@@ -109,8 +135,12 @@ func Serve(ctx context.Context, ln net.Listener, log, access *slog.Logger) error
 }
 
 func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64) error {
+	life := lifecycle.Create()
+	if err := life.Start(ctx, nil); err != nil {
+		return err
+	}
 	srv := &http.Server{
-		Handler:           AccessHandler(handler(dropped), access),
+		Handler:           AccessHandler(handlerWithLifecycle(dropped, life), access),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
@@ -122,9 +152,12 @@ func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Log
 	log.Info("HTTP listener started", "event", "http.started", "address", ln.Addr().String())
 	select {
 	case err := <-result:
+		_ = life.BeginDrain()
 		_ = srv.Close()
+		_ = life.Finish(false)
 		return err
 	case <-ctx.Done():
+		_ = life.BeginDrain()
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		err := srv.Shutdown(shutdownCtx)
@@ -138,6 +171,7 @@ func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Log
 		if err == nil && serveErr == nil {
 			log.Info("HTTP listener stopped", "event", "http.stopped")
 		}
+		_ = life.Finish(err == nil && serveErr == nil)
 		return errors.Join(err, serveErr)
 	}
 }

@@ -67,6 +67,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Review checkpoint](foundation/p01-review/README.md), [manifest](foundation/p01-review/summary.json), [notes](foundation/p01-review/notes.json): all 890 assigned IDs screened against 172 pinned baseline sources, 1,170 text files indexed. 48 named source observations, 75 config records (52 keys), 602 tokenized symbol spans, 165 file records; 100 matching bytecode fingerprints, six drift records, seven empty package markers, one archive and 51 source/config/provenance records.
 - Generator `171238902c268ca5f773defd887502252fec11da` ran twice with identical output; GitHub evidence commit `f54acf6790a452b7ea9938e906eb959bcf52e0cb` fetched and all 14 shard hashes/notes hash/exact 890 ID set validated PASS. No new runtime tests or legacy promotion. Detailed semantic, call-site/permission/data and independent review remain open; P01 IN_PROGRESS. Next: implement and test lifecycle, scheduler, workers, config, metrics/logging and reconcile shared library/reference obligations before closure.
 
+## P01.4-002 — local lifecycle and panic isolation (2026-12-08)
+- Scope: LEG-0001–0006 source-characterized lifecycle foundation, not full AAA admission or module/session shutdown. Added ordered typed startup hooks, mandatory failure stops startup, optional failure degrades, safe failure identifiers, timestamps, cancellation during startup and explicit drain/finish transitions. HTTP foundation-only health and panic payload redaction; /health/ready remains unimplemented. No legacy behavior replaced.
+- [Design and acceptance](foundation/P01.4-002.md). Tests added; execution and target CI evidence pending. No legacy promotion; P01 IN_PROGRESS. Shared domain startup, durable drain and remaining 890-record obligations remain open.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
