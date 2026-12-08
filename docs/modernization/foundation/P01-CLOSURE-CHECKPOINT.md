@@ -127,3 +127,7 @@ Added a bounded, typed database timestamp parser for the frozen `dbTimeToList` a
 ## Torn log tail recovery
 
 Independent security review found that an interrupted record could be joined to the first record after restart. Stream open now searches backward with a bounded buffer, preserves records committed by newline, truncates the unfinished suffix and accounts for one dropped record. Explicit seek after repair preserves subsequent write positions and avoids the Windows append-only handle restriction on truncation. Twenty package runs, four full logging race runs, the Linux kernel partial-write regression and package vet passed. The log directory assumes one Netrix writer. Archive publication and transient reopen remain separate recovery cases.
+
+## Interrupted archive publication
+
+Rotation now recovers an archive left in both raw and gzip form when the gzip stream decodes to the exact raw bytes and its trailer validates. The raw copy is deleted only after a bounded content comparison. Mismatched and truncated gzip slots preserve the raw file and return a conflict. Five full logging race runs passed before the additional trailer fixture. The final targeted recovery test passed 25 race runs, including the trailer case.

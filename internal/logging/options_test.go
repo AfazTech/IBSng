@@ -246,3 +246,52 @@ func TestBatchQueueRecoversAfterSaturation(t *testing.T) {
 		t.Fatalf("unexpected output %q", got)
 	}
 }
+
+func TestArchivePublicationRecovery(t *testing.T) {
+	r := &rotator{path: filepath.Join(t.TempDir(), "app.log")}
+	path := r.archive(1)
+	content := bytes.Repeat([]byte("retained record\n"), 300)
+	if err := os.WriteFile(path, content, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := compressArchive(path); err != nil {
+		t.Fatal(err)
+	}
+	// The raw source survives if the writer dies after gzip publication.
+	if err := os.WriteFile(path, content, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := r.existingArchive(1); err != nil || got != path+".gz" {
+		t.Fatalf("reconcile matching slot: %q, %v", got, err)
+	}
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		t.Fatalf("raw counterpart still present: %v", err)
+	}
+	if err := os.WriteFile(path, append([]byte("other\n"), content...), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.existingArchive(1); err == nil {
+		t.Fatal("accepted conflicting raw archive")
+	}
+	if _, err := os.Stat(path); err != nil {
+		t.Fatalf("conflicting raw file was removed: %v", err)
+	}
+	if err := os.WriteFile(path, content, 0600); err != nil {
+		t.Fatal(err)
+	}
+	gzipPath := path + ".gz"
+	info, err := os.Stat(gzipPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Truncate(gzipPath, info.Size()-1); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.existingArchive(1); err == nil {
+		t.Fatal("accepted a gzip archive with an incomplete trailer")
+	}
+	if got, err := os.ReadFile(path); err != nil || !bytes.Equal(got, content) {
+		t.Fatalf("raw counterpart was not retained: %v", err)
+	}
+
+}

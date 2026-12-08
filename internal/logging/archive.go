@@ -1,6 +1,7 @@
 package logging
 
 import (
+	"bytes"
 	"compress/gzip"
 	"errors"
 	"io"
@@ -10,7 +11,8 @@ import (
 )
 
 // Both raw and gzip archives are recognized when configuration changes.
-// Ambiguous duplicate slots fail closed rather than silently deleting data.
+// A gzip published just before a crash can coexist with its raw source.
+// Resolve that state only after verifying the complete archive contents.
 func (r *rotator) existingArchive(i int) (string, error) {
 	var found string
 	for _, p := range []string{r.archive(i), r.archive(i) + ".gz"} {
@@ -23,11 +25,61 @@ func (r *rotator) existingArchive(i int) (string, error) {
 			return "", err
 		}
 		if found != "" {
-			return "", errors.New("ambiguous log archive slot")
+			if err := reconcileArchive(found, p); err != nil {
+				return "", err
+			}
 		}
 		found = p
 	}
 	return found, nil
+}
+
+func reconcileArchive(rawPath, compressedPath string) error {
+	ambiguous := errors.New("ambiguous log archive slot")
+	raw, err := os.Open(rawPath)
+	if err != nil {
+		return err
+	}
+	defer raw.Close()
+	info, err := raw.Stat()
+	if err != nil || info.Size() > maxStreamBytes {
+		return ambiguous
+	}
+	compressed, err := os.Open(compressedPath)
+	if err != nil {
+		return err
+	}
+	defer compressed.Close()
+	infoCompressed, err := compressed.Stat()
+	// The extra space covers gzip container and deflate overhead.
+	if err != nil || infoCompressed.Size() > maxStreamBytes+(1<<20) {
+		return ambiguous
+	}
+	reader, err := gzip.NewReader(compressed)
+	if err != nil {
+		return ambiguous
+	}
+	defer reader.Close()
+	var a, b [4096]byte
+	left := info.Size()
+	for left > 0 {
+		n := min(left, int64(len(a)))
+		if _, err := io.ReadFull(raw, a[:n]); err != nil {
+			return ambiguous
+		}
+		if _, err := io.ReadFull(reader, b[:n]); err != nil || !bytes.Equal(a[:n], b[:n]) {
+			return ambiguous
+		}
+		left -= n
+	}
+	// The final read also checks the gzip trailer and any concatenated members.
+	if _, err := io.ReadFull(reader, b[:1]); err != io.EOF {
+		return ambiguous
+	}
+	if err := raw.Close(); err != nil {
+		return err
+	}
+	return os.Remove(rawPath)
 }
 
 func (r *rotator) shift() error {
