@@ -41,13 +41,21 @@ jobs:
           npm ci --no-fund --no-audit
           npm run build
           git diff --exit-code -- package-lock.json
-      - name: Format, vet and test
+      - name: Check Go formatting
         run: |
-          unformatted="$(gofmt -l cmd internal)"
+          unformatted="$(gofmt -l cmd internal tests/foundation/qualification)"
           if [ -n "$unformatted" ]; then printf "%s\n" "$unformatted"; exit 1; fi
-          go vet -tags netrix_ui ./...
+      - name: Vet Go source
+        run: go vet -tags netrix_ui ./...
+      - name: Test Go packages
+        run: |
           go test -tags netrix_ui -count=1 -coverprofile=coverage.out ./...
           go tool cover -func=coverage.out
+      - name: Staticcheck
+        if: runner.os == 'Linux'
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
+          "$(go env GOPATH)/bin/staticcheck" -tags netrix_ui ./...
       - name: Bounded foundation fuzz tests
         if: runner.os == 'Linux'
         run: |
@@ -61,6 +69,7 @@ jobs:
           CGO_ENABLED: '1'
         run: go test -race -tags netrix_ui -count=1 ./...
       - name: Build and native smoke
+        id: native_build
         env:
           CGO_ENABLED: '0'
         run: |
@@ -85,14 +94,60 @@ jobs:
         run: |
           python tests/foundation/test_coverage_gate.py
           python tests/foundation/coverage_gate.py coverage.out integration.cover
-      - name: Reproducible build and dependency scan
+      - name: Reproducible build
         if: runner.os == 'Linux'
         env:
           CGO_ENABLED: '0'
         run: |
           go build -buildvcs=false -trimpath -tags netrix_ui -o dist/netrix.second ./cmd/netrix
           cmp dist/netrix dist/netrix.second
+      - name: Go vulnerability scans
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.native_build.outcome == 'success' }}
+        env:
+          CGO_ENABLED: '0'
+          GOFLAGS: '-mod=readonly'
+        run: |
           go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
           "$(go env GOPATH)/bin/govulncheck" -tags netrix_ui ./...
-          cd web
-          npm audit --audit-level=high
+          (
+            cd tests/foundation/qualification
+            "$(go env GOPATH)/bin/govulncheck" -test ./...
+          )
+      - name: Frontend vulnerability scan
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        working-directory: web
+        run: npm audit --audit-level=high
+      - name: Foundation secret scan
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@v8.30.0
+          scan_dir=$(mktemp -d)
+          trap 'rm -rf -- "$scan_dir"' EXIT
+          git archive HEAD .github AGENTS.md README.md cmd docs/modernization go.mod internal scripts tests web | tar -xf - -C "$scan_dir"
+          gitleaks="$(go env GOPATH)/bin/gitleaks"
+          cd "$scan_dir"
+          "$gitleaks" dir --redact=100 --no-banner --ignore-gitleaks-allow --gitleaks-ignore-path "$GITHUB_WORKSPACE/.gitleaksignore" .
+      - name: Generate scoped CycloneDX SBOMs
+        id: sbom
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.native_build.outcome == 'success' }}
+        env:
+          CGO_ENABLED: '0'
+          GOFLAGS: '-mod=readonly'
+        run: |
+          go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.9.0
+          cyclone="$(go env GOPATH)/bin/cyclonedx-gomod"
+          mkdir -p dist/sbom
+          "$cyclone" bin -std -json -output dist/sbom/netrix-linux-amd64.cdx.json dist/netrix
+          "$cyclone" mod -test -std -json -output dist/sbom/go-qualification-test.cdx.json tests/foundation/qualification
+          (
+            cd web
+            npm sbom --sbom-format=cyclonedx --package-lock-only > ../dist/sbom/frontend-lock.cdx.json
+          )
+          (cd dist && sha256sum netrix > sbom/netrix-linux-amd64.sha256)
+      - name: Upload Foundation SBOM evidence
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.sbom.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: foundation-sbom-linux-amd64
+          path: dist/sbom/
+          if-no-files-found: error

@@ -11,7 +11,7 @@ var (
 	ErrValidation = errors.New("invalid legacy value")
 	macPattern    = regexp.MustCompile("^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$")
 	namePattern   = regexp.MustCompile("^[a-zA-Z0-9_-]+$")
-	emailPattern  = regexp.MustCompile("^([a-zA-Z0-9][a-zA-Z0-9._-]*)@([a-zA-Z0-9_-]+\\.[a-zA-Z0-9._-]+)$")
+	emailPattern  = regexp.MustCompile(`^([a-zA-Z0-9][a-zA-Z0-9._-]*)@([a-zA-Z0-9_-]+\.[a-zA-Z0-9._-]+)$`)
 )
 
 // LegacyMAC preserves the Python regex's terminal-newline quirk for inspection.
