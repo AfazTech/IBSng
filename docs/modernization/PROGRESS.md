@@ -1,7 +1,7 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. Initial local CLI/HTTP liveness slice added; full foundation and dependency qualification pending. Exhaustive semantic review remains a mandatory pre-replacement and P11 gate.
+Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. Target boot slice, embedded Vue, candidate dependencies and Linux/Windows/macOS CI qualified; phase exit remains open for assigned legacy obligations and remaining quality gates. Exhaustive semantic review remains a mandatory pre-replacement and P11 gate.
 
 | Phase | State |
 |---|---|
@@ -58,6 +58,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 ## P01.3-001 — reproducible frontend and CI foundation (2026-12-08)
 - Real Go 1.27.4 and Node 24.23.0 Linux lab obtained and verified against official SHA256. Initial source 1feb6b0: npm generated actual lockfile, npm ci and Vue TypeScript/Vite build succeeded; Go vet and all five tagged packages passed. Race target attempt failed because the lab has no C compiler; runtime CGO-free requirement is unchanged. Lock committed in 451db4c. Added native smoke harness, pinned CI workflow, event IDs and Linux ENOSPC test; final exact SHA tests remain pending.
 - No P01 closure or legacy promotion. Remaining gates: verify final source with exact target, CI matrix and scans, lock/qualify Go dependency candidates and review logs/security/portability. Preserve main.
+
+## P01.3/P01.4 verification — 2026-12-08
+- [Target qualification and exit review](foundation/P01.3-001.md): real Go 1.27.4, locked Vue build, static executable and native smoke, 19 tests + 19 subtests, reproducible build; candidate SQLite/RADIUS and driver checks PASS. Final code e27d5aae3fc61f209c69bdb1f1d37e90ced32aed CI [48006145583](https://github.com/AfazTech/IBSng/actions/runs/48006145583) green on Linux, Windows and macOS.
+- Frozen P01 handoff: 890 assigned records (48 named, 75 prior, 165 paths, 602 symbols). [Deterministic pending-review queue](tools/p01_review_register.py) verified twice against frozen hash; no dispositions claimed. Remaining semantic, logging, performance, security and independent review gates prevent P01 DONE. P02 NOT_STARTED. No legacy promotion.
 
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
