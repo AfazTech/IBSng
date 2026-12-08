@@ -95,3 +95,7 @@ The async drain worker reuses one bounded record-index buffer and clears all use
 Relative absolute-date display now preserves the pinned source's output for sub-day changes, dates before and after the reference clock, and the final remainder unit in compound intervals. Six additional frozen-source comparisons bring the reusable calendar harness to 25 passing fixtures. Targeted Go race tests and tagged repository vet passed.
 
 Relative absolute-date input now accepts the legacy fixed elapsed units and explicit calendars, with five source fixtures for signed offsets and fractional-second quantization. Invalid, non-finite and out-of-range values are rejected. The pinned calendar harness now reports 30 passing fixtures. Targeted Go race tests and tagged repository vet passed. The previous P01 runtime `0091936` passed [native CI](https://github.com/AfazTech/IBSng/actions/runs/48108602754). P01 remains open for all acceptance items without evidence, including remaining per-ID consumer behavior.
+
+## Gregorian display from stored epochs
+
+Stored Gregorian epochs now have an explicit-location conversion and minute-resolution display. The input instant remains available even when both offsets of a repeated hour produce the same display. Three pinned source fixtures matched and the complete calendar harness passed 33 cases. Targeted Go race tests passed at 96.8% coverage and tagged repository vet passed. The [calendar review](P01-CALENDAR.md) records the remaining dispatch and consumer work.

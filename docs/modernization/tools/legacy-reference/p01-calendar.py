@@ -7,7 +7,9 @@ import operator
 import re
 import subprocess
 import textwrap
+import time
 from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 BASELINE = "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf"
 
@@ -98,7 +100,33 @@ def main():
     ):
         assert scope["AbsDateWithUnit"](value, unit, go_past).result == (expected, "gregorian"), (value, unit)
 
-    print("30 pinned calendar reference fixtures passed")
+    zone = ZoneInfo("America/New_York")
+    scope.update(
+        re=re,
+        apply=lambda fn, args: fn(*args),
+        time=SimpleNamespace(
+            strftime=time.strftime,
+            localtime=lambda epoch: datetime.fromtimestamp(epoch, zone).timetuple(),
+        ),
+    )
+    time_path = "core/lib/time_lib.py"
+    time_source = source(time_path)
+    local_time = time_source[time_source.index("def dbTimeFromEpoch"):time_source.index("def cur_day_of_week")]
+    load(local_time, time_path, scope)
+    scope["time_lib"] = SimpleNamespace(dbTimeFromEpoch=scope["dbTimeFromEpoch"])
+    absolute = date[date.index("class AbsDate:"):date.index("class AbsDateWithUnit")]
+    load(absolute.replace('re.compile("[\\-/]")', 're.compile(r"[\\-/]")'), date_path, scope)
+    from_epoch = date[date.index("def AbsDateFromEpoch"):date.index("def test():")]
+    load(from_epoch, date_path, scope)
+    for stamp, expected in {
+        "2024-03-10T07:03:09+00:00": "2024-03-10 03:03",
+        "2024-11-03T05:30:00+00:00": "2024-11-03 01:30",
+        "2024-11-03T06:30:00+00:00": "2024-11-03 01:30",
+    }.items():
+        epoch = int(datetime.fromisoformat(stamp).timestamp())
+        assert scope["AbsDateFromEpoch"](epoch).getGregorianDate() == expected, stamp
+
+    print("33 pinned calendar reference fixtures passed")
 
 
 if __name__ == "__main__":

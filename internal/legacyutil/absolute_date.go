@@ -163,3 +163,25 @@ func splitAbsoluteDate(input string) ([6]int, error) {
 	}
 	return parts, nil
 }
+
+// GregorianDateFromEpoch interprets a stored epoch in the caller's explicit
+// timezone. The input instant remains authoritative across repeated hours.
+func GregorianDateFromEpoch(seconds int64, loc *time.Location) (time.Time, error) {
+	if loc == nil {
+		return time.Time{}, ErrTime
+	}
+	local := time.Unix(seconds, 0).In(loc)
+	if local.Year() < 1200 || local.Year() > 2500 {
+		return time.Time{}, ErrTime
+	}
+	return local, nil
+}
+
+// FormatGregorianDate uses the minute-resolution Gregorian display of AbsDate.
+// Callers choose a location by supplying an instant in that location.
+func FormatGregorianDate(local time.Time) (string, error) {
+	if local.Year() < 1200 || local.Year() > 3122 {
+		return "", ErrTime
+	}
+	return local.Format("2006-01-02 15:04"), nil
+}

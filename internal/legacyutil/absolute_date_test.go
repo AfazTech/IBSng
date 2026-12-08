@@ -127,3 +127,35 @@ func TestAbsoluteDateWithUnit(t *testing.T) {
 		t.Fatalf("ambiguous legacy wall time: %v", err)
 	}
 }
+
+func TestGregorianDateFromEpochAndPresentation(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		stamp time.Time
+		want  string
+	}{
+		{time.Date(2024, 3, 10, 7, 3, 9, 0, time.UTC), "2024-03-10 03:03"},
+		{time.Date(2024, 11, 3, 5, 30, 0, 0, time.UTC), "2024-11-03 01:30"},
+		{time.Date(2024, 11, 3, 6, 30, 0, 0, time.UTC), "2024-11-03 01:30"},
+	} {
+		got, err := GregorianDateFromEpoch(tc.stamp.Unix(), loc)
+		if err != nil || got.Unix() != tc.stamp.Unix() || got.Location() != loc {
+			t.Fatalf("epoch conversion returned %v, %v", got, err)
+		}
+		if display, err := FormatGregorianDate(got); err != nil || display != tc.want {
+			t.Errorf("%s: got %q, %v; want %q", got, display, err, tc.want)
+		}
+	}
+	if _, err := GregorianDateFromEpoch(0, nil); err != ErrTime {
+		t.Fatalf("missing location: %v", err)
+	}
+	if _, err := GregorianDateFromEpoch(time.Date(1199, 12, 31, 0, 0, 0, 0, time.UTC).Unix(), loc); err != ErrTime {
+		t.Fatalf("out-of-range epoch: %v", err)
+	}
+	if _, err := FormatGregorianDate(time.Time{}); err != ErrTime {
+		t.Fatalf("out-of-range display: %v", err)
+	}
+}
