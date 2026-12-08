@@ -2,6 +2,10 @@
 
 Scope: entire modernization branch. Read [architecture](docs/modernization/ARCHITECTURE.md), [modules](docs/modernization/MODULES.md), [roadmap](docs/modernization/ROADMAP.md), [quality](docs/modernization/QUALITY.md), [parity](docs/modernization/PARITY.md) and [progress](docs/modernization/PROGRESS.md) before changing code.
 
+## Product direction and mandatory operations
+- Modern product name Netrix; executable/CLI `netrix`. IBSng is the legacy compatibility target. Current repository/branch remain unchanged; preserve historical evidence, original attribution and licenses.
+- Read and obey [Netrix operations and compatibility](docs/modernization/OPERATIONS.md) and [ADR-0004](docs/modernization/adr/ADR-0004-netrix-operations-compatibility.md). Separate structured log streams and durable audit, read-only preflight/dry-run/resumable/reconciled IBSng migration, and native REST plus complete legacy XML-RPC compatibility are mandatory release gates. Never bypass domain policy, leak credentials, silently omit data, or claim compatibility without per-method evidence. New features require NEW IDs and must not displace legacy parity. CLI examples in historical planning referring to `ibsng`/`ibs` are superseded for the new product by `netrix`.
+
 ## Mission / immutable acceptance criteria
 - ZERO feature loss, including the smallest legacy capability, option, default, report field, permission, integration, command, API method, protocol attribute, billing rule, addon and edge-case behavior. Additions are welcome. No omission due to age, complexity, apparent disuse or lack of hardware. Maintain equivalent supported workflows; security-sensitive legacy behavior must have an explicit safe compatibility path, not silent removal. If impossible or unsafe, record a release-blocking conflict and seek owner decision; do not mark parity complete.
 - Baseline is main commit 3a3d56c8f2b619b12901ca5d71a93899a14a0ccf. Preserve source, data and device compatibility. Never modify main, force-push, merge to main, release stable or deploy production without explicit owner approval.

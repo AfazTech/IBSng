@@ -25,6 +25,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 READY, NOT_ST
 - Next: P01.1 qualify and pin supported Go toolchain, maintained RADIUS library, pure-Go DB drivers and frontend dependencies; establish standalone binary build/smoke and evidence. Exact versions/library choices not yet certified.
 - Evidence: documentation/architecture update only; runtime, security, portability and performance gates NOT_RUN for modern implementation.
 
+## Product checkpoint — 2026-12-08 (planning only)
+- Product name selected: Netrix; CLI/binary `netrix`. Repository remains AfazTech/IBSng; modernization branch only. [ADR-0004](adr/ADR-0004-netrix-operations-compatibility.md) and [OPERATIONS](OPERATIONS.md) record separate professional log streams/durable audit, migration engine, dual REST/XML-RPC API, operations and recovery capabilities.
+- No implementation or parity status promoted. Frozen legacy ledger and evidence unchanged. New capabilities require NEW IDs before implementation; mandatory compatibility/migration obligations map to existing and newly discovered LEG IDs.
+- Next remains P01.1 Go dependency qualification and standalone foundation; integrate logging early. Runtime tests NOT_RUN for this docs checkpoint. Name availability/trademark not verified; no repository rename.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

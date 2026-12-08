@@ -18,6 +18,23 @@ P00 is DONE within its frozen audit scope; P01 onward remain NOT_STARTED. [ADR-0
 | P11 Release hardening | P10 | 11.1 full parity audit; 11.2 fuzz/security/ASVS; 11.3 load/soak/chaos; 11.4 real NAS/device qualification; 11.5 data and UI reconciliation; 11.6 reproducible builds/SBOM | Zero unverified/blocked/missing legacy IDs; zero critical/high unresolved findings; accepted SLOs; full gates and evidence |
 | P12 Release candidate & stable | P11 | 12.1 release candidate in isolated staging; 12.2 upgrade/rollback rehearsal; 12.3 owner sign-off; 12.4 versioned release/changelog | Owner approves merge/release; no automatic production deploy; final tested SHA and artifacts documented |
 
+## Netrix operations and compatibility phase obligations
+[OPERATIONS](OPERATIONS.md) is normative; the following additions are part of existing phase exits, not a parallel roadmap.
+| Phase | Additional acceptance |
+|---|---|
+| P01 | Netrix CLI/binary, structured logging facade, separate sinks, rotation, redaction, bounded buffers, disk-full health and clean-host smoke |
+| P02 | Built-in audit/log/migration/compatibility contracts, permissions and module registry; no dynamic code |
+| P03 | IBSng schema detection, read-only consistent snapshot/dump intake, dry-run, mapping, checkpoints/resume, import verification, backup/restore |
+| P04 | RADIUS auth/accounting/CoA stream correlation, secret redaction, real protocol fixtures |
+| P05 | Common REST/XML-RPC identity and policy services, durable audit and permission mapping |
+| P06 | Exact migrated billing/session reconciliation, durable audit, no dual charge, failure/replay cases |
+| P07 | All legacy XML-RPC methods and newly found methods with legacy wire semantics, RBAC and differential fixtures; remaining migration/integration mappings |
+| P08 | Embedded Log Center, migration wizard, operations/session/NAS dashboards with RBAC and bounded live updates |
+| P09 | Versioned REST/OpenAPI, signed webhooks, compatibility mapping/docs; additive NEW capabilities only with ledger and acceptance |
+| P10 | Netrix distribution, migration/cutover/rollback rehearsal, diagnostic/backup/upgrade tooling |
+| P11 | Independent zero-loss reconciliation, dual API security and method completeness, migration verification, audit durability and log pressure/load tests |
+| P12 | Owner approval and documented release/cutover readiness |
+
 ## Baseline handoff
 P00 audit scope closed per [ADR-0002](adr/ADR-0002-p00-audit-handoff.md). [Handoff](audit/HANDOFF.md) is a mandatory input to phases P01–P10, with per-obligation characterization before replacement, relevant phase exit gates and final P11 reconciliation of all obligations including unknown/new discoveries. This sequencing change does not reduce release scope. P00-014's prior exhaustive review finding is not converted into a semantic PASS.
 

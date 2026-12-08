@@ -1,4 +1,6 @@
-# IBSng Next — approved architecture baseline (not implemented)
+# Netrix — approved architecture baseline (not implemented)
+
+Product/CLI: Netrix / `netrix`; legacy compatibility target: IBSng. [Operations, migration and dual API](OPERATIONS.md) and [ADR-0004](adr/ADR-0004-netrix-operations-compatibility.md) are binding. The HTTP server hosts versioned REST and legacy XML-RPC adapters over the same domain services. Include independent structured log sinks, durable audit and a built-in IBSng migration engine. Prior `ibsng` CLI naming is superseded; preserve baseline paths and historical references.
 
 Binding stack and rationale: [ADR-0003](adr/ADR-0003-go-single-binary.md).
 

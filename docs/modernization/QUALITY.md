@@ -23,5 +23,8 @@ The eight gates in [P00-EXIT](audit/P00-EXIT.md) apply to baseline inventory, so
 - Module tests: public SDK compatibility, dependencies/conflicts/cycles, permissions, activation failure, data preservation, whole-binary upgrade, drain, optional vs mandatory failure behavior. Prove no runtime executable plugin loading or installation path; review compile-time trust boundaries and package supply chain.
 - UI: all legacy controls mapped, keyboard/screen-reader labels, responsive, RTL/LTR, localization, error/loading/empty states, permissions and safe destructive confirmations.
 
+## Mandatory Netrix operations gates
+Apply all eight existing gates to [OPERATIONS](OPERATIONS.md). Test separate log sinks/rotation/retention, disk-full and bounded load, secret canaries, log injection, scoped live tail/export and durable audit recovery; migration source read-only behavior, snapshot/dry-run, interrupted resume, mapping completeness, exact totals and rollback/cutover; dual API per-method parity, delegated permissions, fault/serialization compatibility, XML parser limits and abuse cases, modern OpenAPI contract and shared domain invariants. No skipped required variant or missing mapping counted as PASS. Verify no executable/runtime dependency added by built-in features.
+
 ## Evidence record
 Task/phase ID; tested SHA; commands; environment/runtime/DB/device versions; date UTC; exit code; passed/failed/skipped counts; coverage and benchmark artifact URLs; fixture IDs; parity IDs; reviewer and known limitations. Never count skipped or unavailable checks as pass; log actual blocker and next action.

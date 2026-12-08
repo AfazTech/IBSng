@@ -5,6 +5,9 @@
 ## Design
 Core is the smallest stable runtime: module registry/dependency resolver, configuration/secrets, identity/RBAC, event dispatcher, transactions/outbox, job/scheduler interfaces, audit, health, API and UI registries. Domain modules expose typed contracts; no direct access to other modules' private models/tables. Required AAA, ledger, subscriber, policy and session dependencies cannot be disabled while needed; module graph acyclic. Optional built-in features independently configurable and enableable/disableable when safe. All contributed modules use the same public Go contracts and explicit build-time registration; adding one requires a new binary build, not modification of existing core implementation. No hidden hooks. Do not confuse modularity with distributing every module as a service.
 
+## Mandatory built-in operations modules
+Register logging/audit, migration, legacy XML-RPC compatibility, native REST, health/diagnostics and their UI contributions as built-in modules or kernel services with the same typed contracts. Legacy compatibility cannot be omitted from release; optional enablement controls exposure, not implementation. Additional notification, reporting and automation modules follow [OPERATIONS](OPERATIONS.md); all compiled at build time.
+
 ## Module kinds and extension points
 | Kind | Examples / contracts |
 |---|---|

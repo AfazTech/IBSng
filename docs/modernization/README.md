@@ -1,3 +1,5 @@
-# IBSng modernization plan
+# Netrix — IBSng modernization plan
+
+Netrix is the new product name and `netrix` the executable. [Operations and compatibility](OPERATIONS.md) and [ADR-0004](adr/ADR-0004-netrix-operations-compatibility.md) define the mandatory logging, migration and dual API requirements. Original repository and legacy baseline remain intact.
 
 Start at root [AGENTS.md](../../AGENTS.md). Documents in this directory govern all modernization work: [Architecture](ARCHITECTURE.md), [Module SDK](MODULES.md), [Zero-loss parity](PARITY.md), [Roadmap](ROADMAP.md), [Quality gates](QUALITY.md), [Progress](PROGRESS.md). [ADR directory](adr/README.md). [ADR-0003](adr/ADR-0003-go-single-binary.md) records the approved Go + embedded Vue single-binary modular monolith, built-in modules only. These are binding planning requirements, not implemented features. Legacy main is untouched. P00 baseline audit is DONE; start P01.1 using the [mandatory phase handoff](audit/HANDOFF.md) and [P00 exit](audit/P00-EXIT.md). No legacy feature may be dropped, even a minor option. New features tracked independently.
