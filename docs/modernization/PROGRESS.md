@@ -114,6 +114,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Source-characterized DB pool defaults 3/20/3600s/60s and non-forced stale lease behavior. New database/sql bounded lease adapter prewarms/pings real handles, hard cap, stale diagnostics, deadline-aware drain; actual SQLite integration added in candidate qualification module. No runtime database initialized by Netrix yet; P03 actual DB matrix/repository and periodic pool integration open. FastDial prefix/index resolver preserves ten-entry lookup, sign/whitespace and negative indexing, separate from subscriber/RAS authorization. Original 600s thread-release import key remains retained, no runtime reader proven.
 - Tests pending execution; no legacy promotion or phase closure.
 
+## P01.4-012 — typed expiring diagnostic controls
+- Real SQLite lease adapter integration repeated five times: 93.9% statement coverage (separate qualification module), startup failure, prewarm, cap, stale active leases, saturation and non-forced drain PASS. Root policy tests and FastDial 100% PASS; formatted code eb0457cf97d006b9d2e91f2c3c3cf8b1dd29af6b. Batch logging CI 48042946134 SUCCESS.
+- Added safe typed diagnostic facade with independent RADIUS in/out, server, registered DB template ID, event ID and worker metadata; bounded 0–900s TTL, atomic in-process policy replacement, debug level 4 worker mode. No raw packet/query/argument inputs. Historical verbosity threshold behavior and real domain callers remain adapter-level acceptance. Runtime startup config supported; authenticated administrative update and durable audit later required. Tests pending. P01 IN_PROGRESS, no ledger promotion.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

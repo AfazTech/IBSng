@@ -18,6 +18,10 @@ func TestLoad(t *testing.T) {
 		ok          bool
 	}{
 		{"defaults", "{}", true},
+		{"diagnostics", "{\"logging\":{\"diagnostics\":{\"ttl_seconds\":300,\"radius_incoming\":true,\"debug_level\":4}}}", true},
+		{"expired-diagnostics", "{\"logging\":{\"diagnostics\":{\"events\":true}}}", false},
+		{"invalid-diagnostics", "{\"logging\":{\"diagnostics\":{\"ttl_seconds\":901}}}", false},
+		{"diagnostic-duplicate", "{\"logging\":{\"diagnostics\":{\"ttl_seconds\":60,\"ttl_seconds\":120}}}", false},
 		{"workers", "{\"workers\":{\"global\":8,\"main\":3,\"queue\":32}}", true},
 		{"invalid-workers", "{\"workers\":{\"global\":2}}", false},
 		{"duplicate-worker", "{\"workers\":{\"main\":2,\"main\":3}}", false},

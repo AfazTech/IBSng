@@ -21,6 +21,7 @@ import (
 type Set struct {
 	App       *slog.Logger
 	Access    *slog.Logger
+	Diagnostics *Diagnostics
 	streams   map[Category]*slog.Logger
 	sinks     []*rotator
 	async     []*asyncWriter
@@ -122,6 +123,8 @@ func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
 		s.streams[category] = slog.New(eventHandler{next: s.streams[category].Handler(), ids: ids})
 	}
 	s.App, s.Access = s.streams[App], s.streams[APIAccess]
+	s.Diagnostics=newDiagnostics(s.streams,time.Now)
+	if err:=s.Diagnostics.Configure(options.Diagnostics);err!=nil{_ = s.Close();return nil,err}
 	return s, nil
 }
 
@@ -132,7 +135,7 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		return slog.Attr{}
 	}
 	switch a.Key {
-	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "status", "duration_us":
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "status", "duration_us", "packet_code", "packet_label", "packet_id", "statement_id", "job_id", "worker_id":
 		if a.Value.Kind() == slog.KindAny || a.Value.Kind() == slog.KindGroup {
 			return slog.Attr{}
 		}
