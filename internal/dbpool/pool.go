@@ -88,7 +88,7 @@ func newPool(ctx context.Context, db *sql.DB, policy Policy, now func() time.Tim
 	}
 	if err != nil || ctx.Err() != nil {
 		_ = db.Close()
-		return nil, ErrConnection
+		return nil, connectionError(ctx)
 	}
 	return &Pool{db: db, policy: policy, now: now, active: make(map[uint64]time.Time), accepting: true, drained: make(chan struct{}), done: make(chan struct{})}, nil
 }
@@ -124,9 +124,12 @@ func (p *Pool) Use(ctx context.Context, fn func(context.Context, *sql.Conn) erro
 	}()
 	conn, err := p.db.Conn(ctx)
 	if err != nil {
-		return ErrConnection
+		return connectionError(ctx)
 	}
 	defer conn.Close()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	return fn(ctx, conn)
 }
 
@@ -153,11 +156,18 @@ func (p *Pool) Snapshot() Snapshot {
 func (p *Pool) Check(ctx context.Context) (Snapshot, error) {
 	err := p.Use(ctx, func(ctx context.Context, conn *sql.Conn) error {
 		if conn.PingContext(ctx) != nil {
-			return ErrConnection
+			return connectionError(ctx)
 		}
 		return nil
 	})
 	return p.Snapshot(), err
+}
+
+func connectionError(ctx context.Context) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	return ErrConnection
 }
 
 func (p *Pool) CheckInterval() time.Duration { return p.policy.CheckInterval }

@@ -61,3 +61,7 @@ At the commit containing this checkpoint, the 75 configuration references in the
 ## Stored-settings expansion guard
 
 The settings importer now validates decoded IP lists before JSON serialization. This prevents a short pickle containing repeated memo references from expanding an invalid long value into a much larger JSON document. The regression fixture repeats a single 12 KiB string 256 times and confirms atomic rejection for both an IP-list key and a scalar key. Existing fixture coverage exercises valid memoized IPs. Five package race runs passed at 93.0% statement coverage, and tagged repository vet passed.
+
+## Database lease cancellation
+
+Pool startup, lease acquisition and health checks now preserve caller cancellation rather than reporting it as a database outage. Prewarm closes the owned database on cancellation and failed acquisitions release their reservation. Targeted tests passed ten race repetitions, tagged vet and the full tagged race suite passed, and the SQLite qualification suite passed against the final implementation. The prior import fix also passed the [native CI matrix](https://github.com/AfazTech/IBSng/actions/runs/48102745726).
