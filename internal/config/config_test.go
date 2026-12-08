@@ -23,6 +23,8 @@ func TestLoad(t *testing.T) {
 		{"invalid-diagnostics", "{\"logging\":{\"diagnostics\":{\"ttl_seconds\":901}}}", false},
 		{"diagnostic-duplicate", "{\"logging\":{\"diagnostics\":{\"ttl_seconds\":60,\"ttl_seconds\":120}}}", false},
 		{"workers", "{\"workers\":{\"global\":8,\"main\":3,\"queue\":32}}", true},
+		{"transport-reserve", "{\"workers\":{\"server_reserve\":2,\"radius_reserve\":3}}", true},
+		{"invalid-reserve", "{\"workers\":{\"radius_reserve\":6}}", false},
 		{"invalid-workers", "{\"workers\":{\"global\":2}}", false},
 		{"duplicate-worker", "{\"workers\":{\"main\":2,\"main\":3}}", false},
 		{"stream-policy", "{\"logging\":{\"level\":\"WARN\",\"queue\":8,\"compress\":true,\"streams\":{\"app\":{\"level\":\"DEBUG\",\"max_age_seconds\":60,\"backups\":3}}}}", true},

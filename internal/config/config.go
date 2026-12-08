@@ -120,7 +120,7 @@ func checkObject(dec *json.Decoder, path string) error {
 				child = "workers"
 			}
 		case "workers":
-			valid = key == "global" || key == "main" || key == "server" || key == "event" || key == "radius" || key == "queue" || key == "initial" || key == "max_release_seconds"
+			valid = key == "global" || key == "main" || key == "server" || key == "event" || key == "radius" || key == "queue" || key == "initial" || key == "max_release_seconds" || key == "server_reserve" || key == "radius_reserve"
 		case "logging":
 			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "min_free_bytes" || key == "max_age_seconds" || key == "compress"
 			if key == "streams" {

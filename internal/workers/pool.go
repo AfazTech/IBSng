@@ -35,11 +35,13 @@ type Limits struct {
 	Server            int `json:"server"`
 	Event             int `json:"event"`
 	Radius            int `json:"radius"`
+	ServerReserve int `json:"server_reserve"`
+	RadiusReserve int `json:"radius_reserve"`
 	Queue             int `json:"queue"`
 }
 
 func DefaultLimits() Limits {
-	return Limits{Global: 30, Initial: 7, MaxReleaseSeconds: 600, Main: 6, Server: 4, Event: 4, Radius: 5, Queue: 128}
+	return Limits{Global: 30, Initial: 7, MaxReleaseSeconds: 600, Main: 6, Server: 4, Event: 4, Radius: 5, ServerReserve: 1, RadiusReserve: 1, Queue: 128}
 }
 
 func (l Limits) Validate() error {
@@ -58,7 +60,7 @@ func (l Limits) validate() bool {
 			return false
 		}
 	}
-	return true
+	return l.ServerReserve >= 0 && l.ServerReserve <= l.Server && l.RadiusReserve >= 0 && l.RadiusReserve <= l.Radius && l.ServerReserve+l.RadiusReserve < l.Global
 }
 
 type Task func(context.Context) error
@@ -167,7 +169,16 @@ func (p *Pool) Submit(ctx context.Context, class Class, task Task) (<-chan error
 }
 
 func (p *Pool) canRun(class Class) bool {
-	return p.total < p.limits.Global && p.running[class] < p.caps[class] && (len(p.idle) > 0 || p.allocated < p.limits.Global)
+	// Keep unused transport reservations available even under background load.
+	// Each transport can use shared capacity but not the other\'s reservation.
+	reserved := 0
+	if class != Server {
+		reserved += max(p.limits.ServerReserve-p.running[Server], 0)
+	}
+	if class != Radius {
+		reserved += max(p.limits.RadiusReserve-p.running[Radius], 0)
+	}
+	return p.total < p.limits.Global-reserved && p.running[class] < p.caps[class] && (len(p.idle) > 0 || p.allocated < p.limits.Global)
 }
 
 // dispatch preserves FIFO within a class without head-of-line blocking
