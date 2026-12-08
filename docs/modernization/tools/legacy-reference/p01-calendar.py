@@ -126,7 +126,38 @@ def main():
         epoch = int(datetime.fromisoformat(stamp).timestamp())
         assert scope["AbsDateFromEpoch"](epoch).getGregorianDate() == expected, stamp
 
-    print("33 pinned calendar reference fixtures passed")
+    # The reference time tuple carries tm_isdst=-1. Map unambiguous civil
+    # times to an explicit zone while retaining Python 2's sequence interface.
+    class DBTimeError(Exception):
+        pass
+
+    def local_epoch(parts):
+        assert parts[8] == -1
+        return datetime(*parts[:6], tzinfo=zone).timestamp()
+
+    db_time = time_source[time_source.index("def dbTimeToEpoch"):time_source.index("def getEpochTimeFromHourOfDay")]
+    scope.update(time=SimpleNamespace(strptime=time.strptime, mktime=local_epoch), GeneralException=DBTimeError)
+    load(db_time, time_path, scope)
+    for value in (
+        "2025-01-02 03:04:05", "2025-01-02 03:04:05.001-0500",
+        "2025-01-02 03:04:05+03:30", "2025-01-02 03:04:05.",
+        "2025-1- 2\t3:4:5",
+    ):
+        assert scope["dbTimeToList"](value)[:6] == [2025, 1, 2, 3, 4, 5], value
+        assert scope["dbTimeToEpoch"](value) == 1735805045, value
+    for value in (
+        "2025-01-02 03:04:05+03:30.001", "2025-01-02 03:04:05-0500",
+        "2025-01-02 03:04:05Z", "2025-01-02 03:04:05 ", "2025-02-29 03:04:05",
+    ):
+        try:
+            scope["dbTimeToList"](value)
+        except DBTimeError:
+            pass
+        else:
+            raise AssertionError(value)
+    assert scope["dbTimeToList"]("2025-01-02 03:04:60")[5] == 60
+
+    print("44 pinned calendar reference fixtures passed")
 
 
 if __name__ == "__main__":

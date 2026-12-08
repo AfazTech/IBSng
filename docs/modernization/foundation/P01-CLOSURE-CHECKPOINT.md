@@ -119,3 +119,7 @@ The pinned `core/lib/multi_strs.py` symbol `MultiStr.__getslice__` (line 37) is 
 ## Terminal lifecycle result
 
 An independent review identified that a failed shutdown could reopen lifecycle drain and overwrite its terminal result. The controller now distinguishes failed startup, which still permits cleanup, from a completed shutdown, which cannot restart drain. Twenty-five repeated lifecycle race runs and package vet passed.
+
+## Legacy database wall time
+
+Added a bounded, typed database timestamp parser for the frozen `dbTimeToList` and `dbTimeToEpoch` contracts. It preserves the legacy suffix ordering and requires an explicit timezone. Eleven additional reference fixtures passed, bringing the calendar harness to 44. Five package race runs passed at 96.9% statement coverage, and package vet passed. See the [calendar review](P01-CALENDAR.md) for historical differences requiring reconciliation and the retained downstream migration scope.
