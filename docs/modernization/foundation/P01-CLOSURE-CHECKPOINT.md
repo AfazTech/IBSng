@@ -103,3 +103,7 @@ Stored Gregorian epochs now have an explicit-location conversion and minute-reso
 ## Operational name and protocol label controls
 
 Event and module identifiers now use a bounded ASCII token grammar. Packet labels are confined to the names returned by the existing legacy packet-label conversion, including the unknown-code label. Regression fixtures preserve real application tokens and reject whitespace, line breaks, arbitrary protocol labels and oversized identifiers. Five logging race runs and tagged repository vet passed. The logging facade continues to require vetted messages and does not infer whether arbitrary caller-supplied text contains a secret.
+
+## Deterministic log saturation recovery
+
+The batched writer regression fills the configured queue while the sink is paused, accounts for one rejected record, then confirms normal admission resumes and accepted records reach the sink in order. Twenty-five targeted race repetitions and the tagged root race suite passed. For `2688240`, [native CI](https://github.com/AfazTech/IBSng/actions/runs/48113323614) passed on Ubuntu and Windows. The macOS job was cancelled without a failing step and remains unverified for that SHA.

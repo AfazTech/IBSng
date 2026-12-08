@@ -181,3 +181,68 @@ func TestAllPolicyOverrides(t *testing.T) {
 		t.Fatal("negative age")
 	}
 }
+
+type gatedBatchWriter struct {
+	entered chan int
+	release chan struct{}
+	output  bytes.Buffer
+}
+
+func (w *gatedBatchWriter) Write(p []byte) (int, error) {
+	return w.output.Write(p)
+}
+
+func (w *gatedBatchWriter) writeRecords(records [][]byte) {
+	w.entered <- len(records)
+	<-w.release
+	for _, record := range records {
+		_, _ = w.output.Write(record)
+	}
+}
+
+func TestBatchQueueRecoversAfterSaturation(t *testing.T) {
+	target := &gatedBatchWriter{entered: make(chan int, 4), release: make(chan struct{})}
+	var dropped atomic.Uint64
+	stream := newAsync(target, 2, 32, &dropped)
+	defer func() {
+		close(target.release)
+		stream.close()
+	}()
+	expectBatch := func(want int) {
+		t.Helper()
+		select {
+		case got := <-target.entered:
+			if got != want {
+				t.Fatalf("batch size %d, want %d", got, want)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatal("batch did not reach sink")
+		}
+	}
+	write := func(record string) {
+		t.Helper()
+		if _, err := stream.Write([]byte(record)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("first\n")
+	expectBatch(1)
+	write("second\n")
+	write("third\n")
+	if _, err := stream.Write([]byte("dropped\n")); err != errBuffer {
+		t.Fatalf("expected queue saturation, got %v", err)
+	}
+	target.release <- struct{}{}
+	expectBatch(2)
+	write("recovered\n")
+	target.release <- struct{}{}
+	expectBatch(1)
+	target.release <- struct{}{}
+	stream.close()
+	if got := dropped.Load(); got != 1 {
+		t.Fatalf("dropped %d records, want 1", got)
+	}
+	if got := target.output.String(); got != "first\nsecond\nthird\nrecovered\n" {
+		t.Fatalf("unexpected output %q", got)
+	}
+}
