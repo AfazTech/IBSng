@@ -36,6 +36,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - State: IN_PROGRESS; all implementation tests NOT_RUN at this commit. No CI/production qualification. Local Git/network DNS unavailable, Netherlands SSH returned CONNECTION_BUSY, local Go 1.23.2 not target. No P00 ledger changes.
 - Next: verify exact committed source locally where possible and target Go 1.27.4 when available; record actual evidence. Then complete dependency qualification and embedded UI/logging foundation. No phase closure.
 
+## P01.1-001 verification — preliminary (2026-12-08)
+- [Evidence](foundation/P01.1-001.md), tested implementation a522c2e64411141dc94ac4b20eaefcca5ef2af3d. Exact Go source blobs verified; temporary Go 1.23.2 module directive override only for offline preliminary checks, not committed.
+- gofmt/vet, 4 named tests, race tests, statically linked Linux build and real HTTP/SIGTERM/JSON log smoke passed. CLI coverage 57.8%, HTTP 90.0%; target Go 1.27.4, CI and remaining quality gates not yet qualified. P01 remains IN_PROGRESS.
+- Next: target toolchain and dependency qualification, CLI coverage, embedded Vue build and separated logging foundation. No legacy feature status changes.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
