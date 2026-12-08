@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -148,7 +149,23 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		default:
 			return slog.Attr{}
 		}
-	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "packet_label":
+	case "request_id":
+		if a.Value.Kind() != slog.KindString || len(a.Value.String()) != 32 {
+			return slog.Attr{}
+		}
+		var id [16]byte
+		if _, err := hex.Decode(id[:], []byte(a.Value.String())); err != nil {
+			return slog.Attr{}
+		}
+	case "address":
+		if a.Value.Kind() != slog.KindString || len(a.Value.String()) > 53 {
+			return slog.Attr{}
+		}
+		addr, err := netip.ParseAddrPort(a.Value.String())
+		if err != nil || addr.Addr().Zone() != "" {
+			return slog.Attr{}
+		}
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "instance_id", "event_id", "packet_label":
 		if a.Value.Kind() == slog.KindAny || a.Value.Kind() == slog.KindGroup {
 			return slog.Attr{}
 		}

@@ -79,3 +79,5 @@ The RelativeDate slice now includes typed unit scaling, the legacy upper bound, 
 ## Structured log field constraints
 
 Operational log fields representing status, duration, protocol numbers and job or query identifiers accept non-negative integers. Caller attributes cannot replace the generated record envelope, stream category or identity. Regression tests exercise direct and pre-attached raw values and mirrored error records. Five logging race runs and tagged repository vet passed. Free-form message and remaining text field controls still require review.
+
+Request correlation IDs now require exactly 16 hexadecimal bytes and listener addresses require a numeric IP and port without an interface zone. The grammar rejects arbitrary text in those fields. Tests cover IPv4, IPv6, malformed IDs and invalid address forms. Five logging race runs and tagged repository vet passed.

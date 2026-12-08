@@ -293,3 +293,25 @@ func TestNumericLogFieldsRejectRawValues(t *testing.T) {
 		}
 	}
 }
+
+func TestLogAddressAndCorrelationFieldGrammar(t *testing.T) {
+	for _, tc := range []struct {
+		attr slog.Attr
+		keep bool
+	}{
+		{slog.String("address", "127.0.0.1:8080"), true},
+		{slog.String("address", "[::1]:8080"), true},
+		{slog.String("address", "[fe80::1%test-canary]:8080"), false},
+		{slog.String("address", "test-canary:8080"), false},
+		{slog.Int("address", 12), false},
+		{slog.String("request_id", "0123456789abcdef0123456789abcdef"), true},
+		{slog.String("request_id", "test-canary-00000000000000000000"), false},
+		{slog.String("request_id", "ffffffff"), false},
+		{slog.Int("request_id", 12), false},
+	} {
+		got := utcAttr(nil, tc.attr)
+		if (got.Key != "") != tc.keep {
+			t.Errorf("%s: got %v, keep=%t", tc.attr, got, tc.keep)
+		}
+	}
+}
