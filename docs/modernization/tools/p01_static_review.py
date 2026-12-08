@@ -64,7 +64,7 @@ def blobs(repo, objects):
 def tokens_for(source):
     try:
         # Python 2 syntax is lexed, not executed or interpreted as Python 3.
-        return list(tokenize.generate_tokens(io.StringIO(source).readline))
+        return list(tokenize.generate_tokens(io.StringIO(source.expandtabs(8)).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
         return None
 
