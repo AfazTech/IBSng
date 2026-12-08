@@ -102,7 +102,12 @@ func TestTailRepairRejectsChangedFileOrSize(t *testing.T) {
 	if err := file.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := truncateVerifiedTail(path, file, before, before-1); !errors.Is(err, os.ErrClosed) {
+	// File.Stat after Close is an invalid-handle error on Windows. The
+	// portable contract is failed repair with the file left unchanged.
+	if err := truncateVerifiedTail(path, file, before, before-1); err == nil {
 		t.Fatalf("closed original handle accepted: %v", err)
+	}
+	if data, err := os.ReadFile(path); err != nil || !bytes.Equal(data, content) {
+		t.Fatalf("closed-handle repair modified the stream: %v", err)
 	}
 }
