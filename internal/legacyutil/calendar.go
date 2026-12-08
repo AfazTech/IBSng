@@ -110,7 +110,14 @@ func localMidnight(civil time.Time, loc *time.Location) (time.Time, error) {
 // location. For a clock gap or fold, the owner of the persisted value must
 // reconcile the timestamp against its original offset or epoch before use.
 func GregorianWallTime(year int, month time.Month, day, hour, minute, second int, loc *time.Location) (time.Time, error) {
-	if loc == nil || year < 1200 || year > 2501 {
+	if year < 1200 || year > 2501 {
+		return time.Time{}, ErrTime
+	}
+	return resolveGregorianWallTime(year, month, day, hour, minute, second, loc)
+}
+
+func resolveGregorianWallTime(year int, month time.Month, day, hour, minute, second int, loc *time.Location) (time.Time, error) {
+	if loc == nil {
 		return time.Time{}, ErrTime
 	}
 	wall := time.Date(year, month, day, hour, minute, second, 0, time.UTC)
