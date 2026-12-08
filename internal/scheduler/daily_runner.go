@@ -76,11 +76,12 @@ func (r DailyRunner) RunDue(ctx context.Context, now time.Time, startup bool, ta
 	day := local.Format("2006-01-02")
 	var failures error
 	batchStarted := time.Now()
+	currentTime := func() time.Time { return now.Add(time.Since(batchStarted)) }
 	for _, task := range tasks {
 		if err := ctx.Err(); err != nil {
 			return result, errors.Join(failures, err)
 		}
-		claimAt := now.Add(time.Since(batchStarted))
+		claimAt := currentTime()
 		if claimAt.In(r.Schedule.Location).Format("2006-01-02") != day {
 			break
 		}
@@ -93,19 +94,26 @@ func (r DailyRunner) RunDue(ctx context.Context, now time.Time, startup bool, ta
 			continue
 		}
 		result.Attempted++
-		// Cap the cooperative callback at half its lease, leaving time
-		// to persist completion. A non-cooperative callback still needs
-		// idempotency and cannot be forcibly terminated.
-		child, cancel := context.WithTimeout(ctx, r.Lease/2)
-		started := time.Now()
+		expires := claimAt.Add(r.Lease)
+		remaining := expires.Sub(currentTime())
+		if remaining <= 0 {
+			return result, errors.Join(failures, ErrDailyJournal)
+		}
+		// Claim latency consumes the lease too. Leave half the remaining
+		// time for completion. Callbacks still need idempotent side effects.
+		child, cancel := context.WithTimeout(ctx, remaining/2)
 		err = runDailyTask(child, task.Run, task.ID+"/"+day)
 		if child.Err() != nil {
 			err = ErrDailyTask
 		}
 		cancel()
-		done, cancelDone := context.WithTimeout(context.WithoutCancel(ctx), r.Lease/2)
-		// Preserve the supplied wall-clock sample, plus elapsed monotonic time.
-		finishErr := r.Journal.Finish(done, task.ID, day, token, claimAt.Add(time.Since(started)), err == nil)
+		finished := currentTime()
+		remaining = expires.Sub(finished)
+		if remaining <= 0 {
+			return result, errors.Join(failures, ErrDailyJournal)
+		}
+		done, cancelDone := context.WithTimeout(context.WithoutCancel(ctx), min(remaining, r.Lease/2))
+		finishErr := r.Journal.Finish(done, task.ID, day, token, finished, err == nil)
 		cancelDone()
 		if finishErr != nil {
 			return result, errors.Join(failures, ErrDailyJournal)

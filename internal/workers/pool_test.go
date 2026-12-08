@@ -172,3 +172,48 @@ func TestConcurrentAdmission(t *testing.T) {
 		t.Fatal(s)
 	}
 }
+
+func TestDispatchCancelsFullQueue(t *testing.T) {
+	limits := small()
+	limits.Queue = 65536
+	p, err := New(limits)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	results := make([]chan error, limits.Queue)
+	p.mu.Lock()
+	p.queue = make([]item, limits.Queue)
+	for i := range p.queue {
+		results[i] = make(chan error, 1)
+		p.queue[i] = item{ctx: ctx, class: Main, result: results[i], task: func(context.Context) error {
+			return errors.New("canceled task ran")
+		}}
+	}
+	cancel()
+	p.dispatch()
+	for _, v := range p.queue[:cap(p.queue)] {
+		if v.ctx != nil || v.result != nil || v.task != nil {
+			t.Error("queue retained a canceled item")
+			break
+		}
+	}
+	p.mu.Unlock()
+
+	if err := p.Shutdown(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	for i, ch := range results {
+		if err, ok := <-ch; !ok || !errors.Is(err, context.Canceled) {
+			t.Fatalf("item %d: result=%v open=%v", i, err, ok)
+		}
+		if _, ok := <-ch; ok {
+			t.Fatalf("item %d received multiple results", i)
+		}
+	}
+	if s := p.Snapshot(); s.Queued != 0 || s.Completed != uint64(limits.Queue) || s.Failed != s.Completed {
+		t.Fatal(s)
+	}
+}

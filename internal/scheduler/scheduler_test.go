@@ -282,3 +282,38 @@ func TestStartupCanceled(t *testing.T) {
 		t.Fatal("canceled start")
 	}
 }
+
+func TestSnapshotReapsAfterStop(t *testing.T) {
+	s, _, p := setup(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	entered := make(chan struct{})
+	if err := s.Register(Spec{ID: "stopping", Interval: time.Minute, Startup: Async, Task: func(ctx context.Context) error {
+		close(entered)
+		<-ctx.Done()
+		return ctx.Err()
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Start(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Tick(ctx); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-entered:
+	case <-ctx.Done():
+		t.Fatal(ctx.Err())
+	}
+	if status := s.Snapshot()[0]; !status.Running {
+		t.Fatal(status)
+	}
+	s.Stop()
+	if err := p.Shutdown(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if status := s.Snapshot()[0]; status.Running || status.Failures != 1 {
+		t.Fatal(status)
+	}
+}

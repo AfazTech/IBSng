@@ -184,25 +184,27 @@ func (p *Pool) canRun(class Class) bool {
 // dispatch preserves FIFO within a class without head-of-line blocking
 // other classes. All callers hold mu.
 func (p *Pool) dispatch() {
-	for i := 0; i < len(p.queue); {
-		v := p.queue[i]
+	waiting := 0
+	for i, v := range p.queue {
 		err := v.ctx.Err()
 		if err == nil {
 			err = p.ctx.Err()
 		}
 		if err == nil && !p.canRun(v.class) {
-			i++
+			if waiting != i {
+				p.queue[waiting] = v
+			}
+			waiting++
 			continue
 		}
-		copy(p.queue[i:], p.queue[i+1:])
-		p.queue[len(p.queue)-1] = item{}
-		p.queue = p.queue[:len(p.queue)-1]
 		if err != nil {
 			p.complete(v, err)
 			continue
 		}
 		p.launch(v)
 	}
+	clear(p.queue[waiting:])
+	p.queue = p.queue[:waiting]
 }
 
 // createWorker and launch hold mu (or run before publishing the pool).

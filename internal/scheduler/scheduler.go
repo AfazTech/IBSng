@@ -112,6 +112,11 @@ func (s *Scheduler) Start(ctx context.Context) error {
 	}
 	s.starting = true
 	s.mu.Unlock()
+	defer func() {
+		s.mu.Lock()
+		s.starting = false
+		s.mu.Unlock()
+	}()
 	for _, id := range s.order {
 		s.mu.Lock()
 		j := s.jobs[id]
@@ -159,7 +164,6 @@ func (s *Scheduler) Start(ctx context.Context) error {
 	if s.stopped {
 		return ErrState
 	}
-	s.starting = false
 	s.started = true
 	return nil
 }
@@ -204,6 +208,23 @@ func (s *Scheduler) reap(j *job, err error) {
 	j.status.Next = finished.Add(j.spec.Interval)
 }
 
+// reapCompleted runs with mu held and outside synchronous startup, which
+// waits on job results itself.
+func (s *Scheduler) reapCompleted() {
+	for id, j := range s.jobs {
+		if j.result != nil {
+			select {
+			case err := <-j.result:
+				s.reap(j, err)
+			default:
+			}
+		}
+		if j.retired && j.result == nil {
+			delete(s.jobs, id)
+		}
+	}
+}
+
 // Tick reaps completed work and dispatches due jobs by due time, priority
 // (higher first), then stable ID. A saturated pool retries on the next tick.
 func (s *Scheduler) Tick(ctx context.Context) error {
@@ -216,22 +237,10 @@ func (s *Scheduler) Tick(ctx context.Context) error {
 		return err
 	}
 	now := s.now()
+	s.reapCompleted()
 	var due []*job
-	for id, j := range s.jobs {
-		if j.result != nil {
-			select {
-			case err := <-j.result:
-				s.reap(j, err)
-			default:
-			}
-		}
-		if j.retired {
-			if j.result == nil {
-				delete(s.jobs, id)
-			}
-			continue
-		}
-		if j.result == nil && !j.status.Next.After(now) {
+	for _, j := range s.jobs {
+		if !j.retired && j.result == nil && !j.status.Next.After(now) {
 			due = append(due, j)
 		}
 	}
@@ -292,6 +301,9 @@ func (s *Scheduler) Stop() {
 func (s *Scheduler) Snapshot() []JobStatus {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if !s.starting {
+		s.reapCompleted()
+	}
 	out := make([]JobStatus, 0, len(s.jobs))
 	for _, j := range s.jobs {
 		if !j.retired {
