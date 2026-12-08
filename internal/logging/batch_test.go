@@ -87,3 +87,27 @@ func TestBatchFallbackAndCloseDeadline(t *testing.T) {
 		t.Fatal("accepted records lost")
 	}
 }
+
+func TestPartialTailRepairFailureSealsStream(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "partial.log")
+	content := []byte("{\"id\":1}\n{")
+	if err := os.WriteFile(path, content, 0600); err != nil {
+		t.Fatal(err)
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	r := &rotator{file: file, size: int64(len(content)), maxBytes: 4096}
+	if err := r.discardPartial(1); err == nil || r.file != nil {
+		t.Fatalf("failed repair did not seal stream: %v", err)
+	}
+	if _, err := r.Write([]byte("{\"id\":3}\n")); err == nil {
+		t.Fatal("sealed stream accepted a later record")
+	}
+	got, err := os.ReadFile(path)
+	if err != nil || !bytes.Equal(got, content) {
+		t.Fatalf("sealed stream changed content: %q, err=%v", got, err)
+	}
+}
