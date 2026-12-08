@@ -155,3 +155,9 @@ On `b94269b936e040e717c8ce91ec0e89f9dcd48273`, formatting, vet, Staticcheck, 247
 At `648346583443dfda2e5cc1e4e772d13a16a09e48`, 250 root test/subtest results and seven qualification results passed, including tagged full race, vet and Staticcheck. The calendar harness passed 48 pinned comparisons. Combined statement coverage was 2,383/2,532 (94.1153%). Blocks intersecting changed production Go lines covered 171/188 (90.9574%) relative to `2688240` and 602/632 (95.2532%) relative to `2f175b9`. Two CGO-free builds matched byte for byte and standalone UI smoke passed. Local CycloneDX reports and Go distribution notices were regenerated. This source passed the scoped secret scan with zero findings.
 
 Native [CI on b94269b](https://github.com/AfazTech/IBSng/actions/runs/48169762954) passed on Ubuntu and macOS. Windows failed `TestTailRepairRejectsChangedFileOrSize`. The pinned Windows Go implementation uses the native invalid-handle error for Stat after Close. The test now checks the portable contract directly: repair returns an error and does not change the file. Twenty-five targeted Linux race runs and a Windows test cross-build passed. Native Windows verification of the updated test remains pending.
+
+## Daily retry delay and native verification
+
+A failed daily job now measures the retry delay from recorded completion. A real SQLite fixture covers a job that runs longer than its retry delay and confirms the first eligible retry at the exact completion-relative boundary. The qualification suite passed ten repetitions, and tagged Go vet passed.
+
+The preceding runtime commit `afe8023` passed native Linux, Windows and macOS verification in [run 48170823295](https://github.com/AfazTech/IBSng/actions/runs/48170823295), including the portable closed-handle test. This does not resolve the remaining P01 scope and independent final acceptance.

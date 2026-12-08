@@ -168,7 +168,7 @@ func (j *SQLiteDailyJournal) Claim(ctx context.Context, job, day string, now tim
 	token := hex.EncodeToString(random[:])
 	at := now.UnixMilli()
 	result, err := j.db.ExecContext(ctx,
-		"INSERT INTO netrix_daily_maintenance(job,day,token,state,last_attempt,expires) VALUES(?,?,?,'running',?,?) ON CONFLICT(job,day) DO UPDATE SET token=excluded.token,state='running',last_attempt=excluded.last_attempt,expires=excluded.expires WHERE (state='running' AND expires<=?) OR (state='failed' AND last_attempt<=?)",
+		"INSERT INTO netrix_daily_maintenance(job,day,token,state,last_attempt,expires) VALUES(?,?,?,'running',?,?) ON CONFLICT(job,day) DO UPDATE SET token=excluded.token,state='running',last_attempt=excluded.last_attempt,expires=excluded.expires WHERE (state='running' AND expires<=?) OR (state='failed' AND expires<=?)",
 		job, day, token, at, now.Add(lease).UnixMilli(), at, now.Add(-retry).UnixMilli())
 	if err != nil {
 		return "", false, ErrDailyJournal

@@ -118,3 +118,33 @@ func TestDailyJournalFencing(t *testing.T) {
 		t.Fatal(ok, err)
 	}
 }
+
+func TestDailyRetryDelayStartsWhenFailureFinishes(t *testing.T) {
+	ctx := context.Background()
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "retry.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	journal, err := scheduler.NewSQLiteDailyJournal(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	start := time.Date(2024, 7, 1, 4, 0, 0, 0, time.UTC)
+	const day = "2024-07-01"
+	const lease, retry = time.Minute, 5 * time.Second
+	token, claimed, err := journal.Claim(ctx, "maintenance", day, start, lease, retry)
+	if err != nil || !claimed {
+		t.Fatalf("initial claim: %t, %v", claimed, err)
+	}
+	failed := start.Add(15 * time.Second)
+	if err := journal.Finish(ctx, "maintenance", day, token, failed, false); err != nil {
+		t.Fatal(err)
+	}
+	if _, claimed, err := journal.Claim(ctx, "maintenance", day, failed.Add(retry-time.Millisecond), lease, retry); err != nil || claimed {
+		t.Fatalf("claimed before retry delay: %t, %v", claimed, err)
+	}
+	if _, claimed, err := journal.Claim(ctx, "maintenance", day, failed.Add(retry), lease, retry); err != nil || !claimed {
+		t.Fatalf("did not claim at retry boundary: %t, %v", claimed, err)
+	}
+}
