@@ -15,6 +15,7 @@ import (
 
 	"github.com/AfazTech/IBSng/internal/background"
 	"github.com/AfazTech/IBSng/internal/lifecycle"
+	"github.com/AfazTech/IBSng/internal/metrics"
 	"github.com/AfazTech/IBSng/internal/webui"
 )
 
@@ -82,6 +83,12 @@ func handlerWithBackground(dropped func() uint64, life *lifecycle.Controller, jo
 		}{status, n})
 	})
 	if life != nil {
+		mux.HandleFunc("GET /health/process", func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("X-Content-Type-Options", "nosniff")
+			_ = json.NewEncoder(w).Encode(metrics.Process(life.Snapshot().UptimeMS))
+		})
 		mux.HandleFunc("GET /health/foundation", func(w http.ResponseWriter, _ *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
 			w.Header().Set("Cache-Control", "no-store")

@@ -3,6 +3,7 @@ package httpserver
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/AfazTech/IBSng/internal/background"
 	"github.com/AfazTech/IBSng/internal/lifecycle"
+	"github.com/AfazTech/IBSng/internal/metrics"
 	"github.com/AfazTech/IBSng/internal/workers"
 )
 
@@ -231,4 +233,23 @@ func FuzzParseListen(f *testing.F) {
 			t.Fatal("unsafe listener accepted")
 		}
 	})
+}
+
+func TestProcessHealth(t *testing.T) {
+	c := lifecycle.Create()
+	if err := c.Start(context.Background(), nil); err != nil {
+		t.Fatal(err)
+	}
+	h := handlerWithLifecycle(nil, c)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/health/process", nil))
+	var s metrics.ProcessSnapshot
+	if err := json.Unmarshal(rec.Body.Bytes(), &s); err != nil || rec.Code != 200 || s.HeapBytes == 0 || s.Goroutines < 1 || rec.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal(rec.Code, s, err)
+	}
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("POST", "/health/process", nil))
+	if rec.Code != 405 {
+		t.Fatal(rec.Code)
+	}
 }
