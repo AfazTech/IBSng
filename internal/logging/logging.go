@@ -3,6 +3,7 @@
 package logging
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"errors"
@@ -24,6 +25,9 @@ type Set struct {
 	sinks   []*rotator
 	async   []*asyncWriter
 	dropped atomic.Uint64
+	closeOnce sync.Once
+	closed chan struct{}
+	closeErr error
 }
 
 type lockedWriter struct {
@@ -73,7 +77,7 @@ func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
 		return nil, errors.New("cannot generate logging instance ID")
 	}
 	ids := &eventIDs{instance: hex.EncodeToString(instance[:])}
-	s := &Set{streams: make(map[Category]*slog.Logger)}
+	s := &Set{streams: make(map[Category]*slog.Logger), closed: make(chan struct{})}
 	console := &lockedWriter{w: fallback}
 	if dir != "" {
 		if !filepath.IsAbs(dir) {
@@ -146,14 +150,25 @@ func (s *Set) Dropped() uint64 {
 }
 
 func (s *Set) Close() error {
-	var result error
-	for _, writer := range s.async {
-		writer.close()
+	return s.CloseContext(context.Background())
+}
+
+// CloseContext seals all asynchronous streams immediately and joins a single
+// close coordinator. A timeout does not pretend accepted records are durable;
+// blocked kernel I/O cannot be forcibly interrupted by a Go context.
+func (s *Set) CloseContext(ctx context.Context) error {
+	s.closeOnce.Do(func(){
+		for _,writer:=range s.async {writer.seal()}
+		go func(){
+			defer close(s.closed)
+			for _,writer:=range s.async {<-writer.done}
+			for _,sink:=range s.sinks {s.closeErr=errors.Join(s.closeErr,sink.close())}
+		}()
+	})
+	select{
+	case <-s.closed:return s.closeErr
+	case <-ctx.Done():return ctx.Err()
 	}
-	for _, sink := range s.sinks {
-		result = errors.Join(result, sink.close())
-	}
-	return result
 }
 
 type rotator struct {

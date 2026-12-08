@@ -105,6 +105,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Previous corrected workflow CI 48029744070 completed SUCCESS. Source review: core/defs.py, core/defs_lib/defs_defaults.py, core/db/dbpool.py, core/db/db_check.py, radius_server/rad_server.py, core/user/plugins/fast_dial.py. Added typed normalized JSON import catalog for all 52 settings / 75 prior IDs; historical defaults are not live config. WEB_ANALYZER_PASSWORD deliberately excluded from non-secret values and requires secure import. Added exact diagnostic packet labels; actual transport and DB/VoIP behavior remain open. No legacy Python evaluation, no automatic public bind or shell execution. Target tests pending; no verified promotion.
 - [Config crosswalk](foundation/p01-review/config-implementation.jsonl); original 890 records unchanged. P01 IN_PROGRESS.
 
+## P01.4-010 — batched log delivery and bounded shutdown
+- Normalized legacy settings and RADIUS label tests passed on Go 1.27.4 (catalog 95.5%, metrics 100% statement coverage), formatted tested source 048ba26d2c9498456472b955bfe7847908e7ae14. Prior corrected CI green.
+- Added bounded record batches, size/rotation boundaries and per-record drop accounting, single close coordinator, deadline-aware CLI log drain and nonzero exit on failure. Same queue bound, no durability claim. Target tests/load comparison pending. P01 remains IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

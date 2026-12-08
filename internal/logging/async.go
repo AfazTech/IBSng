@@ -26,7 +26,23 @@ func newAsync(target io.Writer, capacity, limit int, dropped *atomic.Uint64) *as
 	go func() {
 		defer close(w.done)
 		for record := range w.queue {
-			_, _ = target.Write(record)
+			batch, ok := target.(interface{ writeRecords([][]byte) })
+			if !ok {
+				_, _ = target.Write(record)
+				continue
+			}
+			records := make([][]byte,1,32)
+			records[0] = record
+		drain:
+			for len(records)<cap(records) {
+				select {
+				case v,open := <-w.queue:
+					if !open { break drain }
+					records=append(records,v)
+				default: break drain
+				}
+			}
+			batch.writeRecords(records)
 		}
 	}()
 	return w
@@ -43,12 +59,16 @@ func (w *asyncWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-func (w *asyncWriter) close() {
+func (w *asyncWriter) seal() {
 	w.mu.Lock()
 	if !w.closed {
 		w.closed = true
 		close(w.queue)
 	}
 	w.mu.Unlock()
+}
+
+func (w *asyncWriter) close() {
+	w.seal()
 	<-w.done
 }

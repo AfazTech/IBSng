@@ -25,7 +25,7 @@ func main() {
 	os.Exit(run(ctx, os.Args[1:], os.Stdout, os.Stderr))
 }
 
-func run(ctx context.Context, args []string, out, errOut io.Writer) int {
+func run(ctx context.Context, args []string, out, errOut io.Writer) (exitCode int) {
 	const usage = "Usage: netrix <version|serve|help>\n"
 	if len(args) == 0 {
 		fmt.Fprint(out, usage)
@@ -82,8 +82,11 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			return 1
 		}
 		defer func() {
-			if err := logs.Close(); err != nil {
+			closeCtx,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+			defer cancel()
+			if err := logs.CloseContext(closeCtx); err != nil {
 				fmt.Fprintln(errOut, "cannot close log streams")
+				if exitCode==0 {exitCode=1}
 			}
 		}()
 		log := logs.App.With("module", "http")
