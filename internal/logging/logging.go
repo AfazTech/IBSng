@@ -22,6 +22,7 @@ type Set struct {
 	Access  *slog.Logger
 	streams map[Category]*slog.Logger
 	sinks   []*rotator
+	async   []*asyncWriter
 	dropped atomic.Uint64
 }
 
@@ -56,9 +57,17 @@ func (w monitoredWriter) Write(p []byte) (int, error) {
 }
 
 func Open(dir string, maxBytes int64, backups int, fallback io.Writer) (*Set, error) {
-	if maxBytes < 4096 || maxBytes > 100<<20 || backups < 1 || backups > 10 || fallback == nil {
-		return nil, errors.New("invalid logging limits or fallback")
+	return OpenConfigured(Options{Directory: dir, MaxBytes: maxBytes, Backups: backups, Level: "INFO"}, fallback)
+}
+
+func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
+	if err := options.Validate(); err != nil {
+		return nil, err
 	}
+	if fallback == nil {
+		return nil, errors.New("invalid logging fallback")
+	}
+	dir := options.Directory
 	var instance [16]byte
 	if _, err := rand.Read(instance[:]); err != nil {
 		return nil, errors.New("cannot generate logging instance ID")
@@ -79,9 +88,10 @@ func Open(dir string, maxBytes int64, backups int, fallback io.Writer) (*Set, er
 		}
 	}
 	for _, category := range categories {
+		policy, _ := options.policy(category)
 		var dst io.Writer = console
 		if dir != "" {
-			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: maxBytes, backups: backups}
+			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: policy.size, backups: policy.backups, maxAge: policy.age, compress: policy.compress}
 			if err := sink.open(); err != nil {
 				_ = s.Close()
 				return nil, errors.New("cannot open private log stream")
@@ -89,8 +99,13 @@ func Open(dir string, maxBytes int64, backups int, fallback io.Writer) (*Set, er
 			s.sinks = append(s.sinks, sink)
 			dst = sink
 		}
-		writer := monitoredWriter{target: dst, fallback: console, dropped: &s.dropped}
-		logger := slog.New(slog.NewJSONHandler(writer, &slog.HandlerOptions{ReplaceAttr: utcAttr})).With("category", string(category))
+		var writer io.Writer = monitoredWriter{target: dst, fallback: console, dropped: &s.dropped}
+		if dir != "" && options.Queue > 0 {
+			async := newAsync(writer, options.Queue, int(min(policy.size, 64<<10)), &s.dropped)
+			s.async = append(s.async, async)
+			writer = async
+		}
+		logger := slog.New(slog.NewJSONHandler(writer, &slog.HandlerOptions{ReplaceAttr: utcAttr, Level: policy.level})).With("category", string(category))
 		s.streams[category] = logger
 	}
 	for _, category := range categories {
@@ -132,6 +147,9 @@ func (s *Set) Dropped() uint64 {
 
 func (s *Set) Close() error {
 	var result error
+	for _, writer := range s.async {
+		writer.close()
+	}
 	for _, sink := range s.sinks {
 		result = errors.Join(result, sink.close())
 	}
@@ -145,6 +163,9 @@ type rotator struct {
 	backups  int
 	file     *os.File
 	size     int64
+	maxAge   time.Duration
+	openedAt time.Time
+	compress bool
 }
 
 func privateFile(path string) error {
@@ -177,6 +198,10 @@ func (r *rotator) open() error {
 		return err
 	}
 	r.file, r.size = f, info.Size()
+	r.openedAt = time.Now()
+	if r.size > 0 {
+		r.openedAt = info.ModTime()
+	}
 	return nil
 }
 
@@ -189,7 +214,7 @@ func (r *rotator) Write(p []byte) (int, error) {
 	if int64(len(p)) > r.maxBytes {
 		return 0, errors.New("log event exceeds stream size limit")
 	}
-	if r.size+int64(len(p)) > r.maxBytes {
+	if r.size+int64(len(p)) > r.maxBytes || r.size > 0 && r.maxAge > 0 && time.Since(r.openedAt) >= r.maxAge {
 		if err := r.rotate(); err != nil {
 			return 0, err
 		}
@@ -202,7 +227,7 @@ func (r *rotator) Write(p []byte) (int, error) {
 func (r *rotator) rotate() error {
 	// Validate every destination before mutation; never follow symlinks.
 	for i := 1; i <= r.backups; i++ {
-		if err := privateFile(r.archive(i)); err != nil {
+		if _, err := r.existingArchive(i); err != nil {
 			return err
 		}
 	}
@@ -214,23 +239,14 @@ func (r *rotator) rotate() error {
 	// On a partial rename failure, reopen the current stream if possible.
 	shiftErr := r.shift()
 	openErr := r.open()
+	if shiftErr == nil && r.compress {
+		shiftErr = compressArchive(r.archive(1))
+	}
 	return errors.Join(shiftErr, openErr)
 }
 
 func (r *rotator) archive(i int) string {
 	return fmt.Sprintf("%s.%d", r.path, i)
-}
-
-func (r *rotator) shift() error {
-	if err := os.Remove(r.archive(r.backups)); err != nil && !errors.Is(err, os.ErrNotExist) {
-		return err
-	}
-	for i := r.backups - 1; i >= 1; i-- {
-		if err := os.Rename(r.archive(i), r.archive(i+1)); err != nil && !errors.Is(err, os.ErrNotExist) {
-			return err
-		}
-	}
-	return os.Rename(r.path, r.archive(1))
 }
 
 func (r *rotator) close() error {

@@ -3,13 +3,14 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
 
 func TestLoad(t *testing.T) {
 	cfg, err := Load("")
-	if err != nil || cfg != Default() {
+	if err != nil || !reflect.DeepEqual(cfg, Default()) {
 		t.Fatalf("defaults: %v %v", cfg, err)
 	}
 	for _, tc := range []struct {
@@ -17,6 +18,13 @@ func TestLoad(t *testing.T) {
 		ok          bool
 	}{
 		{"defaults", "{}", true},
+		{"stream-policy", "{\"logging\":{\"level\":\"WARN\",\"queue\":8,\"compress\":true,\"streams\":{\"app\":{\"level\":\"DEBUG\",\"max_age_seconds\":60,\"backups\":3}}}}", true},
+		{"bad-stream", "{\"logging\":{\"streams\":{\"../escape\":{}}}}", false},
+		{"bad-level", "{\"logging\":{\"level\":\"TRACE\"}}", false},
+		{"bad-queue", "{\"logging\":{\"queue\":257}}", false},
+		{"bad-retention", "{\"logging\":{\"streams\":{\"app\":{\"backups\":0}}}}", false},
+		{"nested-duplicate", "{\"logging\":{\"streams\":{\"app\":{\"level\":\"INFO\",\"level\":\"WARN\"}}}}", false},
+		{"nested-null", "{\"logging\":{\"streams\":{\"app\":{\"level\":null}}}}", false},
 		{"overrides", "{\"listen\":\"127.0.0.1:9000\",\"logging\":{\"max_bytes\":4096,\"backups\":2}}", true},
 		{"unknown", "{\"password\":\"secret-canary\"}", false},
 		{"nested", "{\"logging\":{\"other\":true}}", false},

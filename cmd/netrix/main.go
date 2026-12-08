@@ -74,7 +74,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			fmt.Fprintln(errOut, err)
 			return 2
 		}
-		logs, err := logging.Open(cfg.Logging.Directory, cfg.Logging.MaxBytes, cfg.Logging.Backups, errOut)
+		logs, err := logging.OpenConfigured(cfg.Logging, errOut)
 		if err != nil {
 			fmt.Fprintln(errOut, err)
 			return 1

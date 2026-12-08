@@ -79,6 +79,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - LEG-0050–0059: bounded registered periodic jobs, delayed/asynchronous/synchronous startup, required synchronous failure blocks startup, fixed delay after completion, cancellation, per-job status, explicit retry on worker saturation, deterministic priority and ID order. Daily wall-clock calculation and catch-up support exact 04:01:05/00:01:05 defaults with explicit timezone and DST gap policy. Durable attempt/success storage, daily dispatch integration, full legacy differential fixtures and independent review remain open.
 - In-process maintenance only; not a durable financial/AAA scheduler. Tests added, target execution pending. No legacy promotion or phase closure. See [scheduler contract](foundation/P01.4-004.md).
 
+## P01.4-005 — stream policy and bounded log delivery (2026-12-08)
+- Worker and scheduler preliminary target lab: Go 1.27.4 vet and 20 repeated runs PASS; coverage workers 98.1%, scheduler 93.1% after cancellation/priority tests and embedded tzdata. Formatted tested source committed b2d46ed9d05c4946c19a5746209270e47ff02007.
+- Operational logging extends startup configuration with independent stream level/size/age/retention/compression, bounded async queues, explicit dropped-event health, gzip archives and rotation across compression mode changes. Legacy config validation remains strict, including nested duplicates/nulls. Tests added; target execution pending. No authoritative audit, full free-space reserve, runtime reload or complete domain log acceptance claimed. P01 remains IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
