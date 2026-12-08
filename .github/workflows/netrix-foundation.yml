@@ -158,7 +158,9 @@ jobs:
             cd web
             npm sbom --sbom-format=cyclonedx --package-lock-only > ../dist/sbom/frontend-lock.cdx.json
           )
+          python tests/foundation/go_notices.py dist/sbom/go-distribution-notices.txt
           (cd dist && sha256sum netrix > sbom/netrix-linux-amd64.sha256)
+          git rev-parse HEAD > dist/sbom/source-commit.txt
       - name: Upload Foundation SBOM evidence
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.sbom.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

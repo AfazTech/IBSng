@@ -24,3 +24,9 @@ Isolated Linux amd64 tree from `0e6942c` with the notice implementation overlaid
 | `third-party-notices.txt` | `beaff45060d10c641186f4ed09b5cbd597c10c38a679b30b283bac4c617ce1fe` |
 | `assets/index-DMwTcaDo.js` | `09055b0e18d41a90f577f811dc54b7d0038b43c4c50d4463e40c3187001ceb7a` |
 | `assets/index-DzIObohG.css` | `105624ffdc695f66c2c3ab52821de10e72a6051ecbfc2e1428db45f5360b1d1b` |
+
+## Go binary dependency notices
+
+CI also creates a Go distribution notice alongside the Linux binary SBOM and records the tested source commit and binary digest. `tests/foundation/go_notices.py` resolves the CGO-free tagged binary's Go package graph, selects the Go toolchain license and patent documents, collects corresponding texts for each linked standard-library vendor package, and includes the bundled timezone data provenance. The pinned Go 1.27.4 Linux amd64 run generated identical bytes twice, with 11 sections covering the Go distribution, IANA data, and the `golang.org/x/{crypto,net,sys,text}` vendor trees. Its SHA-256 was `ba1495132169c0e6511d90875f9b036a8342634df97bfa885084979ca716817c`.
+
+Keep the original [IBSng license](../../COPYING). Candidate DB and RADIUS dependency terms and distribution packaging outside the scoped Linux evidence remain separate review items.
