@@ -2,6 +2,8 @@
 """Check Foundation calendar expectations against isolated frozen source."""
 
 import ast
+from datetime import datetime, timezone
+import operator
 import re
 import subprocess
 import textwrap
@@ -78,7 +80,25 @@ def main():
         clock.value = seconds
         assert scope["getRelativeDate"](fixture) == expected, seconds
 
-    print("25 pinned calendar reference fixtures passed")
+    class AbsDate:
+        def __init__(self, value, calendar):
+            self.result = (value, calendar)
+
+    clock.value = datetime(2024, 3, 10, 7, tzinfo=timezone.utc).timestamp() + 0.5
+    scope.update(AbsDate=AbsDate, operator=operator, time_lib=SimpleNamespace(
+        dbTimeFromEpoch=lambda seconds: datetime.fromtimestamp(seconds, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    ))
+    load(date[date.index("class AbsDateWithUnit("):date.index("def AbsDateFromEpoch")], date_path, scope)
+    for value, unit, go_past, expected in (
+        ("1.5", "Hours", True, "2024-03-10 05:30:00"),
+        ("0.025", "minutes", False, "2024-03-10 07:00:02"),
+        ("-1", "days", True, "2024-03-11 07:00:00"),
+        ("1", "months", False, "2024-04-09 07:00:00"),
+        ("1", "years", True, "2023-03-11 07:00:00"),
+    ):
+        assert scope["AbsDateWithUnit"](value, unit, go_past).result == (expected, "gregorian"), (value, unit)
+
+    print("30 pinned calendar reference fixtures passed")
 
 
 if __name__ == "__main__":

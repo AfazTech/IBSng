@@ -92,3 +92,38 @@ func TestJalaliPresentationRoundTrip(t *testing.T) {
 		t.Fatalf("local date presentation: %q, %v", got, err)
 	}
 }
+
+func TestAbsoluteDateWithUnit(t *testing.T) {
+	now := time.Date(2024, 3, 10, 7, 0, 0, 500_000_000, time.UTC)
+	for _, tc := range []struct {
+		value, unit string
+		past        bool
+		want        string
+	}{
+		{"2024-3-10 7:3", "Gregorian", true, "2024-03-10T07:03:00Z"},
+		{"1402-1-1", "jalali", false, "2023-03-21T00:00:00Z"},
+		{"1.5", "Hours", true, "2024-03-10T05:30:00Z"},
+		{"0.025", "minutes", false, "2024-03-10T07:00:02Z"},
+		{"-1", "days", true, "2024-03-11T07:00:00Z"},
+		{"1", "months", false, "2024-04-09T07:00:00Z"},
+		{"1", "years", true, "2023-03-11T07:00:00Z"},
+	} {
+		got, err := ParseAbsoluteDateWithUnit(tc.value, tc.unit, now, time.UTC, tc.past)
+		if err != nil || got.Format(time.RFC3339) != tc.want {
+			t.Errorf("%+v: got %v, %v", tc, got, err)
+		}
+	}
+	for _, tc := range []struct{ value, unit string }{{"1", "seconds"}, {"bad", "days"}, {"NaN", "hours"}, {"Inf", "years"}, {"1e200", "years"}, {"0x1p0", "days"}, {"1_0", "days"}} {
+		if _, err := ParseAbsoluteDateWithUnit(tc.value, tc.unit, now, time.UTC, false); err != ErrTime {
+			t.Errorf("%+v: got %v, want ErrTime", tc, err)
+		}
+	}
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fold := time.Date(2024, 11, 3, 4, 30, 0, 0, time.UTC)
+	if _, err := ParseAbsoluteDateWithUnit("1", "hours", fold, loc, false); err != ErrClockFold {
+		t.Fatalf("ambiguous legacy wall time: %v", err)
+	}
+}

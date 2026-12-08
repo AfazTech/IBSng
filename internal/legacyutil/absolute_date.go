@@ -2,6 +2,7 @@ package legacyutil
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -67,6 +68,58 @@ func FormatJalaliDate(local time.Time) (string, error) {
 		month, day = days/30+7, days%30+1
 	}
 	return fmt.Sprintf("%d-%02d-%02d %02d:%02d", year, month, day, local.Hour(), local.Minute()), nil
+}
+
+// ParseAbsoluteDateWithUnit interprets an explicit absolute calendar or an
+// elapsed relative offset. Legacy offsets use fixed day counts, not civil
+// month/year arithmetic. The clock and location are supplied by the caller.
+func ParseAbsoluteDateWithUnit(value, unit string, now time.Time, loc *time.Location, goPast bool) (time.Time, error) {
+	if len(value) > 256 || len(unit) > 16 || loc == nil {
+		return time.Time{}, ErrTime
+	}
+	var scale float64
+	switch strings.ToLower(unit) {
+	case "gregorian":
+		return ParseGregorianDate(value, loc)
+	case "jalali":
+		return ParseJalaliDate(value, loc)
+	case "minutes":
+		scale = 60
+	case "hours":
+		scale = 3600
+	case "days":
+		scale = relativeDay
+	case "months":
+		scale = 30 * relativeDay
+	case "years":
+		scale = 365 * relativeDay
+	default:
+		return time.Time{}, ErrTime
+	}
+	if strings.ContainsAny(value, "xXpP_") {
+		return time.Time{}, ErrTime
+	}
+	offset, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	if err != nil {
+		return time.Time{}, ErrTime
+	}
+	if goPast {
+		scale = -scale
+	}
+	seconds := math.Floor(float64(now.Unix()) + float64(now.Nanosecond())/1e9 + offset*scale)
+	// Test the epoch before narrowing it to int64. Allow one extra civil
+	// day at either end for timezone offsets.
+	first := float64(time.Date(1199, 12, 31, 0, 0, 0, 0, time.UTC).Unix())
+	end := float64(time.Date(2501, 1, 2, 0, 0, 0, 0, time.UTC).Unix())
+	if math.IsNaN(seconds) || seconds < first || seconds >= end {
+		return time.Time{}, ErrTime
+	}
+	wall := time.Unix(int64(seconds), 0).In(loc)
+	y, m, d := wall.Date()
+	if y < 1200 || y > 2500 {
+		return time.Time{}, ErrTime
+	}
+	return GregorianWallTime(y, m, d, wall.Hour(), wall.Minute(), wall.Second(), loc)
 }
 
 func splitAbsoluteDate(input string) ([6]int, error) {
