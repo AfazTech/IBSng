@@ -27,3 +27,18 @@ Next: qualify exact Go target, pure-Go DB and RADIUS library candidates, pin fro
 ```
 
 Save as a local config file, then `netrix serve --config /path/to/config.json`. Explicit `--listen` overrides the file. Default: stderr JSON, no disk writes. File mode writes independent app.log and api-access.log with UTC timestamps and bounded size rotation (.1 newest archive). Use a dedicated private directory owned exclusively by the service account; Windows ACL qualification remains pending. Synchronous writes avoid unbounded queues, but can block on storage; write failures count dropped events and emit a fixed stderr warning. No raw HTTP request details are logged. This slice is operational logging only, not a durable audit store. Other streams, error aggregation, correlation IDs, time rotation/compression, health metrics, full redaction facade and Log Center remain required. HTTP access wrapper is only qualified for current simple non-streaming endpoints; future SSE/streaming needs separate testing.
+
+## Full foundation build
+Use Go 1.27.4 and Node 24.23.0. Frontend dependencies are fixed by the generated `web/package-lock.json`. Build from the repository root:
+
+```sh
+cd web
+npm ci
+npm run build
+cd ..
+go test -tags netrix_ui ./...
+CGO_ENABLED=0 go build -buildvcs=false -trimpath -tags netrix_ui -o dist/netrix ./cmd/netrix
+python3 tests/foundation/smoke.py dist/netrix
+```
+
+The Vite build produces the real UI in internal/webui/dist; the Go build embeds it. Only tagged builds contain the frontend. The untagged backend-only development executable serves no placeholder. Runtime needs no Node, npm, Go or Python. Python is solely a smoke harness. The listener remains local-only; `/health/live` and `/health/logging` expose only liveness and logging failure count, not production readiness. All 12 operational streams have bounded size rotation; error mirroring shares instance/event IDs. Audit.log is an operational mirror, not a financial or security audit authority. Callers must use fixed safe messages and approved scalar fields; future domain fields must be privacy-reviewed. No arbitrary request details are logged. CI matrix and security checks are mandatory and must be green before P01 closure.

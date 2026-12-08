@@ -112,3 +112,21 @@ func TestLoggingHealth(t *testing.T) {
 		}
 	}
 }
+
+func TestRequestIdentity(t *testing.T) {
+	var output bytes.Buffer
+	h := AccessHandler(Handler(), slog.New(slog.NewJSONHandler(&output, nil)))
+	first := httptest.NewRecorder()
+	request := httptest.NewRequest("GET", "/health/live", nil)
+	request.Header.Set("X-Request-ID", "external-secret")
+	h.ServeHTTP(first, request)
+	id := first.Header().Get("X-Request-ID")
+	if len(id) != 32 || !strings.Contains(output.String(), id) || strings.Contains(output.String(), "external-secret") {
+		t.Fatal("request correlation failed")
+	}
+	second := httptest.NewRecorder()
+	h.ServeHTTP(second, httptest.NewRequest("GET", "/health/live", nil))
+	if second.Header().Get("X-Request-ID") == id {
+		t.Fatal("duplicate request identity")
+	}
+}

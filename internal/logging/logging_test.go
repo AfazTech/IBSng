@@ -227,3 +227,35 @@ func TestCategoriesAndErrorMirror(t *testing.T) {
 		}
 	}
 }
+
+func TestMirroredEventIdentity(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "logs")
+	s, err := Open(dir, 4096, 1, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.Error("test failure", "event", "test.failure")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var identity string
+	for _, name := range []string{"app.log", "error.log"} {
+		data, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var event map[string]any
+		if err := json.Unmarshal(data, &event); err != nil {
+			t.Fatal(err)
+		}
+		id, ok := event["event_id"].(string)
+		instance, okInstance := event["instance_id"].(string)
+		if !ok || !okInstance || instance == "" || !strings.HasPrefix(id, instance+"-") {
+			t.Fatal("missing event identity")
+		}
+		if identity != "" && identity != id {
+			t.Fatal("mirror has different identity")
+		}
+		identity = id
+	}
+}

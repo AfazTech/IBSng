@@ -30,3 +30,15 @@ func TestEmbeddedUI(t *testing.T) {
 		}
 	}
 }
+
+func TestNoDirectoryListing(t *testing.T) {
+	mux := http.NewServeMux()
+	Register(mux)
+	for _, path := range []string{"/assets/", "/assets/missing.js", "/unknown"} {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+		if rec.Code != 404 {
+			t.Fatalf("%s: got %d", path, rec.Code)
+		}
+	}
+}

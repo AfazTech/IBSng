@@ -10,6 +10,7 @@ import (
 )
 
 // Build requires the actual Vite output; no fallback or network asset fetching.
+//
 //go:embed dist
 var assets embed.FS
 

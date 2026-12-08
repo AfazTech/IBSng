@@ -3,6 +3,8 @@
 package logging
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -57,6 +59,11 @@ func Open(dir string, maxBytes int64, backups int, fallback io.Writer) (*Set, er
 	if maxBytes < 4096 || maxBytes > 100<<20 || backups < 1 || backups > 10 || fallback == nil {
 		return nil, errors.New("invalid logging limits or fallback")
 	}
+	var instance [16]byte
+	if _, err := rand.Read(instance[:]); err != nil {
+		return nil, errors.New("cannot generate logging instance ID")
+	}
+	ids := &eventIDs{instance: hex.EncodeToString(instance[:])}
 	s := &Set{streams: make(map[Category]*slog.Logger)}
 	console := &lockedWriter{w: fallback}
 	if dir != "" {
@@ -92,6 +99,9 @@ func Open(dir string, maxBytes int64, backups int, fallback io.Writer) (*Set, er
 			s.streams[category] = slog.New(errorMirror{primary: logger.Handler(), secondary: s.streams[Error].Handler().WithAttrs([]slog.Attr{slog.String("source_category", string(category))})})
 		}
 	}
+	for _, category := range categories {
+		s.streams[category] = slog.New(eventHandler{next: s.streams[category].Handler(), ids: ids})
+	}
 	s.App, s.Access = s.streams[App], s.streams[APIAccess]
 	return s, nil
 }
@@ -103,7 +113,7 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		return slog.Attr{}
 	}
 	switch a.Key {
-	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "status", "duration_us":
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "status", "duration_us":
 		if a.Value.Kind() == slog.KindAny || a.Value.Kind() == slog.KindGroup {
 			return slog.Attr{}
 		}

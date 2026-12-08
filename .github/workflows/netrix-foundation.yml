@@ -1,0 +1,75 @@
+name: Netrix foundation
+
+on:
+  push:
+    branches: [modernization]
+  pull_request:
+    branches: [modernization]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: web/.nvmrc
+          package-manager-cache: false
+      - name: Locked frontend
+        working-directory: web
+        run: |
+          npm ci --no-fund --no-audit
+          npm run build
+          git diff --exit-code -- package-lock.json
+      - name: Format, vet and test
+        run: |
+          test -z "$(gofmt -l cmd internal)"
+          go vet -tags netrix_ui ./...
+          go test -tags netrix_ui -count=1 -coverprofile=coverage.out ./...
+          go tool cover -func=coverage.out
+      - name: Race tests
+        if: runner.os == 'Linux'
+        env:
+          CGO_ENABLED: '1'
+        run: go test -race -tags netrix_ui -count=1 ./...
+      - name: Build and native smoke
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          BIN=dist/netrix
+          if [ "${RUNNER_OS}" = "Windows" ]; then BIN=dist/netrix.exe; fi
+          go build -buildvcs=false -trimpath -tags netrix_ui -o "$BIN" ./cmd/netrix
+          "$BIN" version
+          python tests/foundation/smoke.py "$BIN"
+      - name: Reproducible build and dependency scan
+        if: runner.os == 'Linux'
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go build -buildvcs=false -trimpath -tags netrix_ui -o dist/netrix.second ./cmd/netrix
+          cmp dist/netrix dist/netrix.second
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$(go env GOPATH)/bin/govulncheck" -tags netrix_ui ./...
+          cd web
+          npm audit --audit-level=high

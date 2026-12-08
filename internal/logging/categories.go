@@ -3,7 +3,9 @@ package logging
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
+	"sync/atomic"
 )
 
 type Category string
@@ -59,4 +61,32 @@ func (h errorMirror) WithAttrs(attrs []slog.Attr) slog.Handler {
 
 func (h errorMirror) WithGroup(name string) slog.Handler {
 	return errorMirror{primary: h.primary.WithGroup(name), secondary: h.secondary.WithGroup(name)}
+}
+
+type eventIDs struct {
+	instance string
+	sequence atomic.Uint64
+}
+
+type eventHandler struct {
+	next slog.Handler
+	ids  *eventIDs
+}
+
+func (h eventHandler) Enabled(ctx context.Context, level slog.Level) bool {
+	return h.next.Enabled(ctx, level)
+}
+
+func (h eventHandler) Handle(ctx context.Context, r slog.Record) error {
+	r = r.Clone()
+	r.AddAttrs(slog.String("instance_id", h.ids.instance), slog.String("event_id", fmt.Sprintf("%s-%d", h.ids.instance, h.ids.sequence.Add(1))))
+	return h.next.Handle(ctx, r)
+}
+
+func (h eventHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	return eventHandler{next: h.next.WithAttrs(attrs), ids: h.ids}
+}
+
+func (h eventHandler) WithGroup(name string) slog.Handler {
+	return eventHandler{next: h.next.WithGroup(name), ids: h.ids}
 }

@@ -55,6 +55,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Added real Vue/TypeScript/Tailwind status view, Vite config and tagged embedded Go asset handler; backend-only builds explicitly omit UI. Exact frontend direct dependencies selected and database candidates documented; npm transitive lock, real UI build, Go target and RADIUS qualification remain open. See [dependency decisions](foundation/DEPENDENCIES.md).
 - Tests added; execution evidence pending. P01 remains IN_PROGRESS. No legacy behavior replaced or parity status promoted.
 
+## P01.3-001 — reproducible frontend and CI foundation (2026-12-08)
+- Real Go 1.27.4 and Node 24.23.0 Linux lab obtained and verified against official SHA256. Initial source 1feb6b0: npm generated actual lockfile, npm ci and Vue TypeScript/Vite build succeeded; Go vet and all five tagged packages passed. Race target attempt failed because the lab has no C compiler; runtime CGO-free requirement is unchanged. Lock committed in 451db4c. Added native smoke harness, pinned CI workflow, event IDs and Linux ENOSPC test; final exact SHA tests remain pending.
+- No P01 closure or legacy promotion. Remaining gates: verify final source with exact target, CI matrix and scans, lock/qualify Go dependency candidates and review logs/security/portability. Preserve main.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
