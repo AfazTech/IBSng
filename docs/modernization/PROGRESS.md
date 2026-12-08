@@ -122,6 +122,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Typed expiring diagnostic tests passed five times on Go 1.27.4, logging 90.6%/config 92.9% statement coverage; formatted source 00b791ac20d04c95fbe15324631f99a11cc387eb.
 - Source-characterized core/lib/ranges.py, multi_strs.py, time_lib.py, interval.py, day_of_week.py. Added bounded lazy Cartesian range strings and MultiString clamped indexing, legacy time parser preserving 24 prefix and minute/second=60 quirks, explicit canonical validation before activation, weekday and same-day half-open interval helpers. Resource limit corrects legacy reversed size guard; invalid tariff intervals remain import-review conflicts. No full date/Jalali/Range class parity claimed. Tests pending. P01 IN_PROGRESS.
 
+## P01 follow-up evidence — 2026-12-08
+- [Follow-up checkpoint](foundation/P01-FOLLOWUP.md) records f6c9d0436ba22db62b9e97eab050e0722cd09974, 52 typed settings / 75 prior mappings, tested DB lease adapter and FastDial, expiring diagnostic controls, batch logging performance, selected actual Python 2 range/time fixtures. All 48 named rows now have partial foundation evidence, zero VERIFIED; full frozen 890 remain tracked. Exact code vet/tests/build/smoke and five candidate integration tests PASS. Root coverage 88.3%, DB lease separate qualification 93.9%. Final matrix status not confirmed (connection busy); earlier corrected and batch logging CI green.
+- P01 IN_PROGRESS. Original phase exit and zero-loss requirements unchanged; P02 NOT_STARTED. Remaining independent semantic/adapter review, gates and domain runtime obligations listed in follow-up.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
