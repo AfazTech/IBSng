@@ -118,6 +118,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Real SQLite lease adapter integration repeated five times: 93.9% statement coverage (separate qualification module), startup failure, prewarm, cap, stale active leases, saturation and non-forced drain PASS. Root policy tests and FastDial 100% PASS; formatted code eb0457cf97d006b9d2e91f2c3c3cf8b1dd29af6b. Batch logging CI 48042946134 SUCCESS.
 - Added safe typed diagnostic facade with independent RADIUS in/out, server, registered DB template ID, event ID and worker metadata; bounded 0–900s TTL, atomic in-process policy replacement, debug level 4 worker mode. No raw packet/query/argument inputs. Historical verbosity threshold behavior and real domain callers remain adapter-level acceptance. Runtime startup config supported; authenticated administrative update and durable audit later required. Tests pending. P01 IN_PROGRESS, no ledger promotion.
 
+## P01.4-013 — bounded range and civil-time utilities
+- Typed expiring diagnostic tests passed five times on Go 1.27.4, logging 90.6%/config 92.9% statement coverage; formatted source 00b791ac20d04c95fbe15324631f99a11cc387eb.
+- Source-characterized core/lib/ranges.py, multi_strs.py, time_lib.py, interval.py, day_of_week.py. Added bounded lazy Cartesian range strings and MultiString clamped indexing, legacy time parser preserving 24 prefix and minute/second=60 quirks, explicit canonical validation before activation, weekday and same-day half-open interval helpers. Resource limit corrects legacy reversed size guard; invalid tariff intervals remain import-review conflicts. No full date/Jalali/Range class parity claimed. Tests pending. P01 IN_PROGRESS.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
