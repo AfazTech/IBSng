@@ -126,6 +126,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Follow-up checkpoint](foundation/P01-FOLLOWUP.md) records f6c9d0436ba22db62b9e97eab050e0722cd09974, 52 typed settings / 75 prior mappings, tested DB lease adapter and FastDial, expiring diagnostic controls, batch logging performance, selected actual Python 2 range/time fixtures. All 48 named rows now have partial foundation evidence, zero VERIFIED; full frozen 890 remain tracked. Exact code vet/tests/build/smoke and five candidate integration tests PASS. Root coverage 88.3%, DB lease separate qualification 93.9%. Final matrix status not confirmed (connection busy); earlier corrected and batch logging CI green.
 - P01 IN_PROGRESS. Original phase exit and zero-loss requirements unchanged; P02 NOT_STARTED. Remaining independent semantic/adapter review, gates and domain runtime obligations listed in follow-up.
 
+## P01.4-014 to P01.4-016 — stored values, reusable workers, daily maintenance
+- [Exit work checkpoint](foundation/P01-EXIT-WORK.md): exact tested source b7a855c987ec569ed12d883b7737e9cb53c7fbf9, 46 pinned SQL rows (22 fresh/24 later defaults), safe primitive pickle parser, reusable bounded workers, real SQLite daily claim/retry/restart and fencing, seven candidate integration tests PASS. Combined root/integration set-mode statement coverage 92.73% (1608/1734). Prior worker/parser CI green; final matrix pending, local race blocked by missing compiler.
+- 101 P01-exclusive / 789 shared obligations. All original 890 retained; no waiver, no VERIFIED promotions. P01 IN_PROGRESS, P02 NOT_STARTED.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
