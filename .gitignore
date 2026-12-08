@@ -2,3 +2,5 @@
 /netrix.exe
 /dist/
 /web/node_modules/
+
+/internal/webui/dist/

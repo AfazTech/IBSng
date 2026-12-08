@@ -3,12 +3,17 @@ package httpserver
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"net"
 	"net/http"
 	"net/netip"
 	"time"
+
+	"github.com/AfazTech/IBSng/internal/webui"
 )
 
 // ParseListen deliberately restricts the foundation server to numeric loopback
@@ -23,6 +28,10 @@ func ParseListen(value string) (netip.AddrPort, error) {
 
 // Handler exposes liveness only; it makes no readiness or database claim.
 func Handler() http.Handler {
+	return handler(nil)
+}
+
+func handler(dropped func() uint64) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health/live", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -30,6 +39,27 @@ func Handler() http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		_, _ = w.Write([]byte("{\"status\":\"alive\"}\n"))
 	})
+	mux.HandleFunc("GET /health/logging", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		if dropped == nil {
+			w.WriteHeader(http.StatusServiceUnavailable)
+			_, _ = w.Write([]byte("{\"status\":\"unavailable\"}\n"))
+			return
+		}
+		n := dropped()
+		status := "ok"
+		if n > 0 {
+			status = "degraded"
+			w.WriteHeader(http.StatusServiceUnavailable)
+		}
+		_ = json.NewEncoder(w).Encode(struct {
+			Status  string `json:"status"`
+			Dropped uint64 `json:"dropped"`
+		}{status, n})
+	})
+	webui.Register(mux)
 	return mux
 }
 
@@ -57,19 +87,30 @@ func (w *statusWriter) Write(p []byte) (int, error) {
 func AccessHandler(next http.Handler, log *slog.Logger) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		started := time.Now()
+		var id [16]byte
+		if _, err := rand.Read(id[:]); err != nil {
+			http.Error(w, "request unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		requestID := hex.EncodeToString(id[:])
+		w.Header().Set("X-Request-ID", requestID)
 		rec := &statusWriter{ResponseWriter: w}
 		next.ServeHTTP(rec, r)
 		if rec.status == 0 {
 			rec.status = http.StatusOK
 		}
-		log.Info("HTTP request completed", "event", "http.request", "module", "http", "status", rec.status, "duration_us", time.Since(started).Microseconds())
+		log.Info("HTTP request completed", "event", "http.request", "module", "http", "status", rec.status, "request_id", requestID, "duration_us", time.Since(started).Microseconds())
 	})
 }
 
 // Serve owns the HTTP lifecycle until cancellation or a listener failure.
 func Serve(ctx context.Context, ln net.Listener, log, access *slog.Logger) error {
+	return ServeWithHealth(ctx, ln, log, access, nil)
+}
+
+func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64) error {
 	srv := &http.Server{
-		Handler:           AccessHandler(Handler(), access),
+		Handler:           AccessHandler(handler(dropped), access),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

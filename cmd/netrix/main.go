@@ -92,7 +92,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			return 1
 		}
 		defer ln.Close()
-		if err := httpserver.Serve(ctx, ln, log, logs.Access); err != nil {
+		if err := httpserver.ServeWithHealth(ctx, ln, log, logs.Access, logs.Dropped); err != nil {
 			log.Error("HTTP server stopped with error", "event", "http.failed")
 			return 1
 		}

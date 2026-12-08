@@ -35,7 +35,7 @@ func TestHandler(t *testing.T) {
 		{"HEAD", "/health/live", 200},
 		{"POST", "/health/live", 405},
 		{"GET", "/health/ready", 404},
-		{"GET", "/", 404},
+		{"GET", "/unknown-foundation-path", 404},
 	} {
 		rec := httptest.NewRecorder()
 		Handler().ServeHTTP(rec, httptest.NewRequest(tc.method, tc.path, nil))
@@ -92,5 +92,23 @@ func TestAccessLogRedaction(t *testing.T) {
 	h.ServeHTTP(rec, req)
 	if rec.Code != 404 || !strings.Contains(output.String(), "\"status\":404") || strings.Contains(output.String(), "secret-canary") {
 		t.Fatalf("unexpected access log or status: %d", rec.Code)
+	}
+}
+
+func TestLoggingHealth(t *testing.T) {
+	for _, tc := range []struct {
+		dropped func() uint64
+		code    int
+		text    string
+	}{
+		{nil, 503, "unavailable"},
+		{func() uint64 { return 0 }, 200, "\"dropped\":0"},
+		{func() uint64 { return 2 }, 503, "\"dropped\":2"},
+	} {
+		rec := httptest.NewRecorder()
+		handler(tc.dropped).ServeHTTP(rec, httptest.NewRequest("GET", "/health/logging", nil))
+		if rec.Code != tc.code || !strings.Contains(rec.Body.String(), tc.text) {
+			t.Fatalf("health: %d %s", rec.Code, rec.Body.String())
+		}
 	}
 }

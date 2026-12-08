@@ -53,6 +53,9 @@ func Load(path string) (Config, error) {
 	if err != nil || len(data) > maxConfigBytes {
 		return Config{}, errors.New("cannot read configuration or size limit exceeded")
 	}
+	if err := checkObject(json.NewDecoder(bytes.NewReader(data)), 0); err != nil {
+		return Config{}, err
+	}
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	// Require an object rather than allowing JSON null to retain defaults.
@@ -86,6 +89,46 @@ func (c Config) Validate() error {
 	}
 	if c.Logging.Backups < 1 || c.Logging.Backups > 10 {
 		return errors.New("logging backups must be between 1 and 10")
+	}
+	return nil
+}
+
+// checkObject rejects duplicate, case-variant and null settings before
+// encoding/json can silently accept them. The schema has two object levels.
+func checkObject(dec *json.Decoder, depth int) error {
+	invalid := errors.New("invalid or duplicate configuration field")
+	first, err := dec.Token()
+	if err != nil || first != json.Delim('{') || depth > 1 {
+		return invalid
+	}
+	seen := map[string]bool{}
+	for dec.More() {
+		token, err := dec.Token()
+		key, ok := token.(string)
+		if err != nil || !ok || seen[key] {
+			return invalid
+		}
+		seen[key] = true
+		if depth == 0 && key == "logging" {
+			if err := checkObject(dec, depth+1); err != nil {
+				return err
+			}
+			continue
+		}
+		if depth == 0 && key != "version" && key != "listen" || depth == 1 && key != "directory" && key != "max_bytes" && key != "backups" {
+			return invalid
+		}
+		value, err := dec.Token()
+		if err != nil || value == nil {
+			return invalid
+		}
+		if _, ok := value.(json.Delim); ok {
+			return invalid
+		}
+	}
+	last, err := dec.Token()
+	if err != nil || last != json.Delim('}') {
+		return invalid
 	}
 	return nil
 }

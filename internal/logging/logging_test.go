@@ -196,3 +196,34 @@ func TestShortWriteAndOpenFailure(t *testing.T) {
 		t.Fatal("missing parent accepted")
 	}
 }
+
+func TestCategoriesAndErrorMirror(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "logs")
+	s, err := Open(dir, 4096, 1, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, category := range categories {
+		logger, ok := s.Logger(category)
+		if !ok {
+			t.Fatalf("missing category %s", category)
+		}
+		logger.Info("test event", "event", "test.category", "password", "secret-canary")
+	}
+	if _, ok := s.Logger(Category("../escape")); ok {
+		t.Fatal("unknown category accepted")
+	}
+	s.App.With("module", "test").Error("test failure", "event", "test.error", "token", "secret-canary")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	for _, category := range categories {
+		data, err := os.ReadFile(filepath.Join(dir, string(category)+".log"))
+		if err != nil || bytes.Contains(data, []byte("secret-canary")) || !bytes.Contains(data, []byte("test.category")) {
+			t.Fatalf("unexpected stream %s: %v", category, err)
+		}
+		if category == Error && !bytes.Contains(data, []byte("\"source_category\":\"app\"")) {
+			t.Fatal("error not mirrored")
+		}
+	}
+}

@@ -50,6 +50,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Evidence](foundation/P01.2-001.md); tested c47decd579f8d375e6e4c18ab71923a2cc1917af, exact source blobs, temporary Go 1.23.2 module directive override only. Initial fixture/format failures corrected; final gofmt/vet, 13 tests plus 13 subtests, race detection and static Linux build PASS. Coverage CLI 90.0%, config 94.9%, HTTP 90.7%, logging 91.0% (package statements, not diff coverage).
 - Operational log/config implementation is partial and target-toolchain/CI/security/OS/full logging gates remain pending. No P01 closure or legacy feature promotion. Next: qualify dependencies and target Go, extend log/config controls, embedded Vue and CI.
 
+## P01.2-002 — operations controls and embedded UI source (2026-12-08)
+- Strict config rejects duplicate keys, case variants and nulls; registered 12 operational streams, error mirroring, allowlisted attributes, random request correlation and logging degradation endpoint. No authoritative audit or domain functionality claimed.
+- Added real Vue/TypeScript/Tailwind status view, Vite config and tagged embedded Go asset handler; backend-only builds explicitly omit UI. Exact frontend direct dependencies selected and database candidates documented; npm transitive lock, real UI build, Go target and RADIUS qualification remain open. See [dependency decisions](foundation/DEPENDENCIES.md).
+- Tests added; execution evidence pending. P01 remains IN_PROGRESS. No legacy behavior replaced or parity status promoted.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
