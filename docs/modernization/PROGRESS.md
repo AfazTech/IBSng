@@ -130,6 +130,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Exit work checkpoint](foundation/P01-EXIT-WORK.md): exact tested source b7a855c987ec569ed12d883b7737e9cb53c7fbf9, 46 pinned SQL rows (22 fresh/24 later defaults), safe primitive pickle parser, reusable bounded workers, real SQLite daily claim/retry/restart and fencing, seven candidate integration tests PASS. Combined root/integration set-mode statement coverage 92.73% (1608/1734). Prior worker/parser CI green; final matrix pending, local race blocked by missing compiler.
 - 101 P01-exclusive / 789 shared obligations. All original 890 retained; no waiver, no VERIFIED promotions. P01 IN_PROGRESS, P02 NOT_STARTED.
 
+## P01.4 — transport reservations, process metrics and admission drain
+- [Checkpoint](foundation/P01-TRANSPORT-HEALTH.md): tested application a4c5b9ec6ac55b8c9de71011e62f19e1c6aab683; independent transport running-slot reserve, process metrics and local admission/drain; 20 repeated targeted tests, full tagged root tests, vet, static build and existing standalone smoke PASS. Root coverage 85.1%. Prior daily and worker/process CI green; final source CI not confirmed. Expanded smoke-only revision 46bcf89ded6adcd57045d801f9614f4d3fccd639 awaiting confirmation (SSH busy).
+- P01 IN_PROGRESS. All 890 frozen obligations retained; no VERIFIED promotion or P02 advancement.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
