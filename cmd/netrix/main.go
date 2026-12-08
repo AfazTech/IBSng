@@ -11,7 +11,9 @@ import (
 	"os/signal"
 	"runtime"
 	"syscall"
+	"time"
 
+	"github.com/AfazTech/IBSng/internal/background"
 	"github.com/AfazTech/IBSng/internal/config"
 	"github.com/AfazTech/IBSng/internal/httpserver"
 	"github.com/AfazTech/IBSng/internal/logging"
@@ -92,7 +94,13 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) int {
 			return 1
 		}
 		defer ln.Close()
-		if err := httpserver.ServeWithHealth(ctx, ln, log, logs.Access, logs.Dropped); err != nil {
+		jobsLog,_:=logs.Logger(logging.Jobs)
+		jobs,err:=background.Start(ctx,cfg.Workers,jobsLog)
+		if err!=nil{log.Error("background startup failed","event","jobs.start_failed");return 1}
+		serveErr:=httpserver.ServeWithBackground(ctx,ln,log,logs.Access,logs.Dropped,jobs)
+		stop,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+		defer cancel()
+		if err := errors.Join(serveErr,jobs.Stop(stop)); err != nil {
 			log.Error("HTTP server stopped with error", "event", "http.failed")
 			return 1
 		}

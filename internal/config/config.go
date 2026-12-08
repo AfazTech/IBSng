@@ -9,6 +9,7 @@ import (
 	"os"
 
 	"github.com/AfazTech/IBSng/internal/logging"
+	"github.com/AfazTech/IBSng/internal/workers"
 )
 
 const maxConfigBytes = 64 << 10
@@ -17,10 +18,11 @@ type Config struct {
 	Version int             `json:"version"`
 	Listen  string          `json:"listen"`
 	Logging logging.Options `json:"logging"`
+	Workers workers.Limits `json:"workers"`
 }
 
 func Default() Config {
-	return Config{Version: 1, Listen: "127.0.0.1:8080", Logging: logging.Options{MaxBytes: 10 << 20, Backups: 5, Level: "INFO", Queue: 64}}
+	return Config{Version: 1, Listen: "127.0.0.1:8080", Logging: logging.Options{MaxBytes: 10 << 20, Backups: 5, Level: "INFO", Queue: 64}, Workers: workers.DefaultLimits()}
 }
 
 // Load reads one regular file; a blank path uses defaults. No secret values
@@ -76,6 +78,7 @@ func (c Config) Validate() error {
 	if c.Listen == "" {
 		return errors.New("listen is required")
 	}
+	if err:=c.Workers.Validate();err!=nil{return err}
 	return c.Logging.Validate()
 }
 
@@ -103,6 +106,9 @@ func checkObject(dec *json.Decoder, path string) error {
 			if key == "logging" {
 				child = "logging"
 			}
+			if key == "workers" {child="workers"}
+		case "workers":
+			valid=key=="global"||key=="main"||key=="server"||key=="event"||key=="radius"||key=="queue"
 		case "logging":
 			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "max_age_seconds" || key == "compress"
 			if key == "streams" {

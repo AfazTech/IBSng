@@ -18,6 +18,9 @@ func TestLoad(t *testing.T) {
 		ok          bool
 	}{
 		{"defaults", "{}", true},
+		{"workers", "{\"workers\":{\"global\":8,\"main\":3,\"queue\":32}}", true},
+		{"invalid-workers", "{\"workers\":{\"global\":2}}", false},
+		{"duplicate-worker", "{\"workers\":{\"main\":2,\"main\":3}}", false},
 		{"stream-policy", "{\"logging\":{\"level\":\"WARN\",\"queue\":8,\"compress\":true,\"streams\":{\"app\":{\"level\":\"DEBUG\",\"max_age_seconds\":60,\"backups\":3}}}}", true},
 		{"bad-stream", "{\"logging\":{\"streams\":{\"../escape\":{}}}}", false},
 		{"bad-level", "{\"logging\":{\"level\":\"TRACE\"}}", false},

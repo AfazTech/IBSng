@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/AfazTech/IBSng/internal/lifecycle"
+	"github.com/AfazTech/IBSng/internal/background"
 	"github.com/AfazTech/IBSng/internal/webui"
 )
 
@@ -37,7 +38,21 @@ func handler(dropped func() uint64) http.Handler {
 }
 
 func handlerWithLifecycle(dropped func() uint64, life *lifecycle.Controller) http.Handler {
+	return handlerWithBackground(dropped, life, nil)
+}
+
+func handlerWithBackground(dropped func() uint64, life *lifecycle.Controller, jobs *background.Service) http.Handler {
 	mux := http.NewServeMux()
+	if jobs != nil {
+		mux.HandleFunc("GET /health/background", func(w http.ResponseWriter,_ *http.Request){
+			w.Header().Set("Content-Type","application/json")
+			w.Header().Set("Cache-Control","no-store")
+			w.Header().Set("X-Content-Type-Options","nosniff")
+			s:=jobs.Snapshot()
+			if !s.Active{w.WriteHeader(http.StatusServiceUnavailable)}
+			_ = json.NewEncoder(w).Encode(s)
+		})
+	}
 	mux.HandleFunc("GET /health/live", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
@@ -135,12 +150,16 @@ func Serve(ctx context.Context, ln net.Listener, log, access *slog.Logger) error
 }
 
 func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64) error {
+	return ServeWithBackground(ctx,ln,log,access,dropped,nil)
+}
+
+func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64, jobs *background.Service) error {
 	life := lifecycle.Create()
 	if err := life.Start(ctx, nil); err != nil {
 		return err
 	}
 	srv := &http.Server{
-		Handler:           AccessHandler(handlerWithLifecycle(dropped, life), access),
+		Handler:           AccessHandler(handlerWithBackground(dropped, life,jobs), access),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

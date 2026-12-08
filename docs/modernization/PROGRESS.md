@@ -83,6 +83,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Worker and scheduler preliminary target lab: Go 1.27.4 vet and 20 repeated runs PASS; coverage workers 98.1%, scheduler 93.1% after cancellation/priority tests and embedded tzdata. Formatted tested source committed b2d46ed9d05c4946c19a5746209270e47ff02007.
 - Operational logging extends startup configuration with independent stream level/size/age/retention/compression, bounded async queues, explicit dropped-event health, gzip archives and rotation across compression mode changes. Legacy config validation remains strict, including nested duplicates/nulls. Tests added; target execution pending. No authoritative audit, full free-space reserve, runtime reload or complete domain log acceptance claimed. P01 remains IN_PROGRESS.
 
+## P01.4-006 — runtime maintenance wiring (2026-12-08)
+- Target Go tests for independent log stream policy, gzip rotation and bounded delivery passed; logging coverage 91.6% after archive conflict tests; formatted code f573194f8511ef215d0f8dcacaa6444422bc3a02.
+- Worker limits are now strict typed runtime config; actual CLI starts bounded worker/scheduler service and built-in backlog check (startup and every 300s, 60s warning threshold), exposes local /health/background and stops/join/drains on service shutdown. No durable jobs, full RADIUS metrics or subscriber admission claims. Tests pending; P01 IN_PROGRESS.
+ 
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
