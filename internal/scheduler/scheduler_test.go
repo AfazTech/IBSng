@@ -324,3 +324,103 @@ func TestSnapshotReapsAfterStop(t *testing.T) {
 		t.Fatal(status)
 	}
 }
+
+func TestStopWakesRunBetweenTicks(t *testing.T) {
+	s, _, _ := setup(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+
+	entered := make(chan struct{})
+	if err := s.Register(Spec{ID: "hourly", Interval: time.Hour, Startup: Async, Task: func(ctx context.Context) error {
+		close(entered)
+		<-ctx.Done()
+		return ctx.Err()
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	result := make(chan error, 1)
+	go func() { result <- s.Run(ctx, time.Hour) }()
+	select {
+	case <-entered:
+	case <-ctx.Done():
+		t.Fatal(ctx.Err())
+	}
+	s.Stop()
+	s.Stop()
+	select {
+	case err := <-result:
+		if !errors.Is(err, ErrState) {
+			t.Fatalf("run after Stop: %v", err)
+		}
+	case <-ctx.Done():
+		t.Fatal("Stop left Run waiting for its next tick")
+	}
+}
+
+func TestStopWakesQueuedSynchronousStartup(t *testing.T) {
+	s, _, p := setup(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+
+	release := make(chan struct{})
+	if _, err := p.Submit(ctx, workers.Event, func(ctx context.Context) error {
+		select {
+		case <-release:
+			return nil
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	called := make(chan struct{}, 1)
+	if err := s.Register(Spec{ID: "queued", Interval: time.Minute, Startup: Sync, Task: func(context.Context) error {
+		called <- struct{}{}
+		return nil
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	result := make(chan error, 1)
+	go func() { result <- s.Start(ctx) }()
+	for p.Snapshot().Queued != 1 {
+		select {
+		case <-ctx.Done():
+			t.Fatal("startup job never queued")
+		case <-time.After(time.Millisecond):
+		}
+	}
+	s.Stop()
+	select {
+	case err := <-result:
+		if !errors.Is(err, ErrState) {
+			t.Fatalf("startup after Stop: %v", err)
+		}
+	case <-ctx.Done():
+		t.Fatal("Stop left Start waiting for a worker slot")
+	}
+	close(release)
+	if err := p.Shutdown(ctx); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-called:
+		t.Fatal("stopped startup job ran")
+	default:
+	}
+}
+
+func TestSynchronousStartupReturnsCallerCancellation(t *testing.T) {
+	s, _, _ := setup(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	if err := s.Register(Spec{ID: "cancel-caller", Interval: time.Minute, Startup: Sync, Task: func(context.Context) error {
+		cancel()
+		return context.Canceled
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Start(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatalf("startup reported %v, want caller cancellation", err)
+	}
+}

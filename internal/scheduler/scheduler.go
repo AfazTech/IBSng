@@ -66,13 +66,14 @@ type Scheduler struct {
 	started  bool
 	starting bool
 	stopped  bool
+	done     chan struct{}
 }
 
 func New(pool *workers.Pool, capacity int, clock func() time.Time) (*Scheduler, error) {
 	if pool == nil || capacity < 1 || capacity > 4096 || clock == nil {
 		return nil, ErrSpec
 	}
-	return &Scheduler{pool: pool, now: clock, jobs: make(map[string]*job), capacity: capacity}, nil
+	return &Scheduler{pool: pool, now: clock, jobs: make(map[string]*job), capacity: capacity, done: make(chan struct{})}, nil
 }
 
 // Register supports startup registration and late registration. Late jobs
@@ -138,8 +139,11 @@ func (s *Scheduler) Start(ctx context.Context) error {
 				return ErrState
 			}
 			if err := s.submit(ctx, j); err != nil {
+				s.stopLocked()
 				s.mu.Unlock()
-				s.Stop()
+				if err := ctx.Err(); err != nil {
+					return err
+				}
 				return ErrStartup
 			}
 			ch := j.result
@@ -148,7 +152,15 @@ func (s *Scheduler) Start(ctx context.Context) error {
 			case err := <-ch:
 				s.mu.Lock()
 				s.reap(j, err)
+				stopped := s.stopped
 				s.mu.Unlock()
+				if err := ctx.Err(); err != nil {
+					s.Stop()
+					return err
+				}
+				if stopped {
+					return ErrState
+				}
 				if err != nil {
 					s.Stop()
 					return ErrStartup
@@ -156,6 +168,11 @@ func (s *Scheduler) Start(ctx context.Context) error {
 			case <-ctx.Done():
 				s.Stop()
 				return ctx.Err()
+			case <-s.done:
+				if err := ctx.Err(); err != nil {
+					return err
+				}
+				return ErrState
 			}
 		}
 	}
@@ -165,7 +182,7 @@ func (s *Scheduler) Start(ctx context.Context) error {
 		return ErrState
 	}
 	if err := ctx.Err(); err != nil {
-		s.stopped = true
+		s.stopLocked()
 		return err
 	}
 	s.started = true
@@ -294,7 +311,15 @@ func (s *Scheduler) Cancel(id string) error {
 func (s *Scheduler) Stop() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.stopLocked()
+}
+
+func (s *Scheduler) stopLocked() {
+	if s.stopped {
+		return
+	}
 	s.stopped = true
+	close(s.done)
 	for _, j := range s.jobs {
 		if j.cancel != nil {
 			j.cancel()
@@ -335,6 +360,8 @@ func (s *Scheduler) Run(ctx context.Context, tick time.Duration) error {
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
+		case <-s.done:
+			return ErrState
 		case <-t.C:
 		}
 	}
