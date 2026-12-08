@@ -35,8 +35,8 @@ type Limits struct {
 	Server            int `json:"server"`
 	Event             int `json:"event"`
 	Radius            int `json:"radius"`
-	ServerReserve int `json:"server_reserve"`
-	RadiusReserve int `json:"radius_reserve"`
+	ServerReserve     int `json:"server_reserve"`
+	RadiusReserve     int `json:"radius_reserve"`
 	Queue             int `json:"queue"`
 }
 
