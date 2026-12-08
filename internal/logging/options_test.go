@@ -1,74 +1,183 @@
 package logging
 
-import(
- "bytes"
- "compress/gzip"
- "io"
- "os"
- "path/filepath"
- "strings"
- "sync/atomic"
- "testing"
- "time"
+import (
+	"bytes"
+	"compress/gzip"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
 )
 
-func ptr[T any](v T)*T{return &v}
+func ptr[T any](v T) *T { return &v }
 
-func TestIndependentPolicyAndCompression(t *testing.T){
- dir:=filepath.Join(t.TempDir(),"logs")
- o:=Options{Directory:dir,MaxBytes:4096,Backups:2,Level:"WARN",Queue:64,Streams:map[Category]StreamOptions{App:{Level:ptr("DEBUG"),MaxAgeSeconds:ptr(1),Compress:ptr(true),Backups:ptr(1)}}}
- s,err:=OpenConfigured(o,io.Discard);if err!=nil{t.Fatal(err)}
- s.App.Debug("first","event","test.first")
- s.Access.Info("not enabled")
- s.Access.Warn("enabled")
- if err:=s.Close();err!=nil{t.Fatal(err)}
- // An old nonempty file rotates on the next write after restart.
- app:=filepath.Join(dir,"app.log")
- old:=time.Now().Add(-time.Hour)
- if err:=os.Chtimes(app,old,old);err!=nil{t.Fatal(err)}
- s,err=OpenConfigured(o,io.Discard);if err!=nil{t.Fatal(err)}
- s.App.Debug("second","event","test.second")
- if err:=s.Close();err!=nil{t.Fatal(err)}
- f,err:=os.Open(app+".1.gz");if err!=nil{t.Fatal(err)}
- gz,err:=gzip.NewReader(f);if err!=nil{t.Fatal(err)}
- data,err:=io.ReadAll(gz);_ = gz.Close();_ = f.Close()
- if err!=nil||!bytes.Contains(data,[]byte("test.first")){t.Fatal("missing compressed record",err)}
- data,err=os.ReadFile(app)
- if err!=nil||!bytes.Contains(data,[]byte("test.second")){t.Fatal("missing active record",err)}
- data,err=os.ReadFile(filepath.Join(dir,"api-access.log"))
- if err!=nil||bytes.Contains(data,[]byte("not enabled"))||!bytes.Contains(data,[]byte("enabled"))||s.Dropped()!=0{t.Fatal("level filtering or drop")}
- // Change compression policy; the previous gzip archive remains recognizable.
- o.Streams[App]=StreamOptions{Level:ptr("INFO"),MaxAgeSeconds:ptr(1),Compress:ptr(false),Backups:ptr(1)}
- if err:=os.Chtimes(app,old,old);err!=nil{t.Fatal(err)}
- s,err=OpenConfigured(o,io.Discard);if err!=nil{t.Fatal(err)}
- s.App.Info("third")
- if err:=s.Close();err!=nil{t.Fatal(err)}
- if _,err:=os.Stat(app+".1.gz");!os.IsNotExist(err){t.Fatal("old archive not rotated")}
- if _,err:=os.Stat(app+".1");err!=nil{t.Fatal(err)}
+func TestIndependentPolicyAndCompression(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "logs")
+	o := Options{Directory: dir, MaxBytes: 4096, Backups: 2, Level: "WARN", Queue: 64, Streams: map[Category]StreamOptions{App: {Level: ptr("DEBUG"), MaxAgeSeconds: ptr(1), Compress: ptr(true), Backups: ptr(1)}}}
+	s, err := OpenConfigured(o, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.Debug("first", "event", "test.first")
+	s.Access.Info("not enabled")
+	s.Access.Warn("enabled")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	// An old nonempty file rotates on the next write after restart.
+	app := filepath.Join(dir, "app.log")
+	old := time.Now().Add(-time.Hour)
+	if err := os.Chtimes(app, old, old); err != nil {
+		t.Fatal(err)
+	}
+	s, err = OpenConfigured(o, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.Debug("second", "event", "test.second")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	f, err := os.Open(app + ".1.gz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := io.ReadAll(gz)
+	_ = gz.Close()
+	_ = f.Close()
+	if err != nil || !bytes.Contains(data, []byte("test.first")) {
+		t.Fatal("missing compressed record", err)
+	}
+	data, err = os.ReadFile(app)
+	if err != nil || !bytes.Contains(data, []byte("test.second")) {
+		t.Fatal("missing active record", err)
+	}
+	data, err = os.ReadFile(filepath.Join(dir, "api-access.log"))
+	if err != nil || bytes.Contains(data, []byte("not enabled")) || !bytes.Contains(data, []byte("enabled")) || s.Dropped() != 0 {
+		t.Fatal("level filtering or drop")
+	}
+	// Change compression policy; the previous gzip archive remains recognizable.
+	o.Streams[App] = StreamOptions{Level: ptr("INFO"), MaxAgeSeconds: ptr(1), Compress: ptr(false), Backups: ptr(1)}
+	if err := os.Chtimes(app, old, old); err != nil {
+		t.Fatal(err)
+	}
+	s, err = OpenConfigured(o, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.Info("third")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(app + ".1.gz"); !os.IsNotExist(err) {
+		t.Fatal("old archive not rotated")
+	}
+	if _, err := os.Stat(app + ".1"); err != nil {
+		t.Fatal(err)
+	}
 }
 
-type blockedWriter struct{entered,release chan struct{};buffer bytes.Buffer}
-func(w *blockedWriter)Write(p []byte)(int,error){select{case <-w.entered:default:close(w.entered)};<-w.release;return w.buffer.Write(p)}
-
-func TestBoundedAsync(t *testing.T){
- w:=&blockedWriter{entered:make(chan struct{}),release:make(chan struct{})}
- var dropped atomic.Uint64
- a:=newAsync(w,1,16,&dropped)
- if _,err:=a.Write([]byte("first"));err!=nil{t.Fatal(err)}
- <-w.entered
- p:=[]byte("second")
- if _,err:=a.Write(p);err!=nil{t.Fatal(err)}
- p[0]='X'
- if _,err:=a.Write([]byte("third"));err==nil{t.Fatal("queue accepted overflow")}
- if _,err:=a.Write([]byte(strings.Repeat("x",17)));err==nil{t.Fatal("large record accepted")}
- close(w.release)
- a.close();a.close()
- if _,err:=a.Write([]byte("closed"));err==nil{t.Fatal("closed writer")}
- if dropped.Load()!=3||w.buffer.String()!="firstsecond"{t.Fatal(dropped.Load(),w.buffer.String())}
+type blockedWriter struct {
+	entered, release chan struct{}
+	buffer           bytes.Buffer
 }
 
-func TestPolicyValidation(t *testing.T){
- base:=Options{MaxBytes:4096,Backups:1,Level:"INFO"}
- for _,o:=range []Options{{},{MaxBytes:4096,Backups:1,Level:"bad"},{MaxBytes:4096,Backups:1,Level:"INFO",Queue:257},{MaxBytes:4096,Backups:1,Level:"INFO",Streams:map[Category]StreamOptions{"invalid":{}}},{MaxBytes:4096,Backups:1,Level:"INFO",Streams:map[Category]StreamOptions{App:{Backups:ptr(0)}}}}{if o.Validate()==nil{t.Fatal("invalid options accepted")}}
- if err:=base.Validate();err!=nil{t.Fatal(err)}
+func (w *blockedWriter) Write(p []byte) (int, error) {
+	select {
+	case <-w.entered:
+	default:
+		close(w.entered)
+	}
+	<-w.release
+	return w.buffer.Write(p)
+}
+
+func TestBoundedAsync(t *testing.T) {
+	w := &blockedWriter{entered: make(chan struct{}), release: make(chan struct{})}
+	var dropped atomic.Uint64
+	a := newAsync(w, 1, 16, &dropped)
+	if _, err := a.Write([]byte("first")); err != nil {
+		t.Fatal(err)
+	}
+	<-w.entered
+	p := []byte("second")
+	if _, err := a.Write(p); err != nil {
+		t.Fatal(err)
+	}
+	p[0] = 'X'
+	if _, err := a.Write([]byte("third")); err == nil {
+		t.Fatal("queue accepted overflow")
+	}
+	if _, err := a.Write([]byte(strings.Repeat("x", 17))); err == nil {
+		t.Fatal("large record accepted")
+	}
+	close(w.release)
+	a.close()
+	a.close()
+	if _, err := a.Write([]byte("closed")); err == nil {
+		t.Fatal("closed writer")
+	}
+	if dropped.Load() != 3 || w.buffer.String() != "firstsecond" {
+		t.Fatal(dropped.Load(), w.buffer.String())
+	}
+}
+
+func TestPolicyValidation(t *testing.T) {
+	base := Options{MaxBytes: 4096, Backups: 1, Level: "INFO"}
+	for _, o := range []Options{{}, {MaxBytes: 4096, Backups: 1, Level: "bad"}, {MaxBytes: 4096, Backups: 1, Level: "INFO", Queue: 257}, {MaxBytes: 4096, Backups: 1, Level: "INFO", Streams: map[Category]StreamOptions{"invalid": {}}}, {MaxBytes: 4096, Backups: 1, Level: "INFO", Streams: map[Category]StreamOptions{App: {Backups: ptr(0)}}}} {
+		if o.Validate() == nil {
+			t.Fatal("invalid options accepted")
+		}
+	}
+	if err := base.Validate(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestArchiveConflicts(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "app.log")
+	r := &rotator{path: path, maxBytes: 4096, backups: 2}
+	for _, suffix := range []string{".1", ".1.gz"} {
+		if err := os.WriteFile(path+suffix, []byte("existing"), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := r.existingArchive(1); err == nil {
+		t.Fatal("ambiguous archive")
+	}
+	if err := compressArchive(path + ".1"); err == nil {
+		t.Fatal("overwrite compressed archive")
+	}
+	if err := compressArchive(filepath.Join(dir, "missing")); err == nil {
+		t.Fatal("missing source accepted")
+	}
+	if err := compressArchive(dir); err == nil {
+		t.Fatal("directory accepted")
+	}
+	for _, suffix := range []string{".1", ".1.gz"} {
+		data, err := os.ReadFile(path + suffix)
+		if err != nil || string(data) != "existing" {
+			t.Fatal("existing data modified")
+		}
+	}
+}
+
+func TestAllPolicyOverrides(t *testing.T) {
+	o := Options{MaxBytes: 4096, Backups: 1, Level: "INFO", Streams: map[Category]StreamOptions{App: {MaxBytes: ptr(int64(8192)), Backups: ptr(3), Level: ptr("ERROR"), MaxAgeSeconds: ptr(60), Compress: ptr(true)}}}
+	p, err := o.policy(App)
+	if err != nil || p.size != 8192 || p.backups != 3 || p.level.String() != "ERROR" || p.age != time.Minute || !p.compress {
+		t.Fatal(p, err)
+	}
+	o.MaxAgeSeconds = -1
+	if o.Validate() == nil {
+		t.Fatal("negative age")
+	}
 }

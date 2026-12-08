@@ -14,8 +14,8 @@ import (
 const maxConfigBytes = 64 << 10
 
 type Config struct {
-	Version int     `json:"version"`
-	Listen  string  `json:"listen"`
+	Version int             `json:"version"`
+	Listen  string          `json:"listen"`
 	Logging logging.Options `json:"logging"`
 }
 
@@ -84,37 +84,57 @@ func (c Config) Validate() error {
 func checkObject(dec *json.Decoder, path string) error {
 	invalid := errors.New("invalid or duplicate configuration field")
 	first, err := dec.Token()
-	if err != nil || first != json.Delim('{') { return invalid }
+	if err != nil || first != json.Delim('{') {
+		return invalid
+	}
 	seen := map[string]bool{}
 	for dec.More() {
 		token, err := dec.Token()
 		key, ok := token.(string)
-		if err != nil || !ok || seen[key] { return invalid }
+		if err != nil || !ok || seen[key] {
+			return invalid
+		}
 		seen[key] = true
 		child := ""
 		valid := false
 		switch path {
 		case "":
-			valid = key=="version"||key=="listen"
-			if key=="logging"{child="logging"}
+			valid = key == "version" || key == "listen"
+			if key == "logging" {
+				child = "logging"
+			}
 		case "logging":
-			valid = key=="directory"||key=="max_bytes"||key=="backups"||key=="level"||key=="queue"||key=="max_age_seconds"||key=="compress"
-			if key=="streams"{child="streams"}
+			valid = key == "directory" || key == "max_bytes" || key == "backups" || key == "level" || key == "queue" || key == "max_age_seconds" || key == "compress"
+			if key == "streams" {
+				child = "streams"
+			}
 		case "streams":
-			if logging.IsCategory(logging.Category(key)){child="stream"}
+			if logging.IsCategory(logging.Category(key)) {
+				child = "stream"
+			}
 		case "stream":
-			valid = key=="max_bytes"||key=="backups"||key=="level"||key=="max_age_seconds"||key=="compress"
+			valid = key == "max_bytes" || key == "backups" || key == "level" || key == "max_age_seconds" || key == "compress"
 		}
-		if child!=""{
-			if err:=checkObject(dec,child);err!=nil{return err}
+		if child != "" {
+			if err := checkObject(dec, child); err != nil {
+				return err
+			}
 			continue
 		}
-		if !valid{return invalid}
-		value,err:=dec.Token()
-		if err!=nil||value==nil{return invalid}
-		if _,ok:=value.(json.Delim);ok{return invalid}
+		if !valid {
+			return invalid
+		}
+		value, err := dec.Token()
+		if err != nil || value == nil {
+			return invalid
+		}
+		if _, ok := value.(json.Delim); ok {
+			return invalid
+		}
 	}
-	last,err:=dec.Token()
-	if err!=nil||last!=json.Delim('}'){return invalid}
+	last, err := dec.Token()
+	if err != nil || last != json.Delim('}') {
+		return invalid
+	}
 	return nil
 }
