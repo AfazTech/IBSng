@@ -22,11 +22,11 @@ const (
 )
 
 var (
-	ErrState   = errors.New("invalid lifecycle transition")
-	ErrHook    = errors.New("invalid lifecycle hook")
-	ErrStartup = errors.New("required startup hook failed")
+	ErrState     = errors.New("invalid lifecycle transition")
+	ErrHook      = errors.New("invalid lifecycle hook")
+	ErrStartup   = errors.New("required startup hook failed")
 	ErrAdmission = errors.New("lifecycle admission closed")
-	idPattern  = regexp.MustCompile(`^[a-z][a-z0-9._-]{0,63}$`)
+	idPattern    = regexp.MustCompile(`^[a-z][a-z0-9._-]{0,63}$`)
 )
 
 type Hook struct {
@@ -46,7 +46,7 @@ type Snapshot struct {
 	ReadyAt   *time.Time `json:"ready_at,omitempty"`
 	Failures  []Failure  `json:"failures"`
 	UptimeMS  int64      `json:"uptime_ms"`
-	InFlight int `json:"in_flight"`
+	InFlight  int        `json:"in_flight"`
 }
 
 type Controller struct {
@@ -58,7 +58,7 @@ type Controller struct {
 	cancel   context.CancelFunc
 	active   bool
 	inFlight int
-	drained chan struct{}
+	drained  chan struct{}
 }
 
 func Create() *Controller {
