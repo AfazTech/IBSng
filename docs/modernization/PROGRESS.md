@@ -142,6 +142,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 ## P01 combined coverage gate
 - [Coverage evidence](foundation/P01-COVERAGE.md): exact runtime source 4544169, root vet/test PASS (14 packages), seven actual qualification tests PASS, combined statement coverage 1835/1965 = 93.3842% >=90%; root alone 85.8%. Baseline has no Go files; modern runtime Go coverage treated as new statement scope. CI coverage union validates source block identity and count; four harness tests pass. Fixed legitimate zero-statement block handling. Exact application CI 48060723888 SUCCESS; new coverage-gate CI 48061302214 pending at query. Remaining phase criteria unchanged.
 
+## P01.4 — typed legacy statistics
+- Source-characterized actual stat_keeper.py, stat_handler.py, stat_main.py and registration/usage call sites in core/server, core/user/user_pool.py and radius_server. 16 names projected in sorted order from real typed input; independent RPC cumulative mean/max/count, cache hit/miss counters, existing RADIUS and process snapshots. Absent services/OS measurements omitted, no fabricated values. No unauthenticated statistics endpoint. Legacy ADMIN/GOD authorization, exact XML-RPC tuple/int representation and domain event wiring remain mandatory in assigned phases.
+- Go 1.27.4 lab gofmt, go vet ./internal/metrics and go test -count=20 -cover ./internal/metrics PASS (100% statements), formatted code from fb979b0. [Statistics crosswalk](foundation/p01-review/statistics-review.jsonl) (0 rows, partial only). No phase closure or VERIFIED promotion.
+- Dependency inventory observation: main Go module has no external Go dependency; candidate qualification module includes GPL-compatible-review-required third-party notices, including MPL-2.0 MySQL candidate and SQLite/libc multi-license notices. Frontend lock contains 108 entries, 71 installed Linux packages, all declared license metadata present; license labels are not distribution approval. Full candidate/transitive and embedded frontend notice/security review still open.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
