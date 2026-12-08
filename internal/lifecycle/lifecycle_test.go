@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"reflect"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -134,5 +135,36 @@ func TestCanceledAndReady(t *testing.T) {
 	c = Create()
 	if err := c.Start(context.Background(), nil); err != nil || c.Snapshot().State != Ready {
 		t.Fatal("ready")
+	}
+}
+
+func TestStartupGoexitCanDrain(t *testing.T) {
+	c := Create()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	exited := make(chan struct{})
+	go func() {
+		defer close(exited)
+		_ = c.Start(ctx, []Hook{{ID: "exiting", Required: true, Run: func(context.Context) error {
+			runtime.Goexit()
+			return nil
+		}}})
+	}()
+	select {
+	case <-exited:
+	case <-ctx.Done():
+		t.Fatal(ctx.Err())
+	}
+	if state := c.Snapshot().State; state != Failed {
+		t.Fatalf("state after exited startup hook: %s", state)
+	}
+	if err := c.BeginDrain(); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.WaitDrained(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Finish(false); err != nil {
+		t.Fatal(err)
 	}
 }

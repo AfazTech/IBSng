@@ -272,14 +272,21 @@ func TestRunAndPriority(t *testing.T) {
 }
 
 func TestStartupCanceled(t *testing.T) {
-	s, _, _ := setup(t)
-	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
-	if err := s.Register(Spec{ID: "delayed", Interval: time.Second, Task: func(context.Context) error { return nil }}); err != nil {
-		t.Fatal(err)
-	}
-	if !errors.Is(s.Start(ctx), context.Canceled) {
-		t.Fatal("canceled start")
+	for _, withJob := range []bool{false, true} {
+		s, _, _ := setup(t)
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		if withJob {
+			if err := s.Register(Spec{ID: "delayed", Interval: time.Second, Task: func(context.Context) error { return nil }}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := s.Start(ctx); !errors.Is(err, context.Canceled) {
+			t.Fatalf("canceled start with job=%t: %v", withJob, err)
+		}
+		if err := s.Tick(context.Background()); !errors.Is(err, ErrState) {
+			t.Fatalf("scheduler accepted tick after canceled start: %v", err)
+		}
 	}
 }
 

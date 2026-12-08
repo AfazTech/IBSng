@@ -91,6 +91,20 @@ func (c *Controller) Start(ctx context.Context, hooks []Hook) error {
 	c.started = time.Now()
 	c.mu.Unlock()
 	defer cancel()
+	defer func() {
+		c.mu.Lock()
+		defer c.mu.Unlock()
+		if c.active {
+			// A hook may exit its goroutine without returning. Release startup
+			// ownership so the controller can still drain.
+			c.active = false
+			c.cancel = nil
+			if c.state == Starting {
+				c.state = Failed
+			}
+			c.signalDrained()
+		}
+	}()
 
 	var result error
 	for _, h := range hooks {

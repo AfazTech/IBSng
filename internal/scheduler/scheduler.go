@@ -164,6 +164,10 @@ func (s *Scheduler) Start(ctx context.Context) error {
 	if s.stopped {
 		return ErrState
 	}
+	if err := ctx.Err(); err != nil {
+		s.stopped = true
+		return err
+	}
 	s.started = true
 	return nil
 }
