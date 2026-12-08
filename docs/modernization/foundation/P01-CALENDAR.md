@@ -25,3 +25,7 @@ The Jalali branch now uses the same civil parser as Gregorian input and the lega
 ## Jalali display
 
 `FormatJalaliDate` presents the Gregorian instant in its supplied location using the legacy minute-resolution form. Four direct Gregorian-to-Jalali fixtures were checked against the pinned source with Python 2 integer semantics. Go exercises every civil day across Jalali input years 1200 through 2500 for round-trip consistency. The race-tested legacy utility package had 96.9% statement coverage. The tagged repository race suite and the qualification module passed for the implementation. Consumer acceptance remains open.
+
+## Relative date scaling and presentation
+
+`RelativeDateSeconds` implements the typed input portion of legacy `RelativeDate`, preserving fixed 30-day months, 365-day years and the 20-year upper limit before storage. Arithmetic outside the signed 64-bit range is rejected. `FormatRelativeDate` preserves automatic unit selection, including floor division for negative minutes and the historical year-display threshold. Seven presentation fixtures passed against the isolated pinned class with Python 2 integer division and typed integer inputs. Go tests cover all six scale factors, invalid units and overflow. Targeted Go race tests passed at 97.1% statement coverage and tagged repository vet passed. Coercion from heterogeneous caller values and domain storage acceptance remain open.

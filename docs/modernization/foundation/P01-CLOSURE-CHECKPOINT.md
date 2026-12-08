@@ -73,3 +73,5 @@ Implemented the Gregorian portion of legacy `AbsDate.__splitDate` with explicit 
 Jalali parsing now also exercises four pinned conversion fixtures through the Gregorian wall-time resolver, including leap Esfand and the upper supported input year. The package passed five targeted race runs and tagged repository vet. See the [calendar review](P01-CALENDAR.md) for the open presentation and consumer acceptance work.
 
 Jalali date presentation now matches four direct baseline fixtures and round-trips every civil day in supported Jalali years 1200 through 2500. The tagged repository race suite, vet and qualification module passed. The [calendar review](P01-CALENDAR.md) records the display boundary and remaining consumer acceptance.
+
+The RelativeDate slice now includes typed unit scaling, the legacy upper bound, safe signed arithmetic and legacy automatic unit presentation. Seven matching baseline presentation fixtures, Go race tests and tagged vet passed. The [calendar review](P01-CALENDAR.md) records input and downstream acceptance boundaries.
