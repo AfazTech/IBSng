@@ -2,6 +2,7 @@ package legacyutil
 
 import (
 	"errors"
+	"fmt"
 	"math"
 	"time"
 )
@@ -33,9 +34,33 @@ func DurationSeconds(value int64, unit string) (int64, error) {
 	return value * scale, nil
 }
 
+// FormatDuration preserves elapsed hours beyond 24 and Python 2 floor
+// division for negative durations.
+func FormatDuration(seconds int64) string {
+	hours, remainder := seconds/3600, seconds%3600
+	if remainder < 0 {
+		hours--
+		remainder += 3600
+	}
+	return fmt.Sprintf("%02d:%02d:%02d", hours, remainder/60, remainder%60)
+}
+
+// NextGregorianMonth returns the local midnight at the start of the next
+// month, with the same explicit clock gap and fold handling as NextJalaliMonth.
+func NextGregorianMonth(now time.Time, loc *time.Location) (time.Time, error) {
+	if loc == nil {
+		return time.Time{}, ErrTime
+	}
+	year, month, _ := now.In(loc).Date()
+	if year < 1200 || year > 2500 {
+		return time.Time{}, ErrTime
+	}
+	return localMidnight(time.Date(year, month+1, 1, 0, 0, 0, 0, time.UTC), loc)
+}
+
 // NextJalaliMonth returns the local midnight at the first day of the next
-// month under the legacy 33-year calendar. A nonexistent local midnight
-// requires caller review instead of silently shifting a billing boundary.
+// month under the legacy 33-year calendar. A nonexistent or repeated local
+// midnight requires caller review before use as a billing boundary.
 func NextJalaliMonth(now time.Time, loc *time.Location) (time.Time, error) {
 	if loc == nil {
 		return time.Time{}, ErrTime

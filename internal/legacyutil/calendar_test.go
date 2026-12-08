@@ -112,3 +112,26 @@ func TestGregorianWallTime(t *testing.T) {
 		t.Fatal("expected explicit timezone validation")
 	}
 }
+
+func TestGregorianBoundaryAndFormattedDuration(t *testing.T) {
+	loc := time.FixedZone("test", 3600)
+	instant := time.Date(2025, time.December, 31, 22, 30, 0, 0, time.UTC)
+	at, err := NextGregorianMonth(instant, loc)
+	want := time.Date(2026, time.January, 1, 0, 0, 0, 0, loc)
+	if err != nil || !at.Equal(want) || at.Location() != loc {
+		t.Fatalf("Gregorian year rollover: %v, %v", at, err)
+	}
+	for _, tc := range []struct {
+		now time.Time
+		loc *time.Location
+	}{{instant, nil}, {time.Time{}, loc}} {
+		if _, err := NextGregorianMonth(tc.now, tc.loc); err != ErrTime {
+			t.Fatalf("invalid calendar arguments: %v", err)
+		}
+	}
+	for seconds, want := range map[int64]string{0: "00:00:00", 90061: "25:01:01", -1: "-1:59:59", -3600: "-1:00:00", -3601: "-2:59:59"} {
+		if got := FormatDuration(seconds); got != want {
+			t.Errorf("%d: got %q; want %q", seconds, got, want)
+		}
+	}
+}
