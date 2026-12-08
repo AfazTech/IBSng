@@ -19,6 +19,12 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 READY, NOT_ST
 | P11 Hardening | NOT_STARTED |
 | P12 Release | NOT_STARTED |
 
+## Architecture checkpoint — 2026-12-08 (planning only)
+- Owner-approved stack: Go backend/RADIUS/HTTP/REST/CLI, embedded Vue 3 + TypeScript + Vite + Tailwind, modular monolith, built-in modules only, single executable per target. See [ADR-0003](adr/ADR-0003-go-single-binary.md).
+- Prior Laravel/Python target is superseded; historical P00 evidence and reference tools remain unchanged. No modern runtime code added and no implementation or parity status promoted. Frozen ledger and all P00 handoff obligations remain binding.
+- Next: P01.1 qualify and pin supported Go toolchain, maintained RADIUS library, pure-Go DB drivers and frontend dependencies; establish standalone binary build/smoke and evidence. Exact versions/library choices not yet certified.
+- Evidence: documentation/architecture update only; runtime, security, portability and performance gates NOT_RUN for modern implementation.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

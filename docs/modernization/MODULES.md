@@ -1,7 +1,9 @@
-# Extension platform and SDK — normative target
+# Built-in module system and SDK — normative target
+
+[ADR-0003](adr/ADR-0003-go-single-binary.md) supersedes runtime-installable extension planning. All executable modules are statically compiled into the same Go binary. There is no runtime plugin installation, dynamic code loading, Go plugin ABI, WASM runtime, external module process or marketplace requirement. External systems integrate via documented REST/webhooks; they are not modules.
 
 ## Design
-Core is the smallest stable runtime: module registry/dependency resolver, configuration/secrets, identity/RBAC, event dispatcher, transactions/outbox, job/scheduler interfaces, audit, health, API and UI registries. Domain modules expose typed contracts; no direct access to other modules' private models/tables. Required AAA, ledger, subscriber, policy and session dependencies cannot be disabled while needed; module graph acyclic. Optional features independently installable. First-party modules use same SDK as third-party modules; no special hidden hooks. Do not confuse modularity with distributing every module as a service.
+Core is the smallest stable runtime: module registry/dependency resolver, configuration/secrets, identity/RBAC, event dispatcher, transactions/outbox, job/scheduler interfaces, audit, health, API and UI registries. Domain modules expose typed contracts; no direct access to other modules' private models/tables. Required AAA, ledger, subscriber, policy and session dependencies cannot be disabled while needed; module graph acyclic. Optional built-in features independently configurable and enableable/disableable when safe. All contributed modules use the same public Go contracts and explicit build-time registration; adding one requires a new binary build, not modification of existing core implementation. No hidden hooks. Do not confuse modularity with distributing every module as a service.
 
 ## Module kinds and extension points
 | Kind | Examples / contracts |
@@ -13,39 +15,37 @@ Core is the smallest stable runtime: module registry/dependency resolver, config
 | UI | navigation, pages, widgets, table columns, filters, settings, translations, themes |
 | Integration | REST routes, legacy XML-RPC, webhooks, notifications, CRM, import/export |
 | Background | jobs, schedules, event consumers, reports, retention |
-| Protocol/dictionary | Python adapters, vendor dictionaries, approved transport capabilities |
+| Protocol/dictionary | Go adapters, embedded vendor dictionaries, approved transport capabilities |
 
 Each hook has typed input/output, version, order, timeout, failure semantics and permissions. Before/after domain events, strategy interfaces, scoped command/query buses. Deterministic ordering (priority + stable ID), prohibit recursive cycles, trace execution. Mandatory auth/policy failures reject; optional enrichment failure follows declared safe fallback; critical financial handlers transactional; asynchronous listeners use outbox + idempotency. Optional UI failure cannot break base dashboard. No module can bypass authentication, accounting, RBAC or ledger invariants through a public hook.
 
-## Package format
-PHP Composer package with explicit Laravel ServiceProvider registration; Python package with declared entry points and approved adapter ABI; module UI assets built at deploy time, not arbitrary remote scripts. Cross-language module may ship both packages and shared manifest. Host SDK exposes semantic versioned contracts, schemas, extension registry, test kit, sample packages, CLI and author documentation.
+## Build-time package format
+Each module is a Go package with typed constructor, descriptor and explicit registration at the composition root. Host exposes semantically versioned Go contracts, schemas, extension registry, test kit, sample packages, CLI and author documentation. UI contributions are compiled into the Vue application and embedded, never dynamically loaded remote scripts. No runtime package manager.
 
-Illustrative manifest (schema to implement and validate, not executable yet):
+Illustrative descriptor (schema to implement and validate):
 ```json
 {
   "schemaVersion": 1,
-  "id": "example.nas-monitor",
+  "id": "builtin.nas-monitor",
   "name": "NAS Monitor",
   "version": "1.0.0",
   "sdk": "^1.0",
   "requires": {"core.nas": "^1.0"},
   "conflicts": {},
-  "entrypoints": {"php": "Example\\\\NasMonitor\\\\ServiceProvider"},
   "capabilities": ["nas.read", "events.subscribe", "ui.widget"],
   "permissions": ["nas-monitor.view", "nas-monitor.manage"],
   "configSchema": "config.schema.json",
-  "migrations": "database/migrations",
   "events": ["nas.status.changed.v1"],
-  "license": "MIT"
+  "required": false
 }
 ```
-Manifest also supports supported host/runtime/DB versions, Python/UI entrypoints, required vs optional dependencies, checksums/signature metadata, publisher, health checks, upgrade hooks, retention/export hooks, routes and capabilities. Namespaces for permissions, routes, tables, job names, events, keys and assets; validate collision and dependency DAG. Secrets are references to host-managed secret storage.
+Descriptors include supported schema versions, dependencies, health checks, module-owned embedded migrations, retention/export hooks, routes and capabilities. Namespaces for permissions, routes, tables, jobs, events, keys and assets; validate collision and dependency DAG. Secrets are host-managed references. Register Go code and Vue components statically at build time; descriptor/config cannot load executable code.
 
 ## Lifecycle
-discover -> validate schema/signature/provenance/license -> resolve versions/dependencies/conflicts -> review capabilities -> explicit admin approval -> staged install/build -> migrations with backup + preflight -> activate -> health check -> enabled. Failures rollback activation/configuration and use tested recovery for non-transactional migrations. Support list/info/install/enable/disable/upgrade/export/uninstall through authorized CLI and admin manager. Dry-run plans, dependency graph, version constraints, audit and maintenance mode. Disable blocks new jobs and drains/cancels safely; prevent disable/uninstall with active dependents, critical role or in-flight financial work. Preserve module data by default; purge requires separate explicit confirmation and tested backup/restore. Upgrades support compatibility windows, additive schema, resumable migrations, versioned data export.
+Build -> validate registration, dependencies, conflicts, provenance and capabilities -> ship executable -> preflight database/migrations -> explicit administrator enable/configure optional modules -> health check. Required modules cannot be disabled while needed. CLI and panel support list/info/configure/enable/disable/health where applicable; no install/uninstall/download of executable code at runtime. Disable blocks new jobs and drains/cancels safely; active dependents, critical role or in-flight financial work prevent disable. Preserve module data by default; explicit purge only with separate confirmation and tested backup/restore. Module code upgrade is a whole-binary upgrade; migrations are versioned, resumable, backed up and qualified for rollback/recovery. Contributions require rebuild/release; no core file edits other than composition/wiring and necessary build registration.
 
 ## Security model
-In-process PHP/Python packages are trusted executable code; permission declarations are NOT a sandbox. No automatic execution from arbitrary uploads or remote URLs; allowlisted verified releases, review dependencies and lockfiles, explicit install privileges, separate administrative permissions and audit. Untrusted extension support only via separate isolated process with scoped authenticated API, resource limits, denied-by-default network/filesystem; not promise arbitrary code sandboxing. Module web routes enforce host RBAC/CSRF/rate-limit; secrets encrypted/redacted; module jobs tenant/scope aware. No runtime self-update without explicit admin action.
+Statically linked Go modules are trusted executable code; permission declarations are NOT a sandbox. Review source, dependencies, lockfiles, licenses and supply chain before build; no arbitrary executable uploads, remote code loading or untrusted runtime extension support. External API clients use scoped authentication and explicit permissions, never direct code execution inside the host. Module web routes enforce host RBAC/CSRF/rate-limit; secrets encrypted/redacted; module jobs tenant/scope aware. No runtime self-update without explicit admin action.
 
 ## SDK acceptance
-Ship schema and validator, dependency resolver, CLI generator (proposed: ibs module:new), test harness for hooks and permissions, compatible sample notification + NAS adapter + UI widget modules, lifecycle tests (install/disable/upgrade/rollback/export/remove), dependency conflicts/cycles, negative capability tests, API compatibility checks. Demonstrate adding new module without core file edits, optional module failure isolation, mandatory module disable rejection, preservation of data across upgrade. Support third-party module development independently using public contracts and documentation.
+Ship schema and validator, dependency resolver, CLI generator (proposed: ibs module:new), test harness for hooks and permissions, compatible compiled sample notification + NAS adapter + UI widget modules, lifecycle tests (registration/enable/disable/binary upgrade/rollback/export), dependency conflicts/cycles, negative capability tests, API compatibility checks. Demonstrate adding a new module via Go package and composition-root registration, without changing core implementation, optional module failure isolation, mandatory module disable rejection, preservation of data across upgrade. Support source-level contributions using public Go contracts and documentation; compile into a new release. Public REST/OpenAPI remains the supported runtime integration surface.
