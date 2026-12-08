@@ -65,3 +65,7 @@ The settings importer now validates decoded IP lists before JSON serialization. 
 ## Database lease cancellation
 
 Pool startup, lease acquisition and health checks now preserve caller cancellation rather than reporting it as a database outage. Prewarm closes the owned database on cancellation and failed acquisitions release their reservation. Targeted tests passed ten race repetitions, tagged vet and the full tagged race suite passed, and the SQLite qualification suite passed against the final implementation. The prior import fix also passed the [native CI matrix](https://github.com/AfazTech/IBSng/actions/runs/48102745726).
+
+## Gregorian absolute-date parsing
+
+Implemented the Gregorian portion of legacy `AbsDate.__splitDate` with explicit civil-time validation and typed DST errors. Four differential fixtures pass against the pinned source method. The tagged runtime remains independent of Python. The targeted package passed five race repetitions and vet. See the [calendar review](P01-CALENDAR.md) for boundaries and remaining call-site scope.
