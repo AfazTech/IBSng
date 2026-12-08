@@ -131,3 +131,7 @@ Independent security review found that an interrupted record could be joined to 
 ## Interrupted archive publication
 
 Rotation now recovers an archive left in both raw and gzip form when the gzip stream decodes to the exact raw bytes and its trailer validates. The raw copy is deleted only after a bounded content comparison. Mismatched and truncated gzip slots preserve the raw file and return a conflict. Five full logging race runs passed before the additional trailer fixture. The final targeted recovery test passed 25 race runs, including the trailer case.
+
+## Ordered weekday display
+
+The frozen `DayOfWeekIntContainer.getDayNames` method in `core/lib/day_of_week.py` preserves insertion order and duplicates, which the charge rule info serializer exposes. Netrix's `OrderedDays` preserves that list and reuses the existing membership mask. Two pinned source fixtures pass for order, duplication and an empty collection. Twenty-five targeted Go race runs and vet passed. The charge rule transport and caller authorization remain in their assigned phases.

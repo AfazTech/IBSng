@@ -158,3 +158,26 @@ func TestMultiStringSlice(t *testing.T) {
 		}
 	}
 }
+
+func TestOrderedDays(t *testing.T) {
+	input := []string{"Sunday", "Monday", "Sunday"}
+	days, err := NewOrderedDays(input...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input[0] = "Friday"
+	list := days.Names()
+	list[1] = "Tuesday"
+	if got := days.Names(); !slices.Equal(got, []string{"Sunday", "Monday", "Sunday"}) {
+		t.Fatal(got)
+	}
+	if got := days.Mask(); got != Days(1|1<<6) {
+		t.Fatal(got)
+	}
+	if _, err := NewOrderedDays("monday"); err != ErrTime {
+		t.Fatal("invalid weekday accepted", err)
+	}
+	if names := (OrderedDays{}).Names(); names == nil || len(names) != 0 {
+		t.Fatal("empty list should serialize as an array")
+	}
+}

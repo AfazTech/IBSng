@@ -89,6 +89,24 @@ func NewDays(names ...string) (Days, error) {
 	return d, nil
 }
 
+// OrderedDays keeps the legacy presentation order and duplicates while
+// supplying the existing membership mask for schedule evaluation.
+type OrderedDays struct {
+	names []string
+	mask  Days
+}
+
+func NewOrderedDays(names ...string) (OrderedDays, error) {
+	mask, err := NewDays(names...)
+	if err != nil {
+		return OrderedDays{}, err
+	}
+	return OrderedDays{names: append([]string(nil), names...), mask: mask}, nil
+}
+
+func (d OrderedDays) Names() []string { return append([]string{}, d.names...) }
+func (d OrderedDays) Mask() Days      { return d.mask }
+
 type Interval struct {
 	Days       Days
 	Start, End LegacyTime
