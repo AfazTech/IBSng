@@ -25,6 +25,11 @@ func Register(mux *http.ServeMux) {
 		w.Header().Set("Cache-Control", "no-store")
 		http.ServeFileFS(w, r, root, "index.html")
 	})
+	mux.HandleFunc("GET /third-party-notices.txt", func(w http.ResponseWriter, r *http.Request) {
+		secure(w)
+		w.Header().Set("Cache-Control", "no-store")
+		http.ServeFileFS(w, r, root, "third-party-notices.txt")
+	})
 	mux.HandleFunc("GET /assets/", func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/") {
 			http.NotFound(w, r)

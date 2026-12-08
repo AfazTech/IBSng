@@ -42,3 +42,18 @@ func TestNoDirectoryListing(t *testing.T) {
 		}
 	}
 }
+
+func TestEmbeddedFrontendNotices(t *testing.T) {
+	mux := http.NewServeMux()
+	Register(mux)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/third-party-notices.txt", nil))
+	if rec.Code != http.StatusOK || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/plain") || rec.Header().Get("Cache-Control") != "no-store" {
+		t.Fatalf("notice response status=%d headers=%v", rec.Code, rec.Header())
+	}
+	for _, expected := range []string{"@vue/reactivity ", "@vue/runtime-core ", "@vue/runtime-dom ", "@vue/shared ", "tailwindcss ", "vite ", "Permission is hereby granted"} {
+		if !strings.Contains(rec.Body.String(), expected) {
+			t.Errorf("missing notice for %q", expected)
+		}
+	}
+}
