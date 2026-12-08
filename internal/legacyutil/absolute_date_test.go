@@ -52,3 +52,43 @@ func TestParseJalaliDate(t *testing.T) {
 		}
 	}
 }
+
+func TestJalaliPresentationRoundTrip(t *testing.T) {
+	for gregorian, expected := range map[string]string{
+		"2025-03-20": "1403-12-30 00:00",
+		"2025-03-21": "1404-01-01 00:00",
+		"2023-03-20": "1401-12-29 00:00",
+		"2024-09-22": "1403-07-01 00:00",
+	} {
+		civil, err := time.Parse(time.DateOnly, gregorian)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := FormatJalaliDate(civil); err != nil || got != expected {
+			t.Errorf("%s: got %q, %v; want %q", gregorian, got, err, expected)
+		}
+	}
+	// Exercise every civil day in the supported year range, including
+	// each leap-cycle boundary and all short months.
+	for civil, end := jalaliYearStart(1200), jalaliYearStart(2501); civil.Before(end); civil = civil.AddDate(0, 0, 1) {
+		input := civil.Add(7*time.Hour + 9*time.Minute)
+		formatted, err := FormatJalaliDate(input)
+		if err != nil {
+			t.Fatal(input, err)
+		}
+		actual, err := ParseJalaliDate(formatted, time.UTC)
+		if err != nil || !actual.Equal(input) {
+			t.Fatalf("%v -> %q -> %v, %v", input, formatted, actual, err)
+		}
+	}
+	for _, outside := range []time.Time{jalaliYearStart(1200).AddDate(0, 0, -1), jalaliYearStart(2501)} {
+		if _, err := FormatJalaliDate(outside); err != ErrTime {
+			t.Fatalf("out-of-range date %v: got %v", outside, err)
+		}
+	}
+	loc := time.FixedZone("test", 3*3600+30*60)
+	instant := time.Date(2025, 3, 20, 21, 0, 59, 0, time.UTC)
+	if got, err := FormatJalaliDate(instant.In(loc)); err != nil || got != "1404-01-01 00:30" {
+		t.Fatalf("local date presentation: %q, %v", got, err)
+	}
+}

@@ -21,3 +21,7 @@ Five race-test runs and vet passed for `internal/legacyutil` (97.1% statement co
 ## Jalali absolute date parsing
 
 The Jalali branch now uses the same civil parser as Gregorian input and the legacy 33-year cycle for month offsets and leap-year validation. Four baseline `JalaliToGregorian` fixtures, executed under Python 3 with division restored to Python 2 integer semantics, match Netrix. They cover Nowruz, leap Esfand and the upper input-year boundary. Netrix rejects impossible dates before conversion and resolves local wall time via the same gap/fold policy as Gregorian input. Five targeted race runs passed at 96.8% statement coverage. Tagged repository vet passed. Gregorian-to-Jalali presentation and affected call-site acceptance remain open.
+
+## Jalali display
+
+`FormatJalaliDate` presents the Gregorian instant in its supplied location using the legacy minute-resolution form. Four direct Gregorian-to-Jalali fixtures were checked against the pinned source with Python 2 integer semantics. Go exercises every civil day across Jalali input years 1200 through 2500 for round-trip consistency. The race-tested legacy utility package had 96.9% statement coverage. The tagged repository race suite and the qualification module passed for the implementation. Consumer acceptance remains open.

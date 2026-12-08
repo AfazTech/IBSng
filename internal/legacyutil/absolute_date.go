@@ -1,6 +1,7 @@
 package legacyutil
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 	"time"
@@ -42,6 +43,30 @@ func ParseJalaliDate(input string, loc *time.Location) (time.Time, error) {
 	}
 	y, m, d := start.AddDate(0, 0, offset+day-1).Date()
 	return resolveGregorianWallTime(y, m, d, parts[3], parts[4], parts[5], loc)
+}
+
+// FormatJalaliDate presents a local Gregorian instant in the legacy Jalali
+// calendar. Legacy AbsDate displays minutes and omits seconds.
+func FormatJalaliDate(local time.Time) (string, error) {
+	y, m, d := local.Date()
+	civil := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+	if civil.Before(jalaliYearStart(1200)) || !civil.Before(jalaliYearStart(2501)) {
+		return "", ErrTime
+	}
+
+	year := y - 621
+	start := jalaliYearStart(year)
+	if civil.Before(start) {
+		year--
+		start = jalaliYearStart(year)
+	}
+	days := int(civil.Sub(start) / (24 * time.Hour))
+	month, day := days/31+1, days%31+1
+	if days >= 6*31 {
+		days -= 6 * 31
+		month, day = days/30+7, days%30+1
+	}
+	return fmt.Sprintf("%d-%02d-%02d %02d:%02d", year, month, day, local.Hour(), local.Minute()), nil
 }
 
 func splitAbsoluteDate(input string) ([6]int, error) {

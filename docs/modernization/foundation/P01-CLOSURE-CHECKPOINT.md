@@ -71,3 +71,5 @@ Pool startup, lease acquisition and health checks now preserve caller cancellati
 Implemented the Gregorian portion of legacy `AbsDate.__splitDate` with explicit civil-time validation and typed DST errors. Four differential fixtures pass against the pinned source method. The tagged runtime remains independent of Python. The targeted package passed five race repetitions and vet. See the [calendar review](P01-CALENDAR.md) for boundaries and remaining call-site scope.
 
 Jalali parsing now also exercises four pinned conversion fixtures through the Gregorian wall-time resolver, including leap Esfand and the upper supported input year. The package passed five targeted race runs and tagged repository vet. See the [calendar review](P01-CALENDAR.md) for the open presentation and consumer acceptance work.
+
+Jalali date presentation now matches four direct baseline fixtures and round-trips every civil day in supported Jalali years 1200 through 2500. The tagged repository race suite, vet and qualification module passed. The [calendar review](P01-CALENDAR.md) records the display boundary and remaining consumer acceptance.
