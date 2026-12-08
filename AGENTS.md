@@ -3,6 +3,7 @@
 Scope: entire modernization branch. Read [architecture](docs/modernization/ARCHITECTURE.md), [modules](docs/modernization/MODULES.md), [roadmap](docs/modernization/ROADMAP.md), [quality](docs/modernization/QUALITY.md), [parity](docs/modernization/PARITY.md) and [progress](docs/modernization/PROGRESS.md) before changing code.
 
 ## Product direction and mandatory operations
+- No slogan, tagline or promotional filler in new UI, CLI, README or product documentation; use the product name and factual technical descriptions only.
 - Modern product name Netrix; executable/CLI `netrix`. IBSng is the legacy compatibility target. Current repository/branch remain unchanged; preserve historical evidence, original attribution and licenses.
 - Read and obey [Netrix operations and compatibility](docs/modernization/OPERATIONS.md) and [ADR-0004](docs/modernization/adr/ADR-0004-netrix-operations-compatibility.md). Separate structured log streams and durable audit, read-only preflight/dry-run/resumable/reconciled IBSng migration, and native REST plus complete legacy XML-RPC compatibility are mandatory release gates. Never bypass domain policy, leak credentials, silently omit data, or claim compatibility without per-method evidence. New features require NEW IDs and must not displace legacy parity. CLI examples in historical planning referring to `ibsng`/`ibs` are superseded for the new product by `netrix`.
 

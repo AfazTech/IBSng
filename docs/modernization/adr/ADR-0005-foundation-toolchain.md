@@ -1,0 +1,5 @@
+# ADR-0005 — initial Go toolchain and local boot slice
+
+Status: accepted for initial implementation, qualification pending. Date: 2026-12-08.
+
+Select Go 1.27.4 per https://go.dev/dl/ and support policy https://go.dev/doc/devel/release. Pin minimum exact patch in go.mod; CI/build must explicitly use that version and review security updates. No external dependencies in the initial slice; RADIUS, SQL driver, frontend and other choices remain pending evidence. Keep current repository module path while product/CLI is Netrix. No slogan, tagline or marketing copy. Default local HTTP listener is numeric loopback only; do not expose it publicly before security/identity/TLS qualification. Liveness does not imply readiness. Use structured stdlib slog for initial lifecycle diagnostics; professional separated sinks and durable audit remain mandatory. No change to legacy behavior, data, source or P00 handoff. No phase gate waived. Rollback by reverting new foundation files only, not altering legacy source. Tests required on supported Go and qualified OS matrix; no claims before execution.

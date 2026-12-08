@@ -3,6 +3,7 @@
 Status: approved product direction; implementation and qualification pending. Governs P01–P12 alongside architecture, quality and zero-loss parity. [ADR-0004](adr/ADR-0004-netrix-operations-compatibility.md).
 
 ## 1. Product and delivery
+- No slogan/tagline or promotional filler; factual technical language only.
 - Product name Netrix; new executable and CLI name `netrix` (platform-specific suffix on Windows). IBSng means the legacy source and compatibility target, not a new product name. Current GitHub repository and modernization branch stay unchanged until explicitly renamed. Preserve attribution, GPLv2/provenance and original baseline paths. No trademark/domain clearance claimed.
 - One Go binary with embedded Vue UI, OpenAPI documentation, dictionaries, migrations and essential assets; all modules built in. No executable plugins or mandatory external runtimes. External integrations via APIs/webhooks. Config, DB, logs, backups and generated diagnostics remain outside the binary.
 - Admin and subscriber portals: responsive RTL/LTR, Persian/English plus legacy languages, clear permission boundaries, actionable errors, live views, no feature hiding through UI simplification.

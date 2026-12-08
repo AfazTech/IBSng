@@ -1,0 +1,79 @@
+package httpserver
+
+import (
+	"context"
+	"io"
+	"log/slog"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+)
+
+func TestParseListen(t *testing.T) {
+	for _, value := range []string{"127.0.0.1:8080", "[::1]:8080"} {
+		if _, err := ParseListen(value); err != nil {
+			t.Errorf("%s: %v", value, err)
+		}
+	}
+	for _, value := range []string{"0.0.0.0:8080", "[::]:8080", "localhost:8080", "127.0.0.1:0", "127.0.0.1:65536", "bad", "192.0.2.1:8080"} {
+		if _, err := ParseListen(value); err == nil {
+			t.Errorf("accepted %q", value)
+		}
+	}
+}
+
+func TestHandler(t *testing.T) {
+	for _, tc := range []struct {
+		method, path string
+		want         int
+	}{
+		{"GET", "/health/live", 200},
+		{"HEAD", "/health/live", 200},
+		{"POST", "/health/live", 405},
+		{"GET", "/health/ready", 404},
+		{"GET", "/", 404},
+	} {
+		rec := httptest.NewRecorder()
+		Handler().ServeHTTP(rec, httptest.NewRequest(tc.method, tc.path, nil))
+		if rec.Code != tc.want {
+			t.Errorf("%s %s: got %d want %d", tc.method, tc.path, rec.Code, tc.want)
+		}
+		if tc.method == "GET" && tc.want == 200 {
+			if rec.Body.String() != "{\"status\":\"alive\"}\n" || rec.Header().Get("Cache-Control") != "no-store" {
+				t.Fatal("invalid health response")
+			}
+		}
+	}
+}
+
+func TestServeLifecycle(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	result := make(chan error, 1)
+	go func() { result <- Serve(ctx, ln, slog.New(slog.NewJSONHandler(io.Discard, nil))) }()
+	client := &http.Client{Timeout: 2 * time.Second}
+	resp, err := client.Get("http://" + ln.Addr().String() + "/health/live")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != 200 {
+		t.Fatalf("status %d", resp.StatusCode)
+	}
+	cancel()
+	select {
+	case err := <-result:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(7 * time.Second):
+		t.Fatal("server did not stop")
+	}
+}

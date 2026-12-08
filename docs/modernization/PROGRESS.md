@@ -1,12 +1,12 @@
 # Modernization progress — durable checkpoint
 
 Baseline: main@3a3d56c8f2b619b12901ca5d71a93899a14a0ccf.
-Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 READY, NOT_STARTED. No modern runtime implemented. Exhaustive semantic review remains a mandatory pre-replacement and P11 gate.
+Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. Initial local CLI/HTTP liveness slice added; full foundation and dependency qualification pending. Exhaustive semantic review remains a mandatory pre-replacement and P11 gate.
 
 | Phase | State |
 |---|---|
 | P00 Audit | DONE |
-| P01 Foundation | NOT_STARTED |
+| P01 Foundation | IN_PROGRESS |
 | P02 Module kernel | NOT_STARTED |
 | P03 Persistence | NOT_STARTED |
 | P04 RADIUS | NOT_STARTED |
@@ -29,6 +29,12 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 READY, NOT_ST
 - Product name selected: Netrix; CLI/binary `netrix`. Repository remains AfazTech/IBSng; modernization branch only. [ADR-0004](adr/ADR-0004-netrix-operations-compatibility.md) and [OPERATIONS](OPERATIONS.md) record separate professional log streams/durable audit, migration engine, dual REST/XML-RPC API, operations and recovery capabilities.
 - No implementation or parity status promoted. Frozen legacy ledger and evidence unchanged. New capabilities require NEW IDs before implementation; mandatory compatibility/migration obligations map to existing and newly discovered LEG IDs.
 - Next remains P01.1 Go dependency qualification and standalone foundation; integrate logging early. Runtime tests NOT_RUN for this docs checkpoint. Name availability/trademark not verified; no repository rename.
+
+## P01.1-001 — initial Go foundation (2026-12-08)
+- Scope: independent foundation work only, no replacement of legacy paths or behaviors; reviewed P00 handoff. [ADR-0005](adr/ADR-0005-foundation-toolchain.md), [foundation instructions](foundation/README.md).
+- Implemented development CLI help/version, local loopback-only HTTP liveness, graceful shutdown, structured JSON lifecycle diagnostics and tests; no new legacy feature claimed. Exact Go 1.27.4 selected from official download list; other dependency selection remains pending. Added no-slogan rule.
+- State: IN_PROGRESS; all implementation tests NOT_RUN at this commit. No CI/production qualification. Local Git/network DNS unavailable, Netherlands SSH returned CONNECTION_BUSY, local Go 1.23.2 not target. No P00 ledger changes.
+- Next: verify exact committed source locally where possible and target Go 1.27.4 when available; record actual evidence. Then complete dependency qualification and embedded UI/logging foundation. No phase closure.
 
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
