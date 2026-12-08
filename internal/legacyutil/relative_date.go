@@ -1,6 +1,10 @@
 package legacyutil
 
-import "math"
+import (
+	"fmt"
+	"math"
+	"time"
+)
 
 const relativeDay = 86400
 
@@ -49,4 +53,39 @@ func FormatRelativeDate(seconds int64) (int64, string) {
 	default:
 		return seconds / (365 * relativeDay), "Years"
 	}
+}
+
+// FormatRelativeAbsoluteDate reproduces the legacy absolute-date display
+// relative to an explicit clock, preserving its last-unit-only result.
+// The civil hour and minute come from the supplied local instant.
+func FormatRelativeAbsoluteDate(now, local time.Time) (string, error) {
+	if now.Year() < 1200 || now.Year() > 3122 || local.Year() < 1200 || local.Year() > 3122 {
+		return "", ErrTime
+	}
+	later, earlier := now, local
+	direction := "Ago"
+	if local.After(now) {
+		later, earlier = local, now
+		direction = "Later"
+	}
+	seconds := later.Unix() - earlier.Unix()
+	if later.Nanosecond() < earlier.Nanosecond() {
+		seconds--
+	}
+	days := seconds / relativeDay
+	label := "Today"
+	if days > 0 {
+		// The legacy loop replaces the display when a smaller remainder exists.
+		units := [...]struct {
+			size int64
+			name string
+		}{{365, "Years"}, {30, "Months"}, {1, "Days"}}
+		for _, unit := range units {
+			if days >= unit.size {
+				label = fmt.Sprintf("%d %s %s", days/unit.size, unit.name, direction)
+				days %= unit.size
+			}
+		}
+	}
+	return fmt.Sprintf("%s@%d:%d", label, local.Hour(), local.Minute()), nil
 }

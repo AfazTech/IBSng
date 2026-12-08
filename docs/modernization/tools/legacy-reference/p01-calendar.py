@@ -5,6 +5,7 @@ import ast
 import re
 import subprocess
 import textwrap
+from types import SimpleNamespace
 
 BASELINE = "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf"
 
@@ -64,7 +65,20 @@ def main():
     }.items():
         assert scope["RelativeDate"](seconds, "Seconds").getFormattedDate() == expected, seconds
 
-    print("19 pinned calendar reference fixtures passed")
+    clock = SimpleNamespace(value=0)
+    scope["time"] = SimpleNamespace(time=lambda: clock.value)
+    relative_display = date[date.index("    def getRelativeDate"):date.index("    def getDate(self,_type")]
+    exec(compile(textwrap.dedent(relative_display), date_path, "exec"), scope)
+    fixture = SimpleNamespace(getEpochDate=lambda: 0, hour=7, minute=3)
+    for seconds, expected in {
+        0: "Today@7:3", 86399.5: "Today@7:3", 86400: "1 Days Ago@7:3",
+        -86400: "1 Days Later@7:3", 428*86400: "3 Days Ago@7:3",
+        365*86400: "1 Years Ago@7:3",
+    }.items():
+        clock.value = seconds
+        assert scope["getRelativeDate"](fixture) == expected, seconds
+
+    print("25 pinned calendar reference fixtures passed")
 
 
 if __name__ == "__main__":

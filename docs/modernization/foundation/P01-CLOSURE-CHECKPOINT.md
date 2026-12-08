@@ -91,3 +91,5 @@ The 16-client loopback soak passed 400,000/400,000 requests in 59.72 s with zero
 ## Async logging batch reuse
 
 The async drain worker reuses one bounded record-index buffer and clears all used entries after writing. The batch dispatch interface is resolved once per stream. Five logging race repetitions and tagged vet passed. The local 100-round candidate soak completed 400,000/400,000 requests with zero HTTP failures, p95 5.654 ms and 260 accounted operational drops with health HTTP 503. These are single-run results. Run-to-run variation and overlap make the prior soak unsuitable for a causal comparison of drop rates.
+
+Relative absolute-date display now preserves the pinned source's output for sub-day changes, dates before and after the reference clock, and the final remainder unit in compound intervals. Six additional frozen-source comparisons bring the reusable calendar harness to 25 passing fixtures. Targeted Go race tests and tagged repository vet passed.
