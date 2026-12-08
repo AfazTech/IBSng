@@ -97,7 +97,7 @@ func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
 		policy, _ := options.policy(category)
 		var dst io.Writer = console
 		if dir != "" {
-			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: policy.size, backups: policy.backups, maxAge: policy.age, compress: policy.compress, minFree: options.MinFreeBytes, free: availableBytes}
+			sink := &rotator{path: filepath.Join(dir, string(category)+".log"), maxBytes: policy.size, backups: policy.backups, maxAge: policy.age, compress: policy.compress, minFree: options.MinFreeBytes, free: availableBytes, dropped: &s.dropped}
 			if err := sink.open(); err != nil {
 				_ = s.Close()
 				return nil, errors.New("cannot open private log stream")
@@ -245,6 +245,7 @@ type rotator struct {
 	compress bool
 	minFree  int64
 	free     func(string) (uint64, error)
+	dropped  *atomic.Uint64
 }
 
 func privateFile(path string) error {
@@ -261,13 +262,13 @@ func privateFile(path string) error {
 	return nil
 }
 
-// The directory is exclusively controlled by the local service account.
-// This is not a defense against a malicious process with the same OS identity.
+// A single Netrix process exclusively owns its current streams and archives.
+// Windows append-only handles cannot truncate, so manage the write position.
 func (r *rotator) open() error {
 	if err := privateFile(r.path); err != nil {
 		return err
 	}
-	f, err := os.OpenFile(r.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
+	f, err := os.OpenFile(r.path, os.O_CREATE|os.O_RDWR, 0600)
 	if err != nil {
 		return err
 	}
@@ -276,7 +277,18 @@ func (r *rotator) open() error {
 		_ = f.Close()
 		return err
 	}
-	r.file, r.size = f, info.Size()
+	size, err := repairTornTail(f, info.Size())
+	if err == nil {
+		_, err = f.Seek(size, io.SeekStart)
+	}
+	if err != nil {
+		_ = f.Close()
+		return err
+	}
+	if size < info.Size() && r.dropped != nil {
+		r.dropped.Add(1)
+	}
+	r.file, r.size = f, size
 	r.openedAt = time.Now()
 	if r.size > 0 {
 		r.openedAt = info.ModTime()
@@ -316,7 +328,11 @@ func (r *rotator) discardPartial(n int) error {
 		return nil
 	}
 	size := r.size - int64(n)
-	if err := r.file.Truncate(size); err != nil {
+	err := r.file.Truncate(size)
+	if err == nil {
+		_, err = r.file.Seek(size, io.SeekStart)
+	}
+	if err != nil {
 		closeErr := r.file.Close()
 		r.file = nil
 		return errors.Join(err, closeErr)

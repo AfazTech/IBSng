@@ -7,6 +7,8 @@ import (
 	"time"
 )
 
+const maxStreamBytes = 100 << 20
+
 // Options are startup settings. Pointer fields in a stream override inherit
 // defaults when omitted; null is rejected by the configuration loader.
 type Options struct {
@@ -79,7 +81,7 @@ func (o Options) policy(c Category) (policy, error) {
 	default:
 		return policy{}, errors.New("invalid logging level")
 	}
-	if size < 4096 || size > 100<<20 || backups < 1 || backups > 10 || age < 0 || age > 30*86400 {
+	if size < 4096 || size > maxStreamBytes || backups < 1 || backups > 10 || age < 0 || age > 30*86400 {
 		return policy{}, errors.New("invalid stream rotation limits")
 	}
 	return policy{size: size, backups: backups, level: lv, age: time.Duration(age) * time.Second, compress: compress}, nil

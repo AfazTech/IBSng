@@ -123,3 +123,7 @@ An independent review identified that a failed shutdown could reopen lifecycle d
 ## Legacy database wall time
 
 Added a bounded, typed database timestamp parser for the frozen `dbTimeToList` and `dbTimeToEpoch` contracts. It preserves the legacy suffix ordering and requires an explicit timezone. Eleven additional reference fixtures passed, bringing the calendar harness to 44. Five package race runs passed at 96.9% statement coverage, and package vet passed. See the [calendar review](P01-CALENDAR.md) for historical differences requiring reconciliation and the retained downstream migration scope.
+
+## Torn log tail recovery
+
+Independent security review found that an interrupted record could be joined to the first record after restart. Stream open now searches backward with a bounded buffer, preserves records committed by newline, truncates the unfinished suffix and accounts for one dropped record. Explicit seek after repair preserves subsequent write positions and avoids the Windows append-only handle restriction on truncation. Twenty package runs, four full logging race runs, the Linux kernel partial-write regression and package vet passed. The log directory assumes one Netrix writer. Archive publication and transient reopen remain separate recovery cases.
