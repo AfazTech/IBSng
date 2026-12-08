@@ -1,6 +1,7 @@
 package legacyconfig
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"testing"
@@ -27,7 +28,11 @@ func TestPinnedSQLDefaults(t *testing.T) {
 			t.Fatal(path, err)
 		}
 		for _, d := range Catalog() {
-			if got, ok := s.Get(d.Key); ok && string(got) != string(d.LegacyDefault) {
+			var expected bytes.Buffer
+			if err := json.Compact(&expected, d.LegacyDefault); err != nil {
+				t.Fatal(err)
+			}
+			if got, ok := s.Get(d.Key); ok && string(got) != expected.String() {
 				t.Fatal(path, d.Key, "default mismatch")
 			}
 		}
