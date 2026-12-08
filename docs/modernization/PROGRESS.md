@@ -71,6 +71,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Scope: LEG-0001–0006 source-characterized lifecycle foundation, not full AAA admission or module/session shutdown. Added ordered typed startup hooks, mandatory failure stops startup, optional failure degrades, safe failure identifiers, timestamps, cancellation during startup and explicit drain/finish transitions. HTTP foundation-only health and panic payload redaction; /health/ready remains unimplemented. No legacy behavior replaced.
 - [Design and acceptance](foundation/P01.4-002.md). Tests added; execution and target CI evidence pending. No legacy promotion; P01 IN_PROGRESS. Shared domain startup, durable drain and remaining 890-record obligations remain open.
 
+## P01.4-003 — bounded worker execution (2026-12-08)
+- Lifecycle preliminary target lab tests passed after gofmt and two listener/cancellation tests: CLI 90%, HTTP 95.5%, lifecycle 98.7%, config 92.5%, logging 90.2%, embedded UI 94.4%. Formatted source committed as 23c5812d3345cda5cab839667037c78be191c7bd; exact commit CI pending.
+- Added in-process worker pool with hard global/class limits, bounded FIFO per class, explicit overload rejection, safe panic/error isolation, cancellation, drain and immutable counters. Legacy LEG-0071–0077, 0598–0599 foundation subset; legacy 7 initial OS workers replaced by on-demand goroutines, release-time behavior remains unresolved. Queue is non-durable, no accounting or AAA use. New tests pending execution. See [worker slice](foundation/P01.4-003.md). No phase closure or legacy promotion.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
