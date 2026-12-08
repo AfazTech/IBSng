@@ -46,7 +46,7 @@ func TestNextJalaliMonth(t *testing.T) {
 		t.Fatal(err)
 	}
 	skipped := time.Date(2011, time.December, 30, 0, 0, 0, 0, time.UTC)
-	if _, err := localMidnight(skipped, apia); err != ErrTime {
+	if _, err := localMidnight(skipped, apia); err != ErrClockGap {
 		t.Fatal("expected rejection for skipped civil date")
 	}
 }
@@ -75,5 +75,40 @@ func TestDurationSeconds(t *testing.T) {
 		if _, err := DurationSeconds(value, "minutes"); err != ErrTime {
 			t.Fatal("accepted overflow")
 		}
+	}
+}
+
+func TestGregorianWallTime(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		month time.Month
+		epoch int64
+	}{
+		{time.January, 1736960400},
+		{time.July, 1752595200},
+	} {
+		got, err := GregorianWallTime(2025, tc.month, 15, 12, 0, 0, loc)
+		if err != nil || got.Unix() != tc.epoch {
+			t.Errorf("%s offset: %v, %v", tc.month, got, err)
+		}
+	}
+	for _, tc := range []struct {
+		month     time.Month
+		day, hour int
+		want      error
+	}{
+		{time.March, 9, 2, ErrClockGap},
+		{time.November, 2, 1, ErrClockFold},
+		{time.February, 30, 12, ErrTime},
+	} {
+		if _, err := GregorianWallTime(2025, tc.month, tc.day, tc.hour, 30, 0, loc); err != tc.want {
+			t.Errorf("%s %d: %v, want %v", tc.month, tc.day, err, tc.want)
+		}
+	}
+	if _, err := GregorianWallTime(2025, time.January, 1, 0, 0, 0, nil); err != ErrTime {
+		t.Fatal("expected explicit timezone validation")
 	}
 }

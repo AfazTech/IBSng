@@ -1,8 +1,14 @@
 package legacyutil
 
 import (
+	"errors"
 	"math"
 	"time"
+)
+
+var (
+	ErrClockGap  = errors.New("nonexistent local civil time")
+	ErrClockFold = errors.New("ambiguous local civil time")
 )
 
 // DurationSeconds applies the case-sensitive units used by legacy time_lib.
@@ -72,10 +78,46 @@ func jalaliYearStart(year int) time.Time {
 
 func localMidnight(civil time.Time, loc *time.Location) (time.Time, error) {
 	y, m, d := civil.Date()
-	at := time.Date(y, m, d, 0, 0, 0, 0, loc)
-	ay, am, ad := at.Date()
-	if ay != y || am != m || ad != d || at.Hour() != 0 || at.Minute() != 0 || at.Second() != 0 {
+	return GregorianWallTime(y, m, d, 0, 0, 0, loc)
+}
+
+// GregorianWallTime converts an unambiguous civil timestamp in an explicit
+// location. For a clock gap or fold, the owner of the persisted value must
+// reconcile the timestamp against its original offset or epoch before use.
+func GregorianWallTime(year int, month time.Month, day, hour, minute, second int, loc *time.Location) (time.Time, error) {
+	if loc == nil || year < 1200 || year > 2501 {
 		return time.Time{}, ErrTime
 	}
-	return at, nil
+	wall := time.Date(year, month, day, hour, minute, second, 0, time.UTC)
+	y, m, d := wall.Date()
+	if y != year || m != month || d != day || wall.Hour() != hour || wall.Minute() != minute || wall.Second() != second {
+		return time.Time{}, ErrTime
+	}
+
+	// Any IANA offset places the actual instant within 24 hours of wall.
+	// Walk zone intervals across that window to handle non-hour transitions
+	// and date-line changes as well as ordinary DST.
+	end := wall.Add(24 * time.Hour)
+	var resolved time.Time
+	for probe := wall.Add(-24 * time.Hour); !probe.After(end); {
+		local := probe.In(loc)
+		_, offset := local.Zone()
+		at := wall.Add(-time.Duration(offset) * time.Second).In(loc)
+		ay, am, ad := at.Date()
+		if ay == year && am == month && ad == day && at.Hour() == hour && at.Minute() == minute && at.Second() == second {
+			if !resolved.IsZero() && !resolved.Equal(at) {
+				return time.Time{}, ErrClockFold
+			}
+			resolved = at
+		}
+		_, next := local.ZoneBounds()
+		if !next.After(probe) {
+			break
+		}
+		probe = next
+	}
+	if resolved.IsZero() {
+		return time.Time{}, ErrClockGap
+	}
+	return resolved, nil
 }
