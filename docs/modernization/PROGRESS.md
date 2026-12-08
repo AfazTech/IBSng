@@ -157,6 +157,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Reviewed 53 worker-specific P01 records and dispositioned six bytecode differences. The frozen register still contains 890 entries (101 exclusive, 789 shared); its remaining entries need individual Foundation acceptance. No Legacy Parity VERIFIED promotion. P01 remains IN_PROGRESS and P02 NOT_STARTED.
 - Remaining Foundation work includes reconciling individual config, scheduler, diagnostic and library records against actual behavior; securing logging field/value boundaries; agreeing reliability acceptance from observed pressure and recovery; and completing independent whole-phase review and final licensing disposition.
 
+## P01 Foundation recovery and utility follow-up
+
+- [Current checkpoint](foundation/P01-CLOSURE-CHECKPOINT.md) records independent reviews and verified fixes for scheduler stop wakeup, lifecycle terminal state, torn log tails, interrupted archive publication and transient reopen. It also tracks frozen-source comparisons for MultiStr slicing, ordered weekdays, database wall time, elapsed clock seconds and DST scheduling.
+- P01 remains IN_PROGRESS and P02 NOT_STARTED. All 890 frozen IDs and original assignments are retained. Continue source-by-source reconciliation with scheduler time contracts, shared protocol validation and operational acceptance. Record each scoped Foundation test without promoting downstream parity.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

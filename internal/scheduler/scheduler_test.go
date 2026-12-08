@@ -424,3 +424,21 @@ func TestSynchronousStartupReturnsCallerCancellation(t *testing.T) {
 		t.Fatalf("startup reported %v, want caller cancellation", err)
 	}
 }
+
+func TestDailyReevaluatesOffsetAcrossCivilDays(t *testing.T) {
+	loc, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		now, want time.Time
+	}{
+		{time.Date(2024, 3, 9, 12, 0, 0, 0, loc), time.Date(2024, 3, 10, 8, 1, 5, 0, time.UTC)},
+		{time.Date(2024, 11, 2, 12, 0, 0, 0, loc), time.Date(2024, 11, 3, 9, 1, 5, 0, time.UTC)},
+	} {
+		got, err := LowLoad(loc).Next(tc.now)
+		if err != nil || !got.Equal(tc.want) {
+			t.Fatalf("daily after %v: got %v, %v; want %v", tc.now, got, err, tc.want)
+		}
+	}
+}

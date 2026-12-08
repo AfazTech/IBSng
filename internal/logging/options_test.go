@@ -306,6 +306,9 @@ func TestRetryTransientRotationReopen(t *testing.T) {
 	if _, err := r.Write([]byte("blocked\n")); err == nil || !r.reopen {
 		t.Fatalf("failed reopen must remain retryable: %v", err)
 	}
+	if n, err := r.writeRecords([][]byte{[]byte("also blocked\n")}); err == nil || n != 0 || !r.reopen {
+		t.Fatalf("batch must report failed reopen: %d, %v", n, err)
+	}
 	if err := os.Remove(path); err != nil {
 		t.Fatal(err)
 	}
@@ -321,5 +324,24 @@ func TestRetryTransientRotationReopen(t *testing.T) {
 	}
 	if _, err := r.Write([]byte("closed\n")); err == nil {
 		t.Fatal("explicit close allowed reopening")
+	}
+}
+
+func TestArchiveReconciliationRequiresBothFiles(t *testing.T) {
+	dir := t.TempDir()
+	raw := filepath.Join(dir, "app.log.1")
+	compressed := raw + ".gz"
+	if err := reconcileArchive(raw, compressed); !os.IsNotExist(err) {
+		t.Fatalf("missing source was not reported: %v", err)
+	}
+	data := []byte("original record\n")
+	if err := os.WriteFile(raw, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := reconcileArchive(raw, compressed); !os.IsNotExist(err) {
+		t.Fatalf("missing compressed archive was not reported: %v", err)
+	}
+	if got, err := os.ReadFile(raw); err != nil || !bytes.Equal(got, data) {
+		t.Fatalf("raw counterpart was not retained: %q, %v", got, err)
 	}
 }
