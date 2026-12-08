@@ -100,7 +100,8 @@ func (h eventHandler) WithGroup(name string) slog.Handler {
 }
 
 func eventField(a slog.Attr) slog.Attr {
-	if a.Key == "instance_id" || a.Key == "event_id" {
+	switch a.Key {
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "instance_id", "event_id":
 		return slog.Attr{}
 	}
 	if a.Key == "" {

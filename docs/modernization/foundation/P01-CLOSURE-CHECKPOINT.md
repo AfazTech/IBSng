@@ -75,3 +75,7 @@ Jalali parsing now also exercises four pinned conversion fixtures through the Gr
 Jalali date presentation now matches four direct baseline fixtures and round-trips every civil day in supported Jalali years 1200 through 2500. The tagged repository race suite, vet and qualification module passed. The [calendar review](P01-CALENDAR.md) records the display boundary and remaining consumer acceptance.
 
 The RelativeDate slice now includes typed unit scaling, the legacy upper bound, safe signed arithmetic and legacy automatic unit presentation. Seven matching baseline presentation fixtures, Go race tests and tagged vet passed. The [calendar review](P01-CALENDAR.md) records input and downstream acceptance boundaries.
+
+## Structured log field constraints
+
+Operational log fields representing status, duration, protocol numbers and job or query identifiers accept non-negative integers. Caller attributes cannot replace the generated record envelope, stream category or identity. Regression tests exercise direct and pre-attached raw values and mirrored error records. Five logging race runs and tagged repository vet passed. Free-form message and remaining text field controls still require review.

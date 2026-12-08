@@ -235,8 +235,8 @@ func TestMirroredEventIdentity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.App.With("instance_id", "untrusted", slog.Group("", "event_id", "untrusted")).
-		Error("test failure", "event", "test.failure", "event_id", "untrusted")
+	s.App.With("instance_id", "untrusted", "category", "untrusted", slog.Group("", "event_id", "untrusted")).
+		Error("test failure", "event", "test.failure", "event_id", "untrusted", slog.MessageKey, "untrusted", slog.LevelKey, "untrusted")
 	if err := s.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -262,5 +262,34 @@ func TestMirroredEventIdentity(t *testing.T) {
 			t.Fatal("mirror has different identity")
 		}
 		identity = id
+	}
+}
+
+func TestNumericLogFieldsRejectRawValues(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "logs")
+	s, err := Open(dir, 4096, 1, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.App.With("statement_id", "test-canary", "packet_id", -1).
+		Info("test", "event", "test.numeric", "job_id", uint64(42), "duration_us", int64(7), "status", "test-canary")
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "app.log"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var record map[string]any
+	if err := json.Unmarshal(data, &record); err != nil {
+		t.Fatal(err)
+	}
+	if record["job_id"] != float64(42) || record["duration_us"] != float64(7) {
+		t.Fatal("typed numeric fields were discarded")
+	}
+	for _, key := range []string{"statement_id", "packet_id", "status"} {
+		if _, ok := record[key]; ok {
+			t.Errorf("invalid numeric field %s retained", key)
+		}
 	}
 }

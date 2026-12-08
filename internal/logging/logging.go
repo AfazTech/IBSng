@@ -138,7 +138,17 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		return slog.Attr{}
 	}
 	switch a.Key {
-	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "status", "duration_us", "packet_code", "packet_label", "packet_id", "statement_id", "job_id", "worker_id":
+	case "status", "duration_us", "packet_code", "packet_id", "statement_id", "job_id", "worker_id":
+		switch a.Value.Kind() {
+		case slog.KindInt64:
+			if a.Value.Int64() < 0 {
+				return slog.Attr{}
+			}
+		case slog.KindUint64:
+		default:
+			return slog.Attr{}
+		}
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "address", "request_id", "instance_id", "event_id", "packet_label":
 		if a.Value.Kind() == slog.KindAny || a.Value.Kind() == slog.KindGroup {
 			return slog.Attr{}
 		}
