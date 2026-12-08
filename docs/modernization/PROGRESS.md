@@ -109,6 +109,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Normalized legacy settings and RADIUS label tests passed on Go 1.27.4 (catalog 95.5%, metrics 100% statement coverage), formatted tested source 048ba26d2c9498456472b955bfe7847908e7ae14. Prior corrected CI green.
 - Added bounded record batches, size/rotation boundaries and per-record drop accounting, single close coordinator, deadline-aware CLI log drain and nonzero exit on failure. Same queue bound, no durability claim. Target tests/load comparison pending. P01 remains IN_PROGRESS.
 
+## P01.4-011 — DB lease and FastDial contracts
+- Batch logging on Go 1.27.4: three repeated 4000-request runs (same 64 queue, 16 clients), all 12000 HTTP requests successful; 20/3/0 operational drops versus 313 in prior single run, p95 11.098/9.794/10.678 ms. Target tests repeated 10 times PASS, smoke PASS, logging coverage 90.5%. Formatted source 46c861d6d55910078fba6b37ad991b5afe25683c. Not a no-drop guarantee.
+- Source-characterized DB pool defaults 3/20/3600s/60s and non-forced stale lease behavior. New database/sql bounded lease adapter prewarms/pings real handles, hard cap, stale diagnostics, deadline-aware drain; actual SQLite integration added in candidate qualification module. No runtime database initialized by Netrix yet; P03 actual DB matrix/repository and periodic pool integration open. FastDial prefix/index resolver preserves ten-entry lookup, sign/whitespace and negative indexing, separate from subscriber/RAS authorization. Original 600s thread-release import key remains retained, no runtime reader proven.
+- Tests pending execution; no legacy promotion or phase closure.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

@@ -3,6 +3,7 @@ module github.com/AfazTech/IBSng/tests/foundation/qualification
 go 1.27.4
 
 require (
+	github.com/AfazTech/IBSng v0.0.0
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/sergle/radius/v2 v2.3.0
@@ -26,3 +27,5 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
 )
+
+replace github.com/AfazTech/IBSng => ../../..
