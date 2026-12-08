@@ -99,7 +99,7 @@ func TestPartialTailRepairFailureSealsStream(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer file.Close()
-	r := &rotator{file: file, size: int64(len(content)), maxBytes: 4096}
+	r := &rotator{path: filepath.Join(t.TempDir(), "unavailable.log"), file: file, size: int64(len(content)), maxBytes: 4096}
 	if err := r.discardPartial(1); err == nil || r.file != nil {
 		t.Fatalf("failed repair did not seal stream: %v", err)
 	}

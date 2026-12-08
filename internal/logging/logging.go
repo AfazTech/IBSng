@@ -263,12 +263,11 @@ func privateFile(path string) error {
 }
 
 // A single Netrix process exclusively owns its current streams and archives.
-// Windows append-only handles cannot truncate, so manage the write position.
 func (r *rotator) open() error {
 	if err := privateFile(r.path); err != nil {
 		return err
 	}
-	f, err := os.OpenFile(r.path, os.O_CREATE|os.O_RDWR, 0600)
+	f, err := os.OpenFile(r.path, os.O_APPEND|os.O_CREATE|os.O_RDWR, 0600)
 	if err != nil {
 		return err
 	}
@@ -278,9 +277,6 @@ func (r *rotator) open() error {
 		return err
 	}
 	size, err := repairTornTail(f, info.Size())
-	if err == nil {
-		_, err = f.Seek(size, io.SeekStart)
-	}
 	if err != nil {
 		_ = f.Close()
 		return err
@@ -328,11 +324,7 @@ func (r *rotator) discardPartial(n int) error {
 		return nil
 	}
 	size := r.size - int64(n)
-	err := r.file.Truncate(size)
-	if err == nil {
-		_, err = r.file.Seek(size, io.SeekStart)
-	}
-	if err != nil {
+	if err := truncateVerifiedTail(r.path, r.file, r.size, size); err != nil {
 		closeErr := r.file.Close()
 		r.file = nil
 		return errors.Join(err, closeErr)

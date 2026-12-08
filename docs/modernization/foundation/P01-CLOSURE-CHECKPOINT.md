@@ -135,3 +135,5 @@ Rotation now recovers an archive left in both raw and gzip form when the gzip st
 ## Ordered weekday display
 
 The frozen `DayOfWeekIntContainer.getDayNames` method in `core/lib/day_of_week.py` preserves insertion order and duplicates, which the charge rule info serializer exposes. Netrix's `OrderedDays` preserves that list and reuses the existing membership mask. Two pinned source fixtures pass for order, duplication and an empty collection. Twenty-five targeted Go race runs and vet passed. The charge rule transport and caller authorization remain in their assigned phases.
+
+Tail repair now retains append semantics for stream writes. Truncation uses a separate writable file handle after checking file identity and the observed size, including a recheck on the opened handle. A replaced file, changed length or closed handle fails the repair. Four logging race repetitions, vet and Windows/macOS test cross-builds passed. Native execution is tracked through CI. Rotation still requires an exclusively owned log directory.
