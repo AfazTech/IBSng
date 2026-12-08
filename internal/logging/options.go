@@ -19,7 +19,7 @@ type Options struct {
 	MaxAgeSeconds int                        `json:"max_age_seconds"`
 	Compress      bool                       `json:"compress"`
 	Streams       map[Category]StreamOptions `json:"streams"`
-	Diagnostics DiagnosticSettings `json:"diagnostics"`
+	Diagnostics   DiagnosticSettings         `json:"diagnostics"`
 }
 
 type StreamOptions struct {
@@ -86,7 +86,9 @@ func (o Options) policy(c Category) (policy, error) {
 }
 
 func (o Options) Validate() error {
-	if err:=o.Diagnostics.Validate();err!=nil{return err}
+	if err := o.Diagnostics.Validate(); err != nil {
+		return err
+	}
 	if o.MinFreeBytes < 0 || o.MinFreeBytes > 1<<40 || o.Queue < 0 || o.Queue > 256 || o.Directory != "" && !filepath.IsAbs(o.Directory) {
 		return errors.New("invalid logging directory or queue limit")
 	}

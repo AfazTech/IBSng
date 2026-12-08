@@ -126,9 +126,11 @@ func checkObject(dec *json.Decoder, path string) error {
 			if key == "streams" {
 				child = "streams"
 			}
-			if key == "diagnostics" {child="diagnostics"}
+			if key == "diagnostics" {
+				child = "diagnostics"
+			}
 		case "diagnostics":
-			valid=key=="ttl_seconds"||key=="debug_level"||key=="radius_incoming"||key=="radius_outgoing"||key=="server"||key=="database"||key=="events"
+			valid = key == "ttl_seconds" || key == "debug_level" || key == "radius_incoming" || key == "radius_outgoing" || key == "server" || key == "database" || key == "events"
 		case "streams":
 			if logging.IsCategory(logging.Category(key)) {
 				child = "stream"

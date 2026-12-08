@@ -19,16 +19,16 @@ import (
 )
 
 type Set struct {
-	App       *slog.Logger
-	Access    *slog.Logger
+	App         *slog.Logger
+	Access      *slog.Logger
 	Diagnostics *Diagnostics
-	streams   map[Category]*slog.Logger
-	sinks     []*rotator
-	async     []*asyncWriter
-	dropped   atomic.Uint64
-	closeOnce sync.Once
-	closed    chan struct{}
-	closeErr  error
+	streams     map[Category]*slog.Logger
+	sinks       []*rotator
+	async       []*asyncWriter
+	dropped     atomic.Uint64
+	closeOnce   sync.Once
+	closed      chan struct{}
+	closeErr    error
 }
 
 type lockedWriter struct {
@@ -123,8 +123,11 @@ func OpenConfigured(options Options, fallback io.Writer) (*Set, error) {
 		s.streams[category] = slog.New(eventHandler{next: s.streams[category].Handler(), ids: ids})
 	}
 	s.App, s.Access = s.streams[App], s.streams[APIAccess]
-	s.Diagnostics=newDiagnostics(s.streams,time.Now)
-	if err:=s.Diagnostics.Configure(options.Diagnostics);err!=nil{_ = s.Close();return nil,err}
+	s.Diagnostics = newDiagnostics(s.streams, time.Now)
+	if err := s.Diagnostics.Configure(options.Diagnostics); err != nil {
+		_ = s.Close()
+		return nil, err
+	}
 	return s, nil
 }
 
