@@ -82,11 +82,13 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) (exitCode in
 			return 1
 		}
 		defer func() {
-			closeCtx,cancel:=context.WithTimeout(context.Background(),5*time.Second)
+			closeCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 			defer cancel()
 			if err := logs.CloseContext(closeCtx); err != nil {
 				fmt.Fprintln(errOut, "cannot close log streams")
-				if exitCode==0 {exitCode=1}
+				if exitCode == 0 {
+					exitCode = 1
+				}
 			}
 		}()
 		log := logs.App.With("module", "http")

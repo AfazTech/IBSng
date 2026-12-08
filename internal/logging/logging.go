@@ -19,15 +19,15 @@ import (
 )
 
 type Set struct {
-	App     *slog.Logger
-	Access  *slog.Logger
-	streams map[Category]*slog.Logger
-	sinks   []*rotator
-	async   []*asyncWriter
-	dropped atomic.Uint64
+	App       *slog.Logger
+	Access    *slog.Logger
+	streams   map[Category]*slog.Logger
+	sinks     []*rotator
+	async     []*asyncWriter
+	dropped   atomic.Uint64
 	closeOnce sync.Once
-	closed chan struct{}
-	closeErr error
+	closed    chan struct{}
+	closeErr  error
 }
 
 type lockedWriter struct {
@@ -157,17 +157,25 @@ func (s *Set) Close() error {
 // close coordinator. A timeout does not pretend accepted records are durable;
 // blocked kernel I/O cannot be forcibly interrupted by a Go context.
 func (s *Set) CloseContext(ctx context.Context) error {
-	s.closeOnce.Do(func(){
-		for _,writer:=range s.async {writer.seal()}
-		go func(){
+	s.closeOnce.Do(func() {
+		for _, writer := range s.async {
+			writer.seal()
+		}
+		go func() {
 			defer close(s.closed)
-			for _,writer:=range s.async {<-writer.done}
-			for _,sink:=range s.sinks {s.closeErr=errors.Join(s.closeErr,sink.close())}
+			for _, writer := range s.async {
+				<-writer.done
+			}
+			for _, sink := range s.sinks {
+				s.closeErr = errors.Join(s.closeErr, sink.close())
+			}
 		}()
 	})
-	select{
-	case <-s.closed:return s.closeErr
-	case <-ctx.Done():return ctx.Err()
+	select {
+	case <-s.closed:
+		return s.closeErr
+	case <-ctx.Done():
+		return ctx.Err()
 	}
 }
 

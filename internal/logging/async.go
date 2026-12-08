@@ -31,15 +31,18 @@ func newAsync(target io.Writer, capacity, limit int, dropped *atomic.Uint64) *as
 				_, _ = target.Write(record)
 				continue
 			}
-			records := make([][]byte,1,32)
+			records := make([][]byte, 1, 32)
 			records[0] = record
 		drain:
-			for len(records)<cap(records) {
+			for len(records) < cap(records) {
 				select {
-				case v,open := <-w.queue:
-					if !open { break drain }
-					records=append(records,v)
-				default: break drain
+				case v, open := <-w.queue:
+					if !open {
+						break drain
+					}
+					records = append(records, v)
+				default:
+					break drain
 				}
 			}
 			batch.writeRecords(records)
