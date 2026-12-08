@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -234,7 +235,8 @@ func TestMirroredEventIdentity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.App.Error("test failure", "event", "test.failure")
+	s.App.With("instance_id", "untrusted", slog.Group("", "event_id", "untrusted")).
+		Error("test failure", "event", "test.failure", "event_id", "untrusted")
 	if err := s.Close(); err != nil {
 		t.Fatal(err)
 	}
@@ -243,6 +245,9 @@ func TestMirroredEventIdentity(t *testing.T) {
 		data, err := os.ReadFile(filepath.Join(dir, name))
 		if err != nil {
 			t.Fatal(err)
+		}
+		if bytes.Contains(data, []byte("untrusted")) || bytes.Count(data, []byte(`"event_id":`)) != 1 || bytes.Count(data, []byte(`"instance_id":`)) != 1 {
+			t.Fatal("event identity was duplicated or caller-controlled")
 		}
 		var event map[string]any
 		if err := json.Unmarshal(data, &event); err != nil {
