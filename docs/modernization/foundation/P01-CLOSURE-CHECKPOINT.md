@@ -53,3 +53,7 @@ Application commit `cf9d124577a7dfdeafa7da3e63d6c86170533c64` fixes a canceled s
 | Review and reproducibility | Independent code, security and bytecode slices reviewed. Full independent phase closeout and exact-head CI evidence remain open. |
 
 Remaining later-phase responsibilities retain their original acceptance criteria, including persistence and schema reconciliation, authenticated transport/domain adapters and end-to-end XML-RPC method evidence. Full license disposition for remaining candidate packages and broader distribution packaging is still open. Keep P01 open until the remaining Foundation obligations are individually reconciled and all gates have final evidence.
+
+## Normalized configuration test evidence
+
+At the commit containing this checkpoint, the 75 configuration references in the [per-ID table](p01-review/config-implementation.jsonl) match their pinned source blob hashes and cover 52 distinct catalog keys. Every non-secret key passed default lookup, explicit normalized JSON round-trip and null rejection. The secret key passed exclusion and rejection without value disclosure. Five race-test runs and vet passed for the package, at 93.3% statement coverage. These assertions verify the normalized import contract. Legacy call-site behavior and activation remain open.

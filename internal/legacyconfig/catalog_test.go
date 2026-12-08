@@ -2,6 +2,7 @@ package legacyconfig
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
@@ -63,5 +64,45 @@ func TestDecode(t *testing.T) {
 		if !errors.Is(err, ErrInvalid) || strings.Contains(err.Error(), "secret-canary") {
 			t.Fatalf("invalid accepted or leaked: %v", err)
 		}
+	}
+}
+
+func TestEachSettingImportContract(t *testing.T) {
+	defaults, err := Decode([]byte("{}"), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, def := range Catalog() {
+		t.Run(def.Key, func(t *testing.T) {
+			got, exists := defaults.Get(def.Key)
+			value := def.LegacyDefault
+			if def.RequiresExplicitSecret {
+				if exists {
+					t.Fatal("secret present in defaults")
+				}
+				value = []byte(`"secret-canary"`)
+			} else if !exists || !bytes.Equal(got, value) {
+				t.Fatal("default differs from catalog")
+			}
+			input := []byte(`{"` + def.Key + `":` + string(value) + `}`)
+			decoded, err := Decode(input, false)
+			if def.RequiresExplicitSecret {
+				if !errors.Is(err, ErrInvalid) || strings.Contains(err.Error(), "secret-canary") {
+					t.Fatal("secret was accepted or disclosed")
+				}
+				return
+			}
+			var want bytes.Buffer
+			if err := json.Compact(&want, value); err != nil {
+				t.Fatal(err)
+			}
+			got, exists = decoded.Get(def.Key)
+			if err != nil || !exists || !bytes.Equal(got, want.Bytes()) {
+				t.Fatal("explicit normalized value did not round-trip", err)
+			}
+			if _, err := Decode([]byte(`{"`+def.Key+`":null}`), false); !errors.Is(err, ErrInvalid) {
+				t.Fatal("accepted explicit null override")
+			}
+		})
 	}
 }
