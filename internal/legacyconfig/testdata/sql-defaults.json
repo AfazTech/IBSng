@@ -1,0 +1,190 @@
+{
+  "db/defs.sql": [
+    {
+      "key": "BW_IPTABLES_COMMAND",
+      "value": "S'iptables'\np0\n."
+    },
+    {
+      "key": "BW_TC_COMMAND",
+      "value": "S'tc'\np0\n."
+    },
+    {
+      "key": "CHECK_ONLINE_INTERVAL",
+      "value": "I60\n."
+    },
+    {
+      "key": "CHECK_ONLINE_MAX_FAILS",
+      "value": "I2\n."
+    },
+    {
+      "key": "IAS_ENABLED",
+      "value": "I0\n."
+    },
+    {
+      "key": "IBS_SERVER_IP",
+      "value": "S'127.0.0.1'\np0\n."
+    },
+    {
+      "key": "IBS_SERVER_PORT",
+      "value": "I1235\n."
+    },
+    {
+      "key": "KILL_USERS_ON_SHUTDOWN",
+      "value": "I1\n."
+    },
+    {
+      "key": "KILL_USERS_SHUTDOWN_WAIT_TIME",
+      "value": "I20\n."
+    },
+    {
+      "key": "MAX_USER_POOL_SIZE",
+      "value": "I10000\n."
+    },
+    {
+      "key": "RADIUS_SERVER_ACCT_PORT",
+      "value": "I1813\n."
+    },
+    {
+      "key": "RADIUS_SERVER_AUTH_PORT",
+      "value": "I1812\n."
+    },
+    {
+      "key": "RADIUS_SERVER_BIND_IP",
+      "value": "(lp0\nS'0.0.0.0'\np1\na."
+    },
+    {
+      "key": "RADIUS_SERVER_ENABLED",
+      "value": "I1\n."
+    },
+    {
+      "key": "REALTIME_BW_SNAPSHOT_HOURS",
+      "value": "I5\n."
+    },
+    {
+      "key": "REALTIME_BW_SNAPSHOT_INTERVAL",
+      "value": "I15\n."
+    },
+    {
+      "key": "REALTIME_ONLINES_SNAPSHOT_HOURS",
+      "value": "I5\n."
+    },
+    {
+      "key": "REALTIME_ONLINES_SNAPSHOT_INTERVAL",
+      "value": "I15\n."
+    },
+    {
+      "key": "SNAPSHOT_BW_INTERVAL",
+      "value": "I60\n."
+    },
+    {
+      "key": "SNAPSHOT_ONLINES_INTERVAL",
+      "value": "I300\n."
+    },
+    {
+      "key": "TRUSTED_CLIENTS",
+      "value": "(lp0\nS'127.0.0.1'\np1\na."
+    },
+    {
+      "key": "USER_AUDIT_LOG",
+      "value": "I1\n."
+    }
+  ],
+  "core/defs_lib/def_defaults.sql": [
+    {
+      "key": "BW_IPTABLES_COMMAND",
+      "value": "S'iptables'\np0\n."
+    },
+    {
+      "key": "BW_TC_COMMAND",
+      "value": "S'tc'\np0\n."
+    },
+    {
+      "key": "CHECK_ONLINE_INTERVAL",
+      "value": "I60\n."
+    },
+    {
+      "key": "CHECK_ONLINE_MAX_FAILS",
+      "value": "I2\n."
+    },
+    {
+      "key": "FASTDIAL_PREFIX",
+      "value": "S''\np0\n."
+    },
+    {
+      "key": "IAS_ENABLED",
+      "value": "I0\n."
+    },
+    {
+      "key": "IBS_SERVER_IP",
+      "value": "S'127.0.0.1'\np0\n."
+    },
+    {
+      "key": "IBS_SERVER_PORT",
+      "value": "I1235\n."
+    },
+    {
+      "key": "KILL_USERS_ON_SHUTDOWN",
+      "value": "I1\n."
+    },
+    {
+      "key": "KILL_USERS_SHUTDOWN_WAIT_TIME",
+      "value": "I20\n."
+    },
+    {
+      "key": "MAX_USER_POOL_SIZE",
+      "value": "I10000\n."
+    },
+    {
+      "key": "RADIUS_SERVER_ACCT_PORT",
+      "value": "I1813\n."
+    },
+    {
+      "key": "RADIUS_SERVER_AUTH_PORT",
+      "value": "I1812\n."
+    },
+    {
+      "key": "RADIUS_SERVER_BIND_IP",
+      "value": "(lp0\nS'0.0.0.0'\np1\na."
+    },
+    {
+      "key": "RADIUS_SERVER_CLEANUP_TIME",
+      "value": "I20\n."
+    },
+    {
+      "key": "RADIUS_SERVER_ENABLED",
+      "value": "I1\n."
+    },
+    {
+      "key": "REALTIME_BW_SNAPSHOT_HOURS",
+      "value": "I5\n."
+    },
+    {
+      "key": "REALTIME_BW_SNAPSHOT_INTERVAL",
+      "value": "I15\n."
+    },
+    {
+      "key": "REALTIME_ONLINES_SNAPSHOT_HOURS",
+      "value": "I5\n."
+    },
+    {
+      "key": "REALTIME_ONLINES_SNAPSHOT_INTERVAL",
+      "value": "I15\n."
+    },
+    {
+      "key": "SNAPSHOT_BW_INTERVAL",
+      "value": "I60\n."
+    },
+    {
+      "key": "SNAPSHOT_ONLINES_INTERVAL",
+      "value": "I300\n."
+    },
+    {
+      "key": "TRUSTED_CLIENTS",
+      "value": "(lp0\nS'127.0.0.1'\np1\na."
+    },
+    {
+      "key": "USER_AUDIT_LOG",
+      "value": "I1\n."
+    }
+  ]
+}

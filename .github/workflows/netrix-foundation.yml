@@ -53,6 +53,7 @@ jobs:
         run: |
           go test ./internal/config -run '^$' -fuzz '^FuzzDecode$' -fuzztime=3s -parallel=2
           go test ./internal/httpserver -run '^$' -fuzz '^FuzzParseListen$' -fuzztime=3s -parallel=2
+          go test ./internal/legacyconfig -run '^$' -fuzz '^FuzzStoredPrimitive$' -fuzztime=3s -parallel=2
       - name: Race tests
         if: runner.os == 'Linux'
         env:
