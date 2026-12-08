@@ -131,7 +131,7 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - 101 P01-exclusive / 789 shared obligations. All original 890 retained; no waiver, no VERIFIED promotions. P01 IN_PROGRESS, P02 NOT_STARTED.
 
 ## P01.4 — transport reservations, process metrics and admission drain
-- [Checkpoint](foundation/P01-TRANSPORT-HEALTH.md): tested application a4c5b9ec6ac55b8c9de71011e62f19e1c6aab683; independent transport running-slot reserve, process metrics and local admission/drain; 20 repeated targeted tests, full tagged root tests, vet, static build and existing standalone smoke PASS. Root coverage 85.1%. Prior daily and worker/process CI green; final source CI not confirmed. Expanded smoke-only revision 46bcf89ded6adcd57045d801f9614f4d3fccd639 awaiting confirmation (SSH busy).
+- [Checkpoint](foundation/P01-TRANSPORT-HEALTH.md): tested application a4c5b9ec6ac55b8c9de71011e62f19e1c6aab683; independent transport running-slot reserve, process metrics and local admission/drain; 20 repeated targeted tests, full tagged root tests, vet, static build and existing standalone smoke PASS. Root coverage 85.1%. Exact application CI 48049686307 green; expanded smoke on 2ded980 passed on Linux. Expanded cross-platform CI 48049932569 not yet confirmed.
 - P01 IN_PROGRESS. All 890 frozen obligations retained; no VERIFIED promotion or P02 advancement.
 
 ## Feature counts
