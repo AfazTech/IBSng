@@ -25,14 +25,16 @@ func newAsync(target io.Writer, capacity, limit int, dropped *atomic.Uint64) *as
 	w := &asyncWriter{queue: make(chan []byte, capacity), done: make(chan struct{}), limit: limit, dropped: dropped}
 	go func() {
 		defer close(w.done)
-		for record := range w.queue {
-			batch, ok := target.(interface{ writeRecords([][]byte) })
-			if !ok {
+		batch, batches := target.(interface{ writeRecords([][]byte) })
+		if !batches {
+			for record := range w.queue {
 				_, _ = target.Write(record)
-				continue
 			}
-			records := make([][]byte, 1, 32)
-			records[0] = record
+			return
+		}
+		var buffer [32][]byte
+		for record := range w.queue {
+			records := append(buffer[:0], record)
 		drain:
 			for len(records) < cap(records) {
 				select {
@@ -46,6 +48,7 @@ func newAsync(target io.Writer, capacity, limit int, dropped *atomic.Uint64) *as
 				}
 			}
 			batch.writeRecords(records)
+			clear(records)
 		}
 	}()
 	return w

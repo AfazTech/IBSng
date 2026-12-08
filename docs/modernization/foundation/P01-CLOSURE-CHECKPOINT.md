@@ -87,3 +87,7 @@ Request correlation IDs now require exactly 16 hexadecimal bytes and listener ad
 Tagged vet, the tagged race suite and the independent SQLite qualification module passed for `0091936dd569889d345c19a1195b56eff9350d26`. Combined statement coverage was 2,177/2,313 (94.1202%). Two pinned Vite/Go builds produced the same CGO-free binary, SHA-256 `ce74997cb8b612ff28fbf4bb2c96bdd72995ecafebcc15385e15a2f7f162264c`. The standalone UI and HTTP smoke test passed.
 
 The 16-client loopback soak passed 400,000/400,000 requests in 59.72 s with zero HTTP failures. p95 was 6.046 ms and peak RSS was 15,708 KiB. The bounded operational queue recorded 356 drops and the logging health endpoint reported HTTP 503. Durable audit acceptance remains a separate requirement. The [calendar review](P01-CALENDAR.md) now connects the current evidence and remaining work to the exact frozen date and calendar symbol IDs.
+
+## Async logging batch reuse
+
+The async drain worker reuses one bounded record-index buffer and clears all used entries after writing. The batch dispatch interface is resolved once per stream. Five logging race repetitions and tagged vet passed. The local 100-round candidate soak completed 400,000/400,000 requests with zero HTTP failures, p95 5.654 ms and 260 accounted operational drops with health HTTP 503. These are single-run results. Run-to-run variation and overlap make the prior soak unsuitable for a causal comparison of drop rates.
