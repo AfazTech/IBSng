@@ -1,0 +1,110 @@
+{
+  "audit": "b3d0716d91a1db0347910025c5c17b9d4840f19e",
+  "baseline": "3a3d56c8f2b619b12901ca5d71a93899a14a0ccf",
+  "bytecode_drift": [
+    "core/lib/IPy.pyc",
+    "core/lib/IPy.pyo",
+    "core/lib/date.pyc",
+    "core/lib/rsh.pyc",
+    "core/lib/time_lib.pyc",
+    "core/lib/time_lib.pyo"
+  ],
+  "config_distinct_keys": 52,
+  "handoff_sha256": "eab568e5fb3097a468664f74b2d9e45dbd17bec20ea9ab67b86ebdf0062d5036",
+  "indexed_text_paths": 1170,
+  "kinds": {
+    "named": 48,
+    "path": 165,
+    "prior": 75,
+    "python-symbol": 602
+  },
+  "manifest": {
+    "named-00.jsonl": {
+      "bytes": 22927,
+      "rows": 48,
+      "sha256": "2a569dcfc70ec4d4db927973cb2d1c69264746ed0d0cb55e38252bf5479593a4"
+    },
+    "path-00.jsonl": {
+      "bytes": 40671,
+      "rows": 75,
+      "sha256": "61234c98642931506c34bfd6900013688a2aed88d730d42254cb1e201f8a5eb8"
+    },
+    "path-01.jsonl": {
+      "bytes": 38472,
+      "rows": 75,
+      "sha256": "480a71cc248458c2ae8e076b1524a1dd8e729604a91a1eba9bceb67c208c58ea"
+    },
+    "path-02.jsonl": {
+      "bytes": 7581,
+      "rows": 15,
+      "sha256": "8535d7a690e58710deca8465b59c5c035cb644ea4b403d174abe27786d77b2cc"
+    },
+    "prior-00.jsonl": {
+      "bytes": 48621,
+      "rows": 75,
+      "sha256": "06abd2f93c11729eba022acf6370de9e9773defd191b8067d7c3bcfb605e6fb5"
+    },
+    "python-symbol-00.jsonl": {
+      "bytes": 57201,
+      "rows": 75,
+      "sha256": "9a828c30aad7885ad202a74704c323f41063aa063fb279182fe8339508308915"
+    },
+    "python-symbol-01.jsonl": {
+      "bytes": 56841,
+      "rows": 75,
+      "sha256": "3a86694cd1c33a73a458e67342fba399e6a6c50078fc9d6b6eba9f60f44888ec"
+    },
+    "python-symbol-02.jsonl": {
+      "bytes": 56259,
+      "rows": 75,
+      "sha256": "1554119b106b98d5f61aae2995bebb4375a142ece51339a062d4aef8b1beaa6f"
+    },
+    "python-symbol-03.jsonl": {
+      "bytes": 53264,
+      "rows": 75,
+      "sha256": "6d0ab8648b90da41e483e855093b6b8fdedb78ea306610653a3d608da36f83fb"
+    },
+    "python-symbol-04.jsonl": {
+      "bytes": 56750,
+      "rows": 75,
+      "sha256": "c40e5088e8887b7d61b27378f9840bd7a7b06539f4f88dd6ac4506af14dde3e2"
+    },
+    "python-symbol-05.jsonl": {
+      "bytes": 59989,
+      "rows": 75,
+      "sha256": "baf37ebb5fb3c6b0208c8fa81af45ff2fcffe5ff9838291ecf58f0514f42e87a"
+    },
+    "python-symbol-06.jsonl": {
+      "bytes": 57274,
+      "rows": 75,
+      "sha256": "492c928986754a7889d46be2ffb5f744068a636af9f5f3a47ef18d5bdcb0a6dc"
+    },
+    "python-symbol-07.jsonl": {
+      "bytes": 56120,
+      "rows": 75,
+      "sha256": "a7a75c83334c86e029e20c156c5e009afba607746827e8c9e20cb7b0141fafd5"
+    },
+    "python-symbol-08.jsonl": {
+      "bytes": 1797,
+      "rows": 2,
+      "sha256": "eb1ba037a88332d4162b8c0f010dfd3703829d15954f453c44634b0adc002f6a"
+    }
+  },
+  "notes_sha256": "64e53ef5d6ab6da15393bf001bcca67f053aafa00cf5b7dd5f074aff2046c2b3",
+  "records": 890,
+  "review_states": {
+    "ARCHIVE_REFERENCE_CANDIDATE": 1,
+    "BYTECODE_DRIFT_PENDING_REVIEW": 6,
+    "EMPTY_PACKAGE_MARKER_REFERENCE_CANDIDATE": 7,
+    "REFERENCE_CANDIDATE_MATCHED": 100,
+    "SOURCE_CHARACTERIZED_PENDING_TEST": 48,
+    "SOURCE_PATH_SCREENED_PENDING_SEMANTICS": 51,
+    "STATIC_CONFIG_MAPPED_PENDING_TEST": 75,
+    "STATIC_SYMBOL_SCREENED_PENDING_SEMANTICS": 602
+  },
+  "source_paths": 172,
+  "symbol_span_methods": {
+    "tokenized": 602
+  },
+  "unverified": 890
+}
