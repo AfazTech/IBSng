@@ -77,9 +77,14 @@ jobs:
           CGO_ENABLED: '0'
         run: |
           go mod verify
-          go test -mod=readonly -count=1 -v ./...
+          go test -mod=readonly -count=1 -coverpkg=github.com/AfazTech/IBSng/internal/dbpool,github.com/AfazTech/IBSng/internal/scheduler -coverprofile=../../../integration.cover -v ./...
           go test -mod=readonly -count=1 github.com/sergle/radius/v2
           git diff --exit-code -- go.mod go.sum
+      - name: Combined foundation statement coverage gate
+        if: runner.os == 'Linux'
+        run: |
+          python tests/foundation/test_coverage_gate.py
+          python tests/foundation/coverage_gate.py coverage.out integration.cover
       - name: Reproducible build and dependency scan
         if: runner.os == 'Linux'
         env:
