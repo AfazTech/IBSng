@@ -43,7 +43,8 @@ jobs:
           git diff --exit-code -- package-lock.json
       - name: Format, vet and test
         run: |
-          test -z "$(gofmt -l cmd internal)"
+          unformatted="$(gofmt -l cmd internal)"
+          if [ -n "$unformatted" ]; then printf "%s\n" "$unformatted"; exit 1; fi
           go vet -tags netrix_ui ./...
           go test -tags netrix_ui -count=1 -coverprofile=coverage.out ./...
           go tool cover -func=coverage.out
@@ -62,6 +63,16 @@ jobs:
           go build -buildvcs=false -trimpath -tags netrix_ui -o "$BIN" ./cmd/netrix
           "$BIN" version
           python tests/foundation/smoke.py "$BIN"
+      - name: Candidate dependency tests
+        if: runner.os == 'Linux'
+        working-directory: tests/foundation/qualification
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go mod verify
+          go test -mod=readonly -count=1 -v ./...
+          go test -mod=readonly -count=1 github.com/sergle/radius/v2
+          git diff --exit-code -- go.mod go.sum
       - name: Reproducible build and dependency scan
         if: runner.os == 'Linux'
         env:

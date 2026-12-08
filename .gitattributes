@@ -1,0 +1,6 @@
+/cmd/** text eol=lf
+/internal/** text eol=lf
+/web/** text eol=lf
+/tests/foundation/** text eol=lf
+/.github/workflows/netrix-foundation.yml text eol=lf
+/go.mod text eol=lf
