@@ -167,13 +167,15 @@ func ServeWithHealth(ctx context.Context, ln net.Listener, log, access *slog.Log
 }
 
 func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog.Logger, dropped func() uint64, jobs *background.Service) error {
-	defer ln.Close()
+	listener := limitConnections(ln, maxLocalConnections)
+	defer listener.Close()
 	life := lifecycle.Create()
 	if err := life.Start(ctx, nil); err != nil {
 		return err
 	}
 	srv := &http.Server{
 		Handler:           AccessHandler(loopbackHost(handlerWithBackground(dropped, life, jobs)), access),
+		ConnState:         listener.connState,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
@@ -181,7 +183,7 @@ func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog
 		MaxHeaderBytes:    8192,
 	}
 	result := make(chan error, 1)
-	go func() { result <- srv.Serve(ln) }()
+	go func() { result <- srv.Serve(listener) }()
 	log.Info("HTTP listener started", "event", "http.started", "address", ln.Addr().String())
 	select {
 	case err := <-result:

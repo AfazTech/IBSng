@@ -69,9 +69,14 @@ func TestServeLifecycle(t *testing.T) {
 	go func() {
 		result <- Serve(ctx, ln, slog.New(slog.NewJSONHandler(io.Discard, nil)), slog.New(slog.NewJSONHandler(io.Discard, nil)))
 	}()
-	client := &http.Client{Timeout: 2 * time.Second}
+	transport := &http.Transport{}
+	defer transport.CloseIdleConnections()
+	client := &http.Client{Timeout: 2 * time.Second, Transport: transport}
 	resp, err := client.Get("http://" + ln.Addr().String() + "/health/live")
 	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := io.Copy(io.Discard, resp.Body); err != nil {
 		t.Fatal(err)
 	}
 	_ = resp.Body.Close()
@@ -85,6 +90,9 @@ func TestServeLifecycle(t *testing.T) {
 	req.Host = "foundation.invalid"
 	blocked, err := client.Do(req)
 	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := io.Copy(io.Discard, blocked.Body); err != nil {
 		t.Fatal(err)
 	}
 	_ = blocked.Body.Close()
