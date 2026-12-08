@@ -51,6 +51,16 @@ func TestStoredRows(t *testing.T) {
 	}
 }
 
+func TestStoredListRejectsInvalidMemoizedAddress(t *testing.T) {
+	value := "(lS'" + strings.Repeat("x", 12<<10) + "'\np1\na" + strings.Repeat("g1\na", 255) + "."
+	for _, key := range []string{"RADIUS_SERVER_BIND_IP", "FASTDIAL_PREFIX"} {
+		snapshot, err := DecodeStoredRows([]StoredRow{{Key: key, Value: value}}, true)
+		if !errors.Is(err, ErrInvalid) || len(snapshot.Keys()) != 0 {
+			t.Fatalf("%s: expected atomic rejection, got %v", key, err)
+		}
+	}
+}
+
 func TestPythonString(t *testing.T) {
 	for _, c := range []struct{ in, out string }{
 		{"'a\\'b'", "a'b"}, {"\"a'b\"", "a'b"}, {"'\\\\'", "\\"}, {"'\\x41\\101'", "AA"}, {"'\\xD8\\xA7'", "ا"}, {"'\\t\\r\\n'", "\t\r\n"},

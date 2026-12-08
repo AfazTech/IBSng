@@ -54,6 +54,11 @@ func DecodeStoredRows(rows []StoredRow, defaults bool) (Snapshot, error) {
 				}
 			}
 		}
+		// Memo references can repeat a long string without repeating its
+		// serialized bytes. Validate lists before expanding them into JSON.
+		if addresses, ok := v.([]string); ok && (d.Kind != "ips" || !validIPList(addresses)) {
+			return Snapshot{}, ErrInvalid
+		}
 		raw, err := json.Marshal(v)
 		if err != nil || !valid(d.Kind, raw) {
 			return Snapshot{}, ErrInvalid

@@ -57,3 +57,7 @@ Remaining later-phase responsibilities retain their original acceptance criteria
 ## Normalized configuration test evidence
 
 At the commit containing this checkpoint, the 75 configuration references in the [per-ID table](p01-review/config-implementation.jsonl) match their pinned source blob hashes and cover 52 distinct catalog keys. Every non-secret key passed default lookup, explicit normalized JSON round-trip and null rejection. The secret key passed exclusion and rejection without value disclosure. Five race-test runs and vet passed for the package, at 93.3% statement coverage. These assertions verify the normalized import contract. Legacy call-site behavior and activation remain open.
+
+## Stored-settings expansion guard
+
+The settings importer now validates decoded IP lists before JSON serialization. This prevents a short pickle containing repeated memo references from expanding an invalid long value into a much larger JSON document. The regression fixture repeats a single 12 KiB string 256 times and confirms atomic rejection for both an IP-list key and a scalar key. Existing fixture coverage exercises valid memoized IPs. Five package race runs passed at 93.0% statement coverage, and tagged repository vet passed.

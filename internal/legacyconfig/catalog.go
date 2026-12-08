@@ -144,16 +144,20 @@ func valid(kind string, v json.RawMessage) bool {
 		if json.Unmarshal(v, &a) != nil || len(a) > 256 {
 			return false
 		}
-		for _, s := range a {
-			ip, err := netip.ParseAddr(s)
-			if err != nil || ip.Zone() != "" {
-				return false
-			}
-		}
-		return true
+		return validIPList(a)
 	default:
 		return false
 	}
+}
+
+func validIPList(addresses []string) bool {
+	for _, address := range addresses {
+		ip, err := netip.ParseAddr(address)
+		if err != nil || ip.Zone() != "" {
+			return false
+		}
+	}
+	return true
 }
 
 func (s Snapshot) checkRelations() error {
