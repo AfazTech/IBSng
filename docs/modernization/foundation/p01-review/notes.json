@@ -1,0 +1,559 @@
+{
+  "named": {
+    "LEG-0001": [
+      "NO_LOGIN initially true; server.startServer then setStartTime and unSetNoLoginFlag before post-init; shutdown reblocks first.",
+      "Fail-closed admission and lifecycle readiness; test pre-start, post-init failure, shutdown. Current liveness is not admission."
+    ],
+    "LEG-0002": [
+      "Callbacks appended; registration order; catches each exception and continues.",
+      "Ordered typed hooks, required vs optional failure policy; success/fail/success tests."
+    ],
+    "LEG-0003": [
+      "Block admission, shut down users, set shutdown flag, stop RADIUS/XML-RPC, drain workers 10s, DB shutdown, drain workers 30s, exit.",
+      "Ordered bounded drain; context cancellation and session/durable jobs; HTTP-only shutdown is partial."
+    ],
+    "LEG-0004": [
+      "START_TIME set after server start, before post-init.",
+      "Expose startup instant and monotonic uptime; compare transition."
+    ],
+    "LEG-0005": [
+      "STARTING true, SUCCESSFUL_START false until post-init loop finishes; swallowed callback failures can still report success.",
+      "Explicit starting/ready/degraded/stopping, required failure cannot report ready."
+    ],
+    "LEG-0006": [
+      "sys.excepthook logs exception type/value and full traceback, installed after post-init.",
+      "Redacted panic/error capture, stack policy and canary test."
+    ],
+    "LEG-0018": [
+      "auth_packets int starts zero when RADIUS enabled, incremented by avg() after handler.",
+      "Typed auth handled counter; duplicates not denominator."
+    ],
+    "LEG-0019": [
+      "Auth duplicate count increments when request list finds request; finished duplicate reuses reply.",
+      "Separate duplicate count; in-flight and completed tests."
+    ],
+    "LEG-0020": [
+      "auth_avg_response_time seconds cumulative handler duration average using auth_packets.",
+      "Known durations/denominator, monotonic timer."
+    ],
+    "LEG-0021": [
+      "auth_max_response_time seconds max, initially zero.",
+      "High-water metric; controlled durations."
+    ],
+    "LEG-0022": [
+      "acct_packets int initially zero when enabled, incremented after handler by avg().",
+      "Accounting handled counter; not evidence of durable acceptance."
+    ],
+    "LEG-0023": [
+      "acct_duplicate_packets increments on duplicate lookup before reply reuse.",
+      "Separate accounting duplicate metric and idempotent semantics."
+    ],
+    "LEG-0024": [
+      "acct_avg_response_time cumulative seconds mean with acct_packets denominator.",
+      "Known durations and duplicates."
+    ],
+    "LEG-0025": [
+      "acct_max_response_time maximum completed handler duration.",
+      "Independent high-water metric."
+    ],
+    "LEG-0033": [
+      "LOG_RADIUS_REQUESTS checked before duplicate lookup; logs direction/code/endpoint/id/all attributes.",
+      "Incoming diagnostics toggle; safe metadata only, no raw attributes."
+    ],
+    "LEG-0034": [
+      "LOG_RADIUS_RESPONSES checked after response caching and before send; logs all reply attributes.",
+      "Independent outgoing toggle, correlation, redact secrets."
+    ],
+    "LEG-0035": [
+      "Codes 1,2,3,4,5,11,12,13,40,41,42 mapped; fallback Unknown.",
+      "Exact legacy labels and modern additions separate."
+    ],
+    "LEG-0036": [
+      "Handler duration excludes reply creation, metric/log/cache/send; mean/max before reply send.",
+      "Same metric boundary plus end-to-end timer; durable accounting before ACK."
+    ],
+    "LEG-0050": [
+      "LOWLOAD_JOBS schedules 04:01:05 local, not comment 04:30.",
+      "Timezone-aware default and DST tests."
+    ],
+    "LEG-0051": [
+      "MIDNIGHT_JOBS schedules 00:01:05 local, not exact midnight.",
+      "Explicit timezone and default."
+    ],
+    "LEG-0052": [
+      "Compare persisted last-run epoch with local midnight approximation; catch up previous day on startup; save timestamp after jobs.",
+      "Persistent catch-up, idempotent leases; yesterday/today/restart/DST."
+    ],
+    "LEG-0053": [
+      "Callbacks in order, catch each failure, still update last run; normal invocation schedules next before jobs.",
+      "Separate last-attempt/last-success, failure isolation and durable retries."
+    ],
+    "LEG-0054": [
+      "Mode 0 schedules first execution after interval only.",
+      "Fake-clock, positive interval tests."
+    ],
+    "LEG-0055": [
+      "Mode 1 executes ev.run asynchronously on event wrapper then schedules interval; does not call run_startup.",
+      "Bounded async startup, overlap policy and ordering."
+    ],
+    "LEG-0056": [
+      "Mode 2 synchronous ev.run before schedule; exception can interrupt startup registration.",
+      "Required/optional policy and startup barrier."
+    ],
+    "LEG-0057": [
+      "register checks PeriodicEvent type; append and immediate scheduling if initialized; no explicit duplicate/interval validation.",
+      "Typed registration, duplicate/interval bounds, before/after init tests."
+    ],
+    "LEG-0058": [
+      "unRegister marks slot None; queued invocation returns; running job not interrupted; missing logs.",
+      "Cancellation token/drain; race tests queued/running/missing."
+    ],
+    "LEG-0059": [
+      "runEvent catches callback error and schedules again after completion.",
+      "Fixed-delay recurrence and error isolation."
+    ],
+    "LEG-0063": [
+      "DEBUG_LEVEL=3; 0..4, level 4 thread trace with arguments.",
+      "Safe log levels, expiring debug, no raw args; reload tests."
+    ],
+    "LEG-0064": [
+      "LOG_SERVER_REQUESTS=True; xmlrpcserver reads flag at request/response sites.",
+      "Per-adapter safe access diagnostics toggle."
+    ],
+    "LEG-0065": [
+      "LOG_DATABASE_QUERIES=True; ibs_db reads flag before query logging.",
+      "Sanitized fingerprints, no raw params."
+    ],
+    "LEG-0066": [
+      "LOG_EVENTS=False; event.doEvent logs callable/args when enabled.",
+      "Safe job IDs, independent toggle."
+    ],
+    "LEG-0067": [
+      "DB_POOL_DEFAULT_CONNECTIONS=3; preallocates db handles.",
+      "Typed initial size <= max, startup failure tests."
+    ],
+    "LEG-0068": [
+      "DB_POOL_MAX_CONNECTIONS=20; dbpool checks total > max before allocating, off-by-one.",
+      "Hard max, saturation and safe correction."
+    ],
+    "LEG-0069": [
+      "DB_POOL_MAX_RELEASE_TIME=3600s; dbpool uses allocation timestamp to detect held handles.",
+      "Active lease age vs idle timeout, safe handling of in-flight transactions."
+    ],
+    "LEG-0070": [
+      "DB_POOL_CHECK_INTERVAL=60s; DBPoolCheck startup mode 1.",
+      "Configurable cadence and health, fake clock."
+    ],
+    "LEG-0071": [
+      "THREAD_POOL_DEFAULT_SIZE=7; precreates workers.",
+      "Validated initial capacity, startup/saturation."
+    ],
+    "LEG-0072": [
+      "MAX_SERVER_THREADS=4; server wrapper usage limit captured at init.",
+      "Bound API workers; reload vs restart."
+    ],
+    "LEG-0073": [
+      "MAX_EVENT_THREADS=4; event wrapper limit.",
+      "Bound event workers and queue."
+    ],
+    "LEG-0074": [
+      "MAX_OTHER_THREADS=6; default main wrapper limit.",
+      "Bound main/background execution."
+    ],
+    "LEG-0075": [
+      "MAX_RADIUS_THREADS=5; wrapper serves RADIUS loop and requests.",
+      "Reserve transport capacity; bound RADIUS admission."
+    ],
+    "LEG-0076": [
+      "THREAD_POOL_MAX_SIZE=30; allocate only when in_use below limit.",
+      "Global cap, explicit backpressure."
+    ],
+    "LEG-0077": [
+      "THREAD_POOL_MAX_RELEASE_TIME=600; no direct defs-qualified reader found in pinned source search.",
+      "Preserve import key; trace indirect use, decide safe age semantics; not declared obsolete."
+    ],
+    "LEG-0370": [
+      "FASTDIAL_PREFIX empty default; fast_dial checks prefix then parses remaining number as index.",
+      "Typed setting; empty/nonempty/malformed and lookup tests."
+    ],
+    "LEG-0371": [
+      "Upgrade adds RADIUS_SERVER_CLEANUP_TIME=20 and empty FASTDIAL_PREFIX; defaults Python source contains both; fresh SQL differs.",
+      "Canonical fresh/upgrade schema; safe typed decoder, missing/duplicate tests."
+    ],
+    "LEG-0598": [
+      "Preallocated reusable workers expand below cap, reject shutdown/no capacity, release callback; bounded shutdown waits.",
+      "Bounded pool, reject admission during drain; reuse/failure/saturation tests."
+    ],
+    "LEG-0599": [
+      "Wrapper FIFO queues only when usage > limit (one extra), unbounded queue; checker every 300s logs age >60s with arguments.",
+      "Hard class limit/bounded queue and safe age metric; race/shutdown tests."
+    ],
+    "LEG-0603": [
+      "Typed stat map; inc/max locked, avg increments count; getStats updates uptime, Linux RSS and load, returns mutable map.",
+      "Immutable snapshot, thread safety, exact units and availability; legacy adapter."
+    ]
+  },
+  "families": {
+    "core/main.py": [
+      "kernel",
+      "Lifecycle flags, initialization, callbacks, ordered shutdown, exception hook",
+      "Readiness and ordered drain, mandatory dependency failures"
+    ],
+    "core/debug/thread_debug.py": [
+      "logging",
+      "Highest debug level traces Python calls with raw args to thread-specific files",
+      "Opt-in bounded redacted diagnostics, never raw arguments"
+    ],
+    "core/defs.py": [
+      "config",
+      "Constants and DB loader override globals",
+      "Typed defaults, validated snapshot and reload policy"
+    ],
+    "core/defs_lib/defs_defaults.py": [
+      "config",
+      "Canonical defaults for listeners, RADIUS, sessions, audit, snapshots, fast dial",
+      "Typed setting owners, migration/default/override checks; no plaintext credential defaults"
+    ],
+    "core/defs_lib/defs_loader.py": [
+      "config",
+      "Load defs rows, construct typed variables, override global dictionary",
+      "Atomic validated snapshot, duplicate/unknown rejection"
+    ],
+    "core/defs_lib/def_var.py": [
+      "config",
+      "Pickled persisted values; int/bool/string/list casts, SQL query building",
+      "Primitive-only decoding, never executable pickle, parameterized DB"
+    ],
+    "core/defs_lib/defs_actions.py": [
+      "config",
+      "Validate all names and casts, transaction update, reload",
+      "Atomic multi-key updates and rollback"
+    ],
+    "core/defs_lib/defs_handler.py": [
+      "config",
+      "ibs_defs.getAllDefs/saveDefs ADMIN + CHANGE IBS DEFINITIONS, sorted name/value list",
+      "Legacy RPC permission and shape, negative tests P07"
+    ],
+    "core/defs_lib/defs_main.py": [
+      "config",
+      "Register handler/action manager",
+      "Static built-in registration"
+    ],
+    "core/defs_lib/defs2sql.py": [
+      "migration",
+      "Import Python definitions and generate insert/update SQL; -i/-u CLI",
+      "Safe offline typed import/export, no arbitrary Python execution"
+    ],
+    "core/event/event.py": [
+      "scheduler",
+      "Timed list, priority 100 main-thread shutdown, priority <10 event wrapper else main, remove by callable/args",
+      "Deterministic priority queue, cancellation and same-time order tests"
+    ],
+    "core/event/daily_events.py": [
+      "scheduler",
+      "Daily callbacks, persisted state, local clock/catch-up",
+      "Timezone and durable attempt/success, missed-day and DST"
+    ],
+    "core/event/periodic_events.py": [
+      "scheduler",
+      "Modes, registration, cancellation and fixed delay reschedule",
+      "Bounded dispatch, fake clock, overlap and cancellation"
+    ],
+    "core/threadpool/threadpool.py": [
+      "workers",
+      "Reusable pool and cap, shutdown rejection and callbacks",
+      "Bounded goroutines, cancellation, failure isolation"
+    ],
+    "core/threadpool/thread_main.py": [
+      "workers",
+      "Four named wrappers and periodic checker",
+      "Class routing and reserved transport capacity"
+    ],
+    "core/threadpool/twrapper.py": [
+      "workers",
+      "FIFO, usage count and release dispatch; limit off-by-one",
+      "Hard bounds, backpressure and race tests"
+    ],
+    "core/threadpool/twrapper_checker.py": [
+      "workers",
+      "Checks all wrappers every 5 min, logs jobs >60s and dump",
+      "Safe age metrics and bounded diagnostics"
+    ],
+    "core/stats/stat_keeper.py": [
+      "metrics",
+      "Counter, max, mean, uptime, process RSS/load",
+      "Thread-safe immutable snapshot, units and optional availability"
+    ],
+    "radius_server/rad_main.py": [
+      "metrics",
+      "Eight counters/timers, listener and dictionaries",
+      "Metric contracts; P04 wire/dictionaries"
+    ],
+    "radius_server/rad_server.py": [
+      "metrics",
+      "Packet labels, logs, duplicate count, mean/max timing",
+      "Redaction, correlation and precise metric boundaries"
+    ],
+    "core/lib/IPy.py": [
+      "netaddr",
+      "Address parsing/version/prefix/masks/format/network/broadcast/reverse DNS/index/containment/arithmetic",
+      "net/netip adapter; IPv4/IPv6, malformed masks, reverse DNS, bounds"
+    ],
+    "core/lib/iplib.py": [
+      "netaddr",
+      "Validity, inclusion, normalization, IPv4-only single address, enumeration",
+      "netip with legacy validation and bounded/streamed enumeration"
+    ],
+    "core/lib/maclib.py": [
+      "netaddr",
+      "Six colon-separated hex octets, case-insensitive",
+      "Validate form and normalization"
+    ],
+    "core/lib/general.py": [
+      "validation",
+      "Name/SQL/HTML escaping, conversions, email, XML-RPC list, bool/operator, dynamic import",
+      "Typed validation, parameters, context escaping and no runtime imports"
+    ],
+    "core/lib/date.py": [
+      "calendar",
+      "Relative units, absolute Gregorian/Jalali parsing/conversion, formatting/epoch",
+      "Timezone, calendar and exact financial/report fixtures"
+    ],
+    "core/lib/jalali.py": [
+      "calendar",
+      "Gregorian/Jalali date tuples/conversions",
+      "Roundtrip/leap golden cases"
+    ],
+    "core/lib/time_lib.py": [
+      "calendar",
+      "Local epoch/DB/RADIUS time, clock normalization, month boundary, duration",
+      "UTC/DST and 24-prefix/60 boundary compatibility"
+    ],
+    "core/lib/day_of_week.py": [
+      "calendar",
+      "Monday=0 through Sunday=6, case-sensitive names, overlap",
+      "Typed weekdays and invalid input"
+    ],
+    "core/lib/interval.py": [
+      "calendar",
+      "Day membership, start-inclusive/end-exclusive and overlap",
+      "Billing time window/DST tests"
+    ],
+    "core/lib/ibs_states.py": [
+      "state",
+      "Read state by name, missing raises, DB update before cached value",
+      "Typed durable state and parameterized atomic updates"
+    ],
+    "core/lib/ranges.py": [
+      "ranges",
+      "Numeric range parsing, iteration, indexing, length, padding",
+      "Bounded parser with ordering/padding/invalid fixtures"
+    ],
+    "core/lib/multi_strs.py": [
+      "ranges",
+      "Literal and range expansion, indexing/slicing/iteration",
+      "Bounded expansion and exact ordering"
+    ],
+    "core/lib/sort.py": [
+      "sorting",
+      "List/dict sorting by index, post-text expression, value key and conversions",
+      "Explicit typed comparator, tie/order/null fixtures; never eval arbitrary expression"
+    ],
+    "core/lib/report_lib.py": [
+      "reports",
+      "Pagination from/to >=0, to <=50*1024*1024, span <=3000; repair conditions",
+      "Typed pagination and legacy wire filters"
+    ],
+    "core/lib/password_lib.py": [
+      "credentials",
+      "Password modes, allowed alphabet, md5crypt comparison, weak PRNG salt/generation",
+      "CSPRNG new secrets, legacy verification only"
+    ],
+    "core/lib/digest.py": [
+      "credentials",
+      "Digest A1/HA1/response",
+      "Protocol fixtures, not new admin hashing"
+    ],
+    "core/lib/mschap/U32.py": [
+      "credentials",
+      "Unsigned 32-bit arithmetic/bitwise helpers",
+      "Audited uint32 operations and known-answer/overflow"
+    ],
+    "core/lib/mschap/des.py": [
+      "credentials",
+      "DES encryption/decryption, 56/64-bit keys/parity",
+      "Qualified protocol-only primitives and known-answer vectors"
+    ],
+    "core/lib/mschap/des_c.py": [
+      "credentials",
+      "DES permutation, block conversion, key schedule",
+      "Replace primitive, not copy implementation; wire vectors"
+    ],
+    "core/lib/mschap/des_data.py": [
+      "credentials",
+      "Legacy static DES implementation tables",
+      "No-copy primitive replacement, known-answer and provenance"
+    ],
+    "core/lib/mschap/md4.py": [
+      "credentials",
+      "MD4 state update/copy/digest and round functions",
+      "Protocol-only MD4 for NT hash; RFC vectors"
+    ],
+    "core/lib/mschap/mppe.py": [
+      "credentials",
+      "MPPE master/asymmetric keys, salts, RADIUS encryption and xor",
+      "RFC/vendor fixtures, secure salts, no key logs"
+    ],
+    "core/lib/mschap/mschap.py": [
+      "credentials",
+      "MSCHAP v1/v2 NT response, authenticator, LM/NT hash",
+      "RFC/legacy wire fixtures, scope weak methods"
+    ],
+    "core/lib/mschap/utils.py": [
+      "credentials",
+      "Byte/hex/decimal/binary/Unicode conversions",
+      "Exact byte encoding and malformed input"
+    ],
+    "core/lib/snmp.py": [
+      "snmp",
+      "Client pool, agent/community, typed set, walk, OID and errors",
+      "Bounded v1/v2c interoperability and redaction"
+    ],
+    "core/lib/pysnmp/asn1.py": [
+      "snmp",
+      "BER tags/length and ASN.1 INTEGER, counters, sequence, OID, IP, NULL",
+      "Qualified codec; golden and malformed length/overflow"
+    ],
+    "core/lib/pysnmp/asynrole.py": [
+      "snmp",
+      "Async manager/agent send/read/connect/close/error callbacks",
+      "Context-aware bounded UDP transport and trace callers"
+    ],
+    "core/lib/pysnmp/bulkrole.py": [
+      "snmp",
+      "Bulk manager collection and dispatch",
+      "Bounded batches, order/correlation and partial failure"
+    ],
+    "core/lib/pysnmp/error.py": [
+      "snmp",
+      "Generic protocol exception formatting",
+      "Typed errors and safe diagnostics"
+    ],
+    "core/lib/pysnmp/role.py": [
+      "snmp",
+      "Manager/agent UDP sockets, synchronous send/receive/close",
+      "Peer validation, timeouts and cleanup"
+    ],
+    "core/lib/pysnmp/v1.py": [
+      "snmp",
+      "SNMP v1 object/varbind, request/reply/trap and encoding/decoding",
+      "Golden v1 packet, IDs, errors and malformed input"
+    ],
+    "core/lib/pysnmp/v2c.py": [
+      "snmp",
+      "v2c reply/request and GETBULK codecs",
+      "Golden v2c and bulk bounds"
+    ],
+    "core/lib/asterisk/manager.py": [
+      "integration",
+      "AMI per-action connect/login/command/close, action ID, CRLF and timeout",
+      "Authenticated bounded adapter, response correlation and safe errors"
+    ],
+    "core/lib/rsh.py": [
+      "integration",
+      "RSH launcher semaphore default 3, stderr becomes exception, read until EOF",
+      "Authorized bounded device operation, safe allowlist, unresolved insecure mode blocks release"
+    ],
+    "db/defs.sql": [
+      "migration",
+      "Fresh-install settings SQL",
+      "Canonical typed settings seeds and safe migration"
+    ],
+    "db/from_A1.23_upgrade.sql": [
+      "migration",
+      "Upgrade adds missing cleanup/fast dial settings",
+      "Idempotent migration and fresh/upgrade equivalence"
+    ]
+  },
+  "configGroups": {
+    "debug": [
+      "DEBUG_THREADS",
+      "DEBUG_ALL",
+      "DEBUG_WARNINGS",
+      "DEBUG_ERRORS",
+      "DEBUG_NOTHING",
+      "DEBUG_LEVEL"
+    ],
+    "logging": [
+      "LOG_RADIUS_REQUESTS",
+      "LOG_RADIUS_RESPONSES",
+      "LOG_SERVER_REQUESTS",
+      "LOG_DATABASE_QUERIES",
+      "LOG_EVENTS"
+    ],
+    "paths": [
+      "IBS_ROOT",
+      "IBS_CORE",
+      "IBS_ADDONS"
+    ],
+    "database": [
+      "DB_POOL_DEFAULT_CONNECTIONS",
+      "DB_POOL_MAX_CONNECTIONS",
+      "DB_POOL_MAX_RELEASE_TIME",
+      "DB_POOL_CHECK_INTERVAL",
+      "POSTGRES_MAGIC_NUMBER"
+    ],
+    "workers": [
+      "THREAD_POOL_DEFAULT_SIZE",
+      "MAX_SERVER_THREADS",
+      "MAX_EVENT_THREADS",
+      "MAX_OTHER_THREADS",
+      "MAX_RADIUS_THREADS",
+      "THREAD_POOL_MAX_SIZE",
+      "THREAD_POOL_MAX_RELEASE_TIME"
+    ],
+    "billing": [
+      "MAXLONG",
+      "FASTDIAL_PREFIX"
+    ],
+    "bandwidth": [
+      "BW_IPTABLES_COMMAND",
+      "BW_TC_COMMAND"
+    ],
+    "sessions": [
+      "CHECK_ONLINE_INTERVAL",
+      "CHECK_ONLINE_MAX_FAILS",
+      "KILL_USERS_ON_SHUTDOWN",
+      "KILL_USERS_SHUTDOWN_WAIT_TIME",
+      "MAX_USER_POOL_SIZE"
+    ],
+    "xmlrpc": [
+      "IBS_SERVER_IP",
+      "IBS_SERVER_PORT",
+      "TRUSTED_CLIENTS"
+    ],
+    "radius": [
+      "RADIUS_SERVER_ACCT_PORT",
+      "RADIUS_SERVER_AUTH_PORT",
+      "RADIUS_SERVER_BIND_IP",
+      "RADIUS_SERVER_CLEANUP_TIME",
+      "RADIUS_SERVER_ENABLED"
+    ],
+    "monitoring": [
+      "REALTIME_BW_SNAPSHOT_HOURS",
+      "REALTIME_BW_SNAPSHOT_INTERVAL",
+      "REALTIME_ONLINES_SNAPSHOT_HOURS",
+      "REALTIME_ONLINES_SNAPSHOT_INTERVAL",
+      "SNAPSHOT_BW_INTERVAL",
+      "SNAPSHOT_ONLINES_INTERVAL"
+    ],
+    "integrations": [
+      "IAS_ENABLED",
+      "WEB_ANALYZER_PASSWORD"
+    ],
+    "audit": [
+      "USER_AUDIT_LOG"
+    ]
+  },
+  "scope": "48 named source observations; family contract routing for static screening, not individual semantic or runtime proof; no final disposition."
+}
