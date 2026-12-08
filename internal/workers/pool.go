@@ -28,14 +28,14 @@ var (
 )
 
 type Limits struct {
-	Global int `json:"global"`
-	Initial int `json:"initial"`
+	Global            int `json:"global"`
+	Initial           int `json:"initial"`
 	MaxReleaseSeconds int `json:"max_release_seconds"`
-	Main   int `json:"main"`
-	Server int `json:"server"`
-	Event  int `json:"event"`
-	Radius int `json:"radius"`
-	Queue  int `json:"queue"`
+	Main              int `json:"main"`
+	Server            int `json:"server"`
+	Event             int `json:"event"`
+	Radius            int `json:"radius"`
+	Queue             int `json:"queue"`
 }
 
 func DefaultLimits() Limits {
@@ -72,19 +72,19 @@ type item struct {
 }
 
 type ClassStatus struct {
-	Running int `json:"running"`
-	Queued int `json:"queued"`
+	Running      int   `json:"running"`
+	Queued       int   `json:"queued"`
 	OldestWaitMS int64 `json:"oldest_wait_ms"`
-	OldestRunMS int64 `json:"oldest_run_ms"`
-	Stale int `json:"stale"`
+	OldestRunMS  int64 `json:"oldest_run_ms"`
+	Stale        int   `json:"stale"`
 }
 
 type Snapshot struct {
-	Allocated int
-	Idle int
-	Stale int
-	OldestRun time.Duration
-	Classes map[Class]ClassStatus
+	Allocated  int
+	Idle       int
+	Stale      int
+	OldestRun  time.Duration
+	Classes    map[Class]ClassStatus
 	Running    int
 	Queued     int
 	Rejected   uint64
@@ -95,15 +95,15 @@ type Snapshot struct {
 }
 
 type worker struct {
-	work chan item
+	work    chan item
 	started time.Time
-	class Class
+	class   Class
 }
 
 type Pool struct {
-	now func() time.Time
-	idle []*worker
-	active map[*worker]bool
+	now       func() time.Time
+	idle      []*worker
+	active    map[*worker]bool
 	allocated int
 	mu        sync.Mutex
 	limits    Limits
@@ -119,17 +119,19 @@ type Pool struct {
 }
 
 func New(l Limits) (*Pool, error) {
-	return newPool(l,time.Now)
+	return newPool(l, time.Now)
 }
 
-func newPool(l Limits,now func()time.Time)(*Pool,error){
-	if !l.validate() || now==nil {
+func newPool(l Limits, now func() time.Time) (*Pool, error) {
+	if !l.validate() || now == nil {
 		return nil, ErrConfig
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	p:=&Pool{limits: l, caps: map[Class]int{Main: l.Main, Server: l.Server, Event: l.Event, Radius: l.Radius}, running: make(map[Class]int), ctx: ctx, cancel: cancel, done: make(chan struct{}), accepting: true, now:now,active:make(map[*worker]bool)}
-	for i:=0;i<l.Initial;i++ {p.idle=append(p.idle,p.createWorker())}
-	return p,nil
+	p := &Pool{limits: l, caps: map[Class]int{Main: l.Main, Server: l.Server, Event: l.Event, Radius: l.Radius}, running: make(map[Class]int), ctx: ctx, cancel: cancel, done: make(chan struct{}), accepting: true, now: now, active: make(map[*worker]bool)}
+	for i := 0; i < l.Initial; i++ {
+		p.idle = append(p.idle, p.createWorker())
+	}
+	return p, nil
 }
 
 // Submit either reserves a running slot, enqueues once, or returns an explicit
@@ -165,7 +167,7 @@ func (p *Pool) Submit(ctx context.Context, class Class, task Task) (<-chan error
 }
 
 func (p *Pool) canRun(class Class) bool {
-	return p.total < p.limits.Global && p.running[class] < p.caps[class] && (len(p.idle)>0 || p.allocated<p.limits.Global)
+	return p.total < p.limits.Global && p.running[class] < p.caps[class] && (len(p.idle) > 0 || p.allocated < p.limits.Global)
 }
 
 // dispatch preserves FIFO within a class without head-of-line blocking
@@ -193,19 +195,19 @@ func (p *Pool) dispatch() {
 }
 
 // createWorker and launch hold mu (or run before publishing the pool).
-func (p *Pool) createWorker()*worker{
-	w:=&worker{work:make(chan item,1)}
+func (p *Pool) createWorker() *worker {
+	w := &worker{work: make(chan item, 1)}
 	p.allocated++
-	go func(){
-		defer func(){
+	go func() {
+		defer func() {
 			p.mu.Lock()
 			defer p.mu.Unlock()
 			p.allocated--
 			p.dispatch()
 			p.finish()
 		}()
-		for v:=range w.work{
-			p.runWorker(w,v)
+		for v := range w.work {
+			p.runWorker(w, v)
 		}
 	}()
 	return w
@@ -213,47 +215,54 @@ func (p *Pool) createWorker()*worker{
 
 func (p *Pool) launch(v item) {
 	var w *worker
-	if n:=len(p.idle);n>0{
-		w=p.idle[n-1]
-		p.idle[n-1]=nil
-		p.idle=p.idle[:n-1]
-	}else{w=p.createWorker()}
-	w.started=p.now()
-	w.class=v.class
-	p.active[w]=true
+	if n := len(p.idle); n > 0 {
+		w = p.idle[n-1]
+		p.idle[n-1] = nil
+		p.idle = p.idle[:n-1]
+	} else {
+		w = p.createWorker()
+	}
+	w.started = p.now()
+	w.class = v.class
+	p.active[w] = true
 	p.total++
 	p.running[v.class]++
-	w.work<-v
+	w.work <- v
 }
 
-func(p *Pool)runWorker(w *worker,v item){
-	ctx,cancel:=context.WithCancel(v.ctx)
-	stop:=context.AfterFunc(p.ctx,cancel)
-	if p.ctx.Err()!=nil{cancel()}
+func (p *Pool) runWorker(w *worker, v item) {
+	ctx, cancel := context.WithCancel(v.ctx)
+	stop := context.AfterFunc(p.ctx, cancel)
+	if p.ctx.Err() != nil {
+		cancel()
+	}
 	// A callback invoking runtime.Goexit also unwinds defers. It must not
 	// strand an admission slot or leave an accepted task without a result.
-	err:=ErrPanic
-	returned:=false
-	defer func(){
+	err := ErrPanic
+	returned := false
+	defer func() {
 		stop()
 		cancel()
 		p.mu.Lock()
 		defer p.mu.Unlock()
 		p.total--
 		p.running[v.class]--
-		delete(p.active,w)
-		if returned{
-			p.idle=append(p.idle,w)
-		}else{
+		delete(p.active, w)
+		if returned {
+			p.idle = append(p.idle, w)
+		} else {
 			// This worker is exiting; reserve replacement capacity now.
 			// Its final defer accounts for the worker itself.
 		}
-		p.complete(v,err)
-		if returned{p.dispatch();p.finish()}
+		p.complete(v, err)
+		if returned {
+			p.dispatch()
+			p.finish()
+		}
 		// If Goexit unwinds the worker, the outer defer dispatches.
 	}()
-	err=execute(ctx,v.task)
-	returned=true
+	err = execute(ctx, v.task)
+	returned = true
 }
 
 func execute(ctx context.Context, task Task) (err error) {
@@ -285,9 +294,13 @@ func (p *Pool) complete(v item, err error) {
 
 func (p *Pool) finish() {
 	if !p.accepting && p.total == 0 && len(p.queue) == 0 {
-		for _,w:=range p.idle {close(w.work)}
-		p.idle=nil
-		if p.allocated!=0{return}
+		for _, w := range p.idle {
+			close(w.work)
+		}
+		p.idle = nil
+		if p.allocated != 0 {
+			return
+		}
 		select {
 		case <-p.done:
 		default:
@@ -326,26 +339,31 @@ func (p *Pool) Snapshot() Snapshot {
 	s.Running = p.total
 	s.Queued = len(p.queue)
 	s.Accepting = p.accepting
-	now:=p.now()
-	s.Allocated=p.allocated
-	s.Idle=len(p.idle)
-	s.Classes=make(map[Class]ClassStatus,len(p.caps))
-	for c:=range p.caps{s.Classes[c]=ClassStatus{Running:p.running[c]}}
-	for _,v:=range p.queue{
-		age:=max(now.Sub(v.queued),0)
-		c:=s.Classes[v.class]
-		c.Queued++
-		c.OldestWaitMS=max(c.OldestWaitMS,age.Milliseconds())
-		s.OldestWait=max(s.OldestWait,age)
-		s.Classes[v.class]=c
+	now := p.now()
+	s.Allocated = p.allocated
+	s.Idle = len(p.idle)
+	s.Classes = make(map[Class]ClassStatus, len(p.caps))
+	for c := range p.caps {
+		s.Classes[c] = ClassStatus{Running: p.running[c]}
 	}
-	for w:=range p.active{
-		age:=max(now.Sub(w.started),0)
-		c:=s.Classes[w.class]
-		c.OldestRunMS=max(c.OldestRunMS,age.Milliseconds())
-		s.OldestRun=max(s.OldestRun,age)
-		if p.limits.MaxReleaseSeconds>0&&age>time.Duration(p.limits.MaxReleaseSeconds)*time.Second{c.Stale++;s.Stale++}
-		s.Classes[w.class]=c
+	for _, v := range p.queue {
+		age := max(now.Sub(v.queued), 0)
+		c := s.Classes[v.class]
+		c.Queued++
+		c.OldestWaitMS = max(c.OldestWaitMS, age.Milliseconds())
+		s.OldestWait = max(s.OldestWait, age)
+		s.Classes[v.class] = c
+	}
+	for w := range p.active {
+		age := max(now.Sub(w.started), 0)
+		c := s.Classes[w.class]
+		c.OldestRunMS = max(c.OldestRunMS, age.Milliseconds())
+		s.OldestRun = max(s.OldestRun, age)
+		if p.limits.MaxReleaseSeconds > 0 && age > time.Duration(p.limits.MaxReleaseSeconds)*time.Second {
+			c.Stale++
+			s.Stale++
+		}
+		s.Classes[w.class] = c
 	}
 	return s
 }

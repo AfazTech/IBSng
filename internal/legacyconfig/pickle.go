@@ -10,7 +10,7 @@ import (
 // StoredRow contains a defs-table value after database transport decoding.
 // Never log Value; this is not a raw SQL literal.
 type StoredRow struct {
-	Key string
+	Key   string
 	Value string
 }
 
@@ -78,8 +78,8 @@ func (p *primitiveParser) line() (string, error) {
 	if i < 0 {
 		return "", ErrInvalid
 	}
-	s := p.data[p.pos:p.pos+i]
-	p.pos += i+1
+	s := p.data[p.pos : p.pos+i]
+	p.pos += i + 1
 	return s, nil
 }
 
@@ -266,7 +266,7 @@ func pythonString(s string) (string, error) {
 			if s[i] < '0' || s[i] > '7' {
 				return "", ErrInvalid
 			}
-			j := i+1
+			j := i + 1
 			for j < len(s)-1 && j < i+3 && s[j] >= '0' && s[j] <= '7' {
 				j++
 			}
@@ -275,7 +275,7 @@ func pythonString(s string) (string, error) {
 				return "", ErrInvalid
 			}
 			out.WriteByte(byte(v))
-			i = j-1
+			i = j - 1
 		}
 	}
 	v := out.String()

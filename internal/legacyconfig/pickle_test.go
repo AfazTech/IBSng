@@ -22,7 +22,7 @@ func TestStoredRows(t *testing.T) {
 	}
 	for k, want := range map[string]string{
 		"BW_IPTABLES_COMMAND": "\"iptables\"", "FASTDIAL_PREFIX": "\"\"",
-		"RADIUS_SERVER_BIND_IP": "[\"0.0.0.0\",\"::1\",\"0.0.0.0\"]",
+		"RADIUS_SERVER_BIND_IP":   "[\"0.0.0.0\",\"::1\",\"0.0.0.0\"]",
 		"DB_POOL_MAX_CONNECTIONS": "20", "LOG_EVENTS": "true", "IAS_ENABLED": "0", "THREAD_POOL_MAX_SIZE": "30",
 	} {
 		got, ok := s.Get(k)
@@ -44,7 +44,7 @@ func TestStoredRows(t *testing.T) {
 			t.Fatal("invalid import accepted", err)
 		}
 	}
-	for _, v := range []string{"", "cfixture\nfactory\n.", "S'x'\np0\n..", "(lp0\ng0\na.", "(lp0\nI1\na.", "(lp0\nS'x'\np0\na.", "(lS'x'\na", "S'x", "I1", "L3\n.", "S'a'b'\n.", "S'\\q'\n.", "S'\\x0'\n.", "S'\\777'\n.", "g0\n.", "(lS'x'\np1025\na.", "(lS'x'\na"+strings.Repeat("S'y'\na", 256)+"."} {
+	for _, v := range []string{"", "cfixture\nfactory\n.", "S'x'\np0\n..", "(lp0\ng0\na.", "(lp0\nI1\na.", "(lp0\nS'x'\np0\na.", "(lS'x'\na", "S'x", "I1", "L3\n.", "S'a'b'\n.", "S'\\q'\n.", "S'\\x0'\n.", "S'\\777'\n.", "g0\n.", "(lS'x'\np1025\na.", "(lS'x'\na" + strings.Repeat("S'y'\na", 256) + "."} {
 		if _, err := decodePrimitive(v); !errors.Is(err, ErrInvalid) {
 			t.Fatal("accepted invalid primitive")
 		}
