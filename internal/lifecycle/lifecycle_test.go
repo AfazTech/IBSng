@@ -76,6 +76,12 @@ func TestRequiredFailure(t *testing.T) {
 		if err := c.Finish(false); err != nil || c.Snapshot().State != Failed {
 			t.Fatal("failure lost")
 		}
+		if err := c.BeginDrain(); !errors.Is(err, ErrState) {
+			t.Fatalf("drain reopened after failed shutdown: %v", err)
+		}
+		if err := c.Finish(true); !errors.Is(err, ErrState) || c.Snapshot().State != Failed {
+			t.Fatalf("failed shutdown was overwritten: %v", err)
+		}
 	}
 }
 

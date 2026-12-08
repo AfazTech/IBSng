@@ -115,3 +115,7 @@ An independent code review found that an explicit stop could leave the periodic 
 ## Caller ID range slicing
 
 The pinned `core/lib/multi_strs.py` symbol `MultiStr.__getslice__` (line 37) is used by the last-recipient branch in `core/user/plugins/caller_id.py`. Netrix now exposes a lazy half-open slice through `MultiString.Slice`. It preserves range order and end clamping without eagerly allocating every value. Five baseline comparisons executed the frozen `__getslice__`, `__getitem__` and `__len__` methods with synthetic component ranges. Twenty-five repeated Go race tests passed for matching bounds, early iterator termination and negative-bound rejection. Caller-ID writes and authorization remain assigned to the later domain implementation.
+
+## Terminal lifecycle result
+
+An independent review identified that a failed shutdown could reopen lifecycle drain and overwrite its terminal result. The controller now distinguishes failed startup, which still permits cleanup, from a completed shutdown, which cannot restart drain. Twenty-five repeated lifecycle race runs and package vet passed.

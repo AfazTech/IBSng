@@ -57,6 +57,7 @@ type Controller struct {
 	failures []Failure
 	cancel   context.CancelFunc
 	active   bool
+	finished bool
 	inFlight int
 	drained  chan struct{}
 }
@@ -158,6 +159,9 @@ func invoke(ctx context.Context, run func(context.Context) error) (failed, panic
 func (c *Controller) BeginDrain() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	if c.finished {
+		return ErrState
+	}
 	switch c.state {
 	case Starting, Ready, Degraded, Failed:
 		c.state = Draining
@@ -180,6 +184,7 @@ func (c *Controller) Finish(success bool) error {
 	if c.state != Draining || c.active || c.inFlight != 0 {
 		return ErrState
 	}
+	c.finished = true
 	c.state = Stopped
 	if !success {
 		c.state = Failed
