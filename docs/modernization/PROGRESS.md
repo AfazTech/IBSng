@@ -96,6 +96,11 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Added immutable typed RADIUS handled/duplicate/mean/max metric contract (LEG-0018–0025, 0036) with no fabricated packet events; real transport wiring and differential timing remain P04. Local process snapshot gains monotonic uptime. Config and loopback parsing bounded fuzz targets and CI execution added. Tests pending execution.
 - P01 remains IN_PROGRESS; semantic dispositions, full logging controls, performance and independent phase review remain required. No ledger promotion.
 
+## P01 exit assessment — 2026-12-08
+- [Exit assessment](foundation/P01-EXIT-REVIEW.md) and [named implementation crosswalk](foundation/p01-review/named-implementation.jsonl). Target Go 1.27.4 exact code 2d5edadbae6d4d5eb75655c56e783f4d7c6d949b: full UI build, vet, tests 93.0% overall statement coverage, smoke and deterministic static build PASS; fuzz runs 40,542 + 8,323. 4000/4000 real local HTTP requests, 3417.3/s p95 11.535ms; 313 operational log drops and explicit degraded health under pressure.
+- Workflow-only fix 733c1f9 corrects malformed fuzz insertion; final [CI 48029744070](https://github.com/AfazTech/IBSng/actions/runs/48029744070) queued when checked. No green claim for final revision.
+- P01 remains IN_PROGRESS: 48 named partial/absent crosswalk, remaining 842 subordinate/path records not individually resolved, all 890 still unverified. No frozen ledger mutation, P02 not started. Quality and zero-loss gates unchanged.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
