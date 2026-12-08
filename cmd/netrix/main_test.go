@@ -54,7 +54,7 @@ func TestConfiguredServe(t *testing.T) {
 	logDir := filepath.Join(dir, "logs")
 	payload, err := json.Marshal(map[string]any{
 		"version": 1,
-		"listen": "127.0.0.1:0",
+		"listen":  "127.0.0.1:0",
 		"logging": map[string]any{"directory": logDir},
 	})
 	if err != nil {

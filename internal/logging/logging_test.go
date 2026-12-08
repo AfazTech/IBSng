@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 )
 
@@ -153,5 +154,45 @@ func TestArchiveCollisionAndWriteFailure(t *testing.T) {
 	s.App.Info("write after file closed")
 	if s.Dropped() != 2 || strings.Count(fallback.String(), "logging.write_failed") != 2 {
 		t.Fatal("failed write not reported")
+	}
+}
+
+type shortWriter struct{}
+
+func (shortWriter) Write(p []byte) (int, error) {
+	return len(p) - 1, nil
+}
+
+func TestShortWriteAndOpenFailure(t *testing.T) {
+	var fallback bytes.Buffer
+	var dropped atomic.Uint64
+	w := monitoredWriter{target: shortWriter{}, fallback: &fallback, dropped: &dropped}
+	n, err := w.Write([]byte("event"))
+	if n != 4 || err != io.ErrShortWrite || dropped.Load() != 1 || !strings.Contains(fallback.String(), "logging.write_failed") {
+		t.Fatal("short write not reported")
+	}
+	dir := filepath.Join(t.TempDir(), "logs")
+	if err := os.Mkdir(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(dir, "api-access.log"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Open(dir, 4096, 1, io.Discard); err == nil {
+		t.Fatal("invalid second sink accepted")
+	}
+	// The first sink must have been closed after failure opening the second.
+	if err := os.Remove(filepath.Join(dir, "app.log")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(filepath.Join(dir, "api-access.log")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Open(filepath.Join(dir, "missing"), 4096, 1, nil); err == nil {
+		t.Fatal("nil fallback accepted")
+	}
+	sink := &rotator{path: filepath.Join(dir, "absent", "app.log"), maxBytes: 4096, backups: 1}
+	if err := sink.open(); err == nil {
+		t.Fatal("missing parent accepted")
 	}
 }
