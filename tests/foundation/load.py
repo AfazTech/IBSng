@@ -1,4 +1,5 @@
 """Bounded local-only Netrix HTTP/logging smoke load; not AAA benchmark."""
+import argparse
 import concurrent.futures
 import http.client
 import json
@@ -9,11 +10,16 @@ import platform
 import signal
 import socket
 import subprocess
-import sys
 import tempfile
 import time
 
-binary = pathlib.Path(sys.argv[1]).resolve(strict=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("binary", type=pathlib.Path)
+parser.add_argument("--rounds", type=int, default=1, help="4,000 requests per round on one process")
+args = parser.parse_args()
+if not 1 <= args.rounds <= 1000:
+    parser.error("--rounds must be between 1 and 1000")
+binary = args.binary.resolve(strict=True)
 workers, per_worker = 16, 250
 
 def percentile(values, p):
@@ -76,11 +82,13 @@ with tempfile.TemporaryDirectory(prefix="netrix-load-") as tmp:
             for _ in range(32):
                 assert request("/health/live")[0]==200
             start=time.perf_counter()
+            samples, failures = [], 0
             with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                results=list(pool.map(lambda _:batch(), range(workers)))
+                for _ in range(args.rounds):
+                    for result, errors in pool.map(lambda _: batch(), range(workers)):
+                        samples.extend(result)
+                        failures += errors
             elapsed=time.perf_counter()-start
-            samples=[v for result,_ in results for v in result]
-            failures=sum(n for _,n in results)
             status, health=request("/health/logging")
             _, background=request("/health/background")
             rss=None
@@ -92,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix="netrix-load-") as tmp:
             before=time.perf_counter()
             proc.send_signal(signal.SIGTERM)
             rc=proc.wait(timeout=10)
-            summary={"os":platform.platform(),"workers":workers,"requests":workers*per_worker,"success":len(samples),"failures":failures,"seconds":round(elapsed,3),"requests_per_second":round(len(samples)/elapsed,1),"p50_ms":percentile(samples,50) if samples else None,"p95_ms":percentile(samples,95) if samples else None,"p99_ms":percentile(samples,99) if samples else None,"startup_ms":startup_ms,"peak_rss_kib":rss,"logging_health_http":status,"logging_health":health,"background":background,"shutdown_ms":round((time.perf_counter()-before)*1000,3),"exit_code":rc}
+            summary={"os":platform.platform(),"workers":workers,"rounds":args.rounds,"requests":args.rounds*workers*per_worker,"success":len(samples),"failures":failures,"seconds":round(elapsed,3),"requests_per_second":round(len(samples)/elapsed,1),"p50_ms":percentile(samples,50) if samples else None,"p95_ms":percentile(samples,95) if samples else None,"p99_ms":percentile(samples,99) if samples else None,"startup_ms":startup_ms,"peak_rss_kib":rss,"logging_health_http":status,"logging_health":health,"background":background,"shutdown_ms":round((time.perf_counter()-before)*1000,3),"exit_code":rc}
             print(json.dumps(summary,sort_keys=True))
             if failures or rc:
                 raise RuntimeError("load smoke failed")
