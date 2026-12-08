@@ -29,8 +29,8 @@ func (r *rotator) writeRecords(records [][]byte) (int, error) {
 	defer r.mu.Unlock()
 	done := 0
 	for done < len(records) {
-		if r.file == nil {
-			return done, errors.New("log stream closed")
+		if err := r.ensureOpen(); err != nil {
+			return done, err
 		}
 		first := int64(len(records[done]))
 		if first > r.maxBytes {

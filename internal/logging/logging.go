@@ -239,6 +239,7 @@ type rotator struct {
 	maxBytes int64
 	backups  int
 	file     *os.File
+	reopen   bool
 	size     int64
 	maxAge   time.Duration
 	openedAt time.Time
@@ -285,6 +286,7 @@ func (r *rotator) open() error {
 		r.dropped.Add(1)
 	}
 	r.file, r.size = f, size
+	r.reopen = false
 	r.openedAt = time.Now()
 	if r.size > 0 {
 		r.openedAt = info.ModTime()
@@ -292,11 +294,23 @@ func (r *rotator) open() error {
 	return nil
 }
 
+// ensureOpen is called under the stream lock. Only a failed rotation reopen
+// is retryable. Explicit shutdown and unsafe tail repair stay sealed.
+func (r *rotator) ensureOpen() error {
+	if r.file != nil {
+		return nil
+	}
+	if r.reopen {
+		return r.open()
+	}
+	return errors.New("log stream closed")
+}
+
 func (r *rotator) Write(p []byte) (int, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if r.file == nil {
-		return 0, errors.New("log stream closed")
+	if err := r.ensureOpen(); err != nil {
+		return 0, err
 	}
 	if int64(len(p)) > r.maxBytes {
 		return 0, errors.New("log event exceeds stream size limit")
@@ -346,6 +360,8 @@ func (r *rotator) rotate() error {
 	}
 	r.file = nil
 	// On a partial rename failure, reopen the current stream if possible.
+	// Keep retrying a transient reopen failure on subsequent log writes.
+	r.reopen = true
 	shiftErr := r.shift()
 	openErr := r.open()
 	if shiftErr == nil && r.compress {
@@ -367,6 +383,7 @@ func (r *rotator) archive(i int) string {
 func (r *rotator) close() error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	r.reopen = false
 	if r.file == nil {
 		return nil
 	}

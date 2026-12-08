@@ -295,3 +295,31 @@ func TestArchivePublicationRecovery(t *testing.T) {
 	}
 
 }
+
+func TestRetryTransientRotationReopen(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "app.log")
+	r := &rotator{path: path, maxBytes: 4096, backups: 1, reopen: true}
+	defer r.close()
+	if err := os.Mkdir(path, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Write([]byte("blocked\n")); err == nil || !r.reopen {
+		t.Fatalf("failed reopen must remain retryable: %v", err)
+	}
+	if err := os.Remove(path); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := r.writeRecords([][]byte{[]byte("recovered\n")}); err != nil || n != 1 || r.reopen {
+		t.Fatalf("retry failed: %d, %v", n, err)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil || string(got) != "recovered\n" {
+		t.Fatalf("unexpected stream contents %q, %v", got, err)
+	}
+	if err := r.close(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Write([]byte("closed\n")); err == nil {
+		t.Fatal("explicit close allowed reopening")
+	}
+}
