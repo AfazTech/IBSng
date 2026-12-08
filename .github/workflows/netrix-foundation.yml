@@ -49,7 +49,22 @@ jobs:
         run: go vet -tags netrix_ui ./...
       - name: Test Go packages
         run: |
-          go test -tags netrix_ui -count=1 -coverprofile=coverage.out ./...
+          if ! go test -json -tags netrix_ui -count=1 -coverprofile=coverage.out ./... | tee "$RUNNER_TEMP/netrix-test.jsonl"; then
+            python - "$RUNNER_TEMP/netrix-test.jsonl" <<'PYTHON'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as log:
+              for line in log:
+                  event = json.loads(line)
+                  if event.get("Action") == "fail":
+                      package = event.get("Package", "Go test")
+                      name = event.get("Test", "")
+                      label = f"{package} {name}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                      print(f"::error title=Go test failure::{label}")
+          PYTHON
+            exit 1
+          fi
           go tool cover -func=coverage.out
       - name: Staticcheck
         if: runner.os == 'Linux'
