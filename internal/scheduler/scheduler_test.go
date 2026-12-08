@@ -1,0 +1,99 @@
+package scheduler
+
+import (
+	"context"
+	"errors"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/AfazTech/IBSng/internal/workers"
+)
+
+type fakeClock struct{mu sync.Mutex;at time.Time}
+func(c *fakeClock) Now()time.Time{c.mu.Lock();defer c.mu.Unlock();return c.at}
+func(c *fakeClock) Add(d time.Duration){c.mu.Lock();defer c.mu.Unlock();c.at=c.at.Add(d)}
+
+func setup(t *testing.T)(*Scheduler,*fakeClock,*workers.Pool){
+	t.Helper()
+	p,err:=workers.New(workers.Limits{Global:2,Main:1,Server:1,Event:1,Radius:1,Queue:1})
+	if err!=nil{t.Fatal(err)}
+	c:=&fakeClock{at:time.Date(2026,1,1,0,0,0,0,time.UTC)}
+	s,err:=New(p,8,c.Now);if err!=nil{t.Fatal(err)}
+	t.Cleanup(func(){s.Stop();ctx,cancel:=context.WithTimeout(context.Background(),time.Second);defer cancel();if err:=p.Shutdown(ctx);err!=nil{t.Error(err)}})
+	return s,c,p
+}
+
+func settle(t *testing.T,s *Scheduler,p *workers.Pool){
+	t.Helper()
+	deadline:=time.Now().Add(time.Second)
+	for p.Snapshot().Running!=0||p.Snapshot().Queued!=0{
+		if time.Now().After(deadline){t.Fatal("worker did not settle")}
+		time.Sleep(time.Millisecond)
+	}
+	if err:=s.Tick(context.Background());err!=nil{t.Fatal(err)}
+}
+
+func TestStartupAndFixedDelay(t *testing.T){
+	s,c,p:=setup(t)
+	ctx:=context.Background()
+	calls:=make(chan string,8)
+	for _,mode:=range []Startup{Delayed,Async,Sync}{
+		id:=[]string{"delayed","async","sync"}[mode]
+		if err:=s.Register(Spec{ID:id,Interval:time.Minute,Startup:mode,Task:func(context.Context)error{calls<-id;return nil}});err!=nil{t.Fatal(err)}
+	}
+	if err:=s.Start(ctx);err!=nil{t.Fatal(err)}
+	if <-calls!="sync"{t.Fatal("sync startup")}
+	if err:=s.Tick(ctx);err!=nil{t.Fatal(err)}
+	settle(t,s,p)
+	if <-calls!="async"||len(calls)!=0{t.Fatal("async startup")}
+	c.Add(time.Minute)
+	if err:=s.Tick(ctx);err!=nil{t.Fatal(err)}
+	// Pool capacity may reject the third simultaneous job; retry after drain.
+	settle(t,s,p);settle(t,s,p)
+	if len(calls)!=3{t.Fatalf("expected 3 due jobs: %d",len(calls))}
+	for _,v:=range s.Snapshot(){if v.Running||v.LastSuccess.IsZero()||!v.Next.Equal(c.Now().Add(time.Minute)){t.Fatal(v)}}
+}
+
+func TestValidationFailureAndCancel(t *testing.T){
+	s,c,p:=setup(t)
+	ctx:=context.Background()
+	fn:=func(context.Context)error{return nil}
+	if _,err:=New(nil,1,c.Now);!errors.Is(err,ErrSpec){t.Fatal(err)}
+	if err:=s.Tick(ctx);!errors.Is(err,ErrState){t.Fatal(err)}
+	for _,spec:=range []Spec{{ID:"bad space",Interval:time.Second,Task:fn},{ID:"zero",Task:fn},{ID:"nil",Interval:time.Second},{ID:"priority",Interval:time.Second,Priority:100,Task:fn}}{
+		if !errors.Is(s.Register(spec),ErrSpec){t.Fatal("invalid spec accepted")}
+	}
+	bad:=Spec{ID:"bad",Interval:time.Second,Startup:Sync,Task:func(context.Context)error{return errors.New("secret-canary")}}
+	if err:=s.Register(bad);err!=nil{t.Fatal(err)}
+	if !errors.Is(s.Register(bad),ErrSpec){t.Fatal("duplicate")}
+	if !errors.Is(s.Start(ctx),ErrStartup){t.Fatal("startup failure not detected")}
+	if err:=s.Register(Spec{ID:"after",Interval:time.Second,Task:fn});!errors.Is(err,ErrState){t.Fatal(err)}
+	s2,err:=New(p,1,c.Now);if err!=nil{t.Fatal(err)}
+	if err:=s2.Start(ctx);err!=nil{t.Fatal(err)}
+	if err:=s2.Start(ctx);!errors.Is(err,ErrState){t.Fatal(err)}
+	if err:=s2.Register(Spec{ID:"late",Interval:time.Second,Startup:Sync,Task:fn});err!=nil{t.Fatal(err)}
+	if !s2.Snapshot()[0].Next.Equal(c.Now().Add(time.Second)){t.Fatal("late registration")}
+	if err:=s2.Register(Spec{ID:"other",Interval:time.Second,Task:fn});!errors.Is(err,ErrCapacity){t.Fatal(err)}
+	if err:=s2.Cancel("late");err!=nil{t.Fatal(err)}
+	if err:=s2.Cancel("missing");!errors.Is(err,ErrSpec){t.Fatal(err)}
+	s2.Stop()
+}
+
+func TestDaily(t *testing.T){
+	loc,err:=time.LoadLocation("Europe/Berlin");if err!=nil{t.Fatal(err)}
+	base:=time.Date(2026,3,28,5,0,0,0,loc)
+	next,err:=LowLoad(loc).Next(base)
+	if err!=nil||next.Day()!=29||next.Hour()!=4||next.Minute()!=1||next.Second()!=5{t.Fatal(next,err)}
+	gap:=Daily{2,30,0,loc}
+	next,err=gap.Next(base)
+	if err!=nil||next.Day()!=30{t.Fatal(next,err)}
+	next,err=Midnight(loc).Next(base)
+	if err!=nil||next.Day()!=29||next.Hour()!=0||next.Minute()!=1{t.Fatal(next,err)}
+	yes,err:=Midnight(loc).CatchUp(base,next)
+	if err!=nil||!yes{t.Fatal(yes,err)}
+	yes,err=Midnight(loc).CatchUp(next,next.Add(time.Hour))
+	if err!=nil||yes{t.Fatal(yes,err)}
+	if _,err=(Daily{}).Next(base);!errors.Is(err,ErrDaily){t.Fatal(err)}
+	if _,err=(Daily{}).CatchUp(base,base);!errors.Is(err,ErrDaily){t.Fatal(err)}
+}

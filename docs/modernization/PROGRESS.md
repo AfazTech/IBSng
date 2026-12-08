@@ -75,6 +75,10 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - Lifecycle preliminary target lab tests passed after gofmt and two listener/cancellation tests: CLI 90%, HTTP 95.5%, lifecycle 98.7%, config 92.5%, logging 90.2%, embedded UI 94.4%. Formatted source committed as 23c5812d3345cda5cab839667037c78be191c7bd; exact commit CI pending.
 - Added in-process worker pool with hard global/class limits, bounded FIFO per class, explicit overload rejection, safe panic/error isolation, cancellation, drain and immutable counters. Legacy LEG-0071–0077, 0598–0599 foundation subset; legacy 7 initial OS workers replaced by on-demand goroutines, release-time behavior remains unresolved. Queue is non-durable, no accounting or AAA use. New tests pending execution. See [worker slice](foundation/P01.4-003.md). No phase closure or legacy promotion.
 
+## P01.4-004 — periodic and daily scheduler foundation (2026-12-08)
+- LEG-0050–0059: bounded registered periodic jobs, delayed/asynchronous/synchronous startup, required synchronous failure blocks startup, fixed delay after completion, cancellation, per-job status, explicit retry on worker saturation, deterministic priority and ID order. Daily wall-clock calculation and catch-up support exact 04:01:05/00:01:05 defaults with explicit timezone and DST gap policy. Durable attempt/success storage, daily dispatch integration, full legacy differential fixtures and independent review remain open.
+- In-process maintenance only; not a durable financial/AAA scheduler. Tests added, target execution pending. No legacy promotion or phase closure. See [scheduler contract](foundation/P01.4-004.md).
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 
