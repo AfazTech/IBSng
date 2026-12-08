@@ -35,6 +35,10 @@ At `c5a63700c4ab954aebe4bf3d0c5055549b88f83a` an added failure-path test verifie
 
 The earlier soak and unit results apply to the stated runtime SHA. The latest partial-write recovery tests passed five race repetitions. See the native [CI workflow runs](https://github.com/AfazTech/IBSng/actions/workflows/netrix-foundation.yml?query=branch%3Amodernization) for exact OS-by-OS results. [Run 48097584362](https://github.com/AfazTech/IBSng/actions/runs/48097584362) passed on Linux, Windows and macOS for `84997fc`. [Run 48098290609](https://github.com/AfazTech/IBSng/actions/runs/48098290609) repeated all three successfully for `7df020c`. Earlier CI runs had a failing Go test stage; missing detailed unauthenticated logs were worked around by local reproduction and more granular CI annotations.
 
+## Startup edge-case follow-up
+
+Application commit `cf9d124577a7dfdeafa7da3e63d6c86170533c64` fixes a canceled start with no scheduler jobs and a lifecycle hook exiting its goroutine without returning. Both regression paths passed 25 tagged or targeted race repetitions. On the exact published source, gofmt, vet, Staticcheck, 164 root test/subtest results, seven real qualification tests, full root race, repeat CGO-free build and standalone embedded UI smoke passed. Combined statement coverage was 2,052/2,186 (93.8701%). Changed-block coverage relative to `2f175b9` was 218/224 (97.3214%). Repeat binary SHA-256 `dd8d844de413fe5dfb6243087d8375c2d007946da35b25025c9c8c4fe618fbf1`. Native results for this application are tracked in [run 48099653059](https://github.com/AfazTech/IBSng/actions/runs/48099653059).
+
 ## Open phase acceptance
 
 | Gate | State and remaining evidence |
