@@ -25,6 +25,7 @@ var (
 	ErrState   = errors.New("invalid lifecycle transition")
 	ErrHook    = errors.New("invalid lifecycle hook")
 	ErrStartup = errors.New("required startup hook failed")
+	ErrAdmission = errors.New("lifecycle admission closed")
 	idPattern  = regexp.MustCompile(`^[a-z][a-z0-9._-]{0,63}$`)
 )
 
@@ -45,6 +46,7 @@ type Snapshot struct {
 	ReadyAt   *time.Time `json:"ready_at,omitempty"`
 	Failures  []Failure  `json:"failures"`
 	UptimeMS  int64      `json:"uptime_ms"`
+	InFlight int `json:"in_flight"`
 }
 
 type Controller struct {
@@ -55,10 +57,12 @@ type Controller struct {
 	failures []Failure
 	cancel   context.CancelFunc
 	active   bool
+	inFlight int
+	drained chan struct{}
 }
 
 func Create() *Controller {
-	return &Controller{state: New}
+	return &Controller{state: New, drained: make(chan struct{})}
 }
 
 // Start invokes statically supplied hooks in order. Hooks must cooperate with
@@ -112,6 +116,7 @@ func (c *Controller) Start(ctx context.Context, hooks []Hook) error {
 		result = runCtx.Err()
 	}
 	if c.state == Draining {
+		c.signalDrained()
 		return context.Canceled
 	}
 	if result != nil {
@@ -145,6 +150,7 @@ func (c *Controller) BeginDrain() error {
 		if c.cancel != nil {
 			c.cancel()
 		}
+		c.signalDrained()
 		return nil
 	case Draining:
 		return nil
@@ -157,7 +163,7 @@ func (c *Controller) BeginDrain() error {
 func (c *Controller) Finish(success bool) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.state != Draining || c.active {
+	if c.state != Draining || c.active || c.inFlight != 0 {
 		return ErrState
 	}
 	c.state = Stopped
@@ -170,7 +176,7 @@ func (c *Controller) Finish(success bool) error {
 func (c *Controller) Snapshot() Snapshot {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	s := Snapshot{State: c.state, Failures: append([]Failure{}, c.failures...)}
+	s := Snapshot{State: c.state, InFlight: c.inFlight, Failures: append([]Failure{}, c.failures...)}
 	if !c.started.IsZero() {
 		v := c.started.UTC()
 		s.StartedAt = &v
@@ -181,4 +187,61 @@ func (c *Controller) Snapshot() Snapshot {
 		s.ReadyAt = &v
 	}
 	return s
+}
+
+// Enter reserves a local admission lease atomically with the lifecycle state.
+// Degraded and failed startup are fail-closed. It does not imply AAA or DB
+// readiness. Call release after all admitted work is finished.
+func (c *Controller) Enter() (func(), error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.state != Ready {
+		return nil, ErrAdmission
+	}
+	c.inFlight++
+	var once sync.Once
+	return func() {
+		once.Do(func() {
+			c.mu.Lock()
+			defer c.mu.Unlock()
+			c.inFlight--
+			c.signalDrained()
+		})
+	}, nil
+}
+
+// signalDrained holds mu. It closes the completion signal only when startup
+// and all admitted operations have returned. It never forces a callback out.
+func (c *Controller) signalDrained() {
+	if c.state != Draining || c.active || c.inFlight != 0 {
+		return
+	}
+	select {
+	case <-c.drained:
+	default:
+		close(c.drained)
+	}
+}
+
+// WaitDrained waits for previously admitted work after BeginDrain. A timeout
+// is not a successful shutdown and does not invalidate outstanding leases.
+func (c *Controller) WaitDrained(ctx context.Context) error {
+	c.mu.Lock()
+	if c.state != Draining {
+		c.mu.Unlock()
+		return ErrState
+	}
+	done := c.drained
+	c.mu.Unlock()
+	select {
+	case <-done:
+		return nil
+	default:
+	}
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

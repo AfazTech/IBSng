@@ -101,7 +101,10 @@ func handlerWithBackground(dropped func() uint64, life *lifecycle.Controller, jo
 		})
 	}
 	webui.Register(mux)
-	return mux
+	if life == nil {
+		return mux
+	}
+	return localAdmission(mux, life)
 }
 
 type statusWriter struct {
@@ -189,6 +192,9 @@ func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		err := srv.Shutdown(shutdownCtx)
+		if err == nil {
+			err = life.WaitDrained(shutdownCtx)
+		}
 		if err != nil {
 			_ = srv.Close()
 		}
@@ -202,4 +208,23 @@ func ServeWithBackground(ctx context.Context, ln net.Listener, log, access *slog
 		_ = life.Finish(err == nil && serveErr == nil)
 		return errors.Join(err, serveErr)
 	}
+}
+
+// Keep diagnostic routes reachable while ordinary local HTTP requests drain.
+func localAdmission(next http.Handler, life *lifecycle.Controller) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/health/live", "/health/logging", "/health/foundation", "/health/process", "/health/background":
+			next.ServeHTTP(w, r)
+			return
+		}
+		release, err := life.Enter()
+		if err != nil {
+			w.Header().Set("Cache-Control", "no-store")
+			http.Error(w, "service unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		defer release()
+		next.ServeHTTP(w, r)
+	})
 }
