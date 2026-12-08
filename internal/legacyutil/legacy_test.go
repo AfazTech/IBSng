@@ -3,6 +3,7 @@ package legacyutil
 import (
 	"errors"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 )
@@ -116,5 +117,44 @@ func TestLegacyTimeAndIntervals(t *testing.T) {
 	}
 	if _, err := NewInterval(days, end, start, loc); err == nil {
 		t.Fatal("reversed interval")
+	}
+}
+
+func TestMultiStringSlice(t *testing.T) {
+	m, err := ParseMultiString("a,{n8-10},z", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		start, end int
+		want       []string
+	}{
+		{2, 20, []string{"9", "10", "z"}},
+		{0, 3, []string{"a", "8", "9"}},
+		{1, 2, []string{"8"}},
+		{3, 2, nil},
+		{6, 20, nil},
+	} {
+		seq, err := m.Slice(tc.start, tc.end)
+		if err != nil || !slices.Equal(slices.Collect(seq), tc.want) {
+			t.Fatalf("%+v: %v", tc, err)
+		}
+	}
+	seq, err := m.Slice(0, m.Len())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var first string
+	for value := range seq {
+		first = value
+		break
+	}
+	if first != "a" {
+		t.Fatal(first)
+	}
+	for _, tc := range [][2]int{{-1, 3}, {0, -1}} {
+		if _, err := m.Slice(tc[0], tc[1]); !errors.Is(err, ErrIndex) {
+			t.Fatalf("negative bound %v accepted", tc)
+		}
 	}
 }

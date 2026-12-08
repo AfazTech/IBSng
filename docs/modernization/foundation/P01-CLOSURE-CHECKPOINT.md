@@ -111,3 +111,7 @@ The batched writer regression fills the configured queue while the sink is pause
 ## Scheduler stop wakeup
 
 An independent code review found that an explicit stop could leave the periodic loop waiting for its next tick and synchronous startup waiting on an unrelated worker. Stop now wakes both paths and preserves caller cancellation errors during startup. The worker pool retains responsibility for joining worker execution. Twenty repeated targeted race runs, scheduler/lifecycle/background race suites and vet passed.
+
+## Caller ID range slicing
+
+The pinned `core/lib/multi_strs.py` symbol `MultiStr.__getslice__` (line 37) is used by the last-recipient branch in `core/user/plugins/caller_id.py`. Netrix now exposes a lazy half-open slice through `MultiString.Slice`. It preserves range order and end clamping without eagerly allocating every value. Five baseline comparisons executed the frozen `__getslice__`, `__getitem__` and `__len__` methods with synthetic component ranges. Twenty-five repeated Go race tests passed for matching bounds, early iterator termination and negative-bound rejection. Caller-ID writes and authorization remain assigned to the later domain implementation.

@@ -4,6 +4,7 @@ package legacyutil
 
 import (
 	"errors"
+	"iter"
 	"regexp"
 	"strconv"
 	"strings"
@@ -132,4 +133,28 @@ func (m MultiString) At(index int) (string, error) {
 		index -= r.Len()
 	}
 	return "", ErrIndex
+}
+
+// Slice returns a lazy view of the half-open selection used by legacy
+// MultiStr. Unlike At, a selection beyond the end is empty.
+func (m MultiString) Slice(start, end int) (iter.Seq[string], error) {
+	if start < 0 || end < 0 {
+		return nil, ErrIndex
+	}
+	end = min(end, m.count)
+	return func(yield func(string) bool) {
+		offset := 0
+		for _, part := range m.parts {
+			if offset >= end || start >= end {
+				return
+			}
+			for i := max(start-offset, 0); i < min(end-offset, part.Len()); i++ {
+				value, _ := part.At(i)
+				if !yield(value) {
+					return
+				}
+			}
+			offset += part.Len()
+		}
+	}, nil
 }
