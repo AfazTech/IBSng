@@ -14,6 +14,11 @@ import (
 )
 
 type Snapshot struct {
+	Allocated int `json:"allocated"`
+	Idle int `json:"idle"`
+	Stale int `json:"stale"`
+	OldestRunMS int64 `json:"oldest_run_ms"`
+	Classes map[workers.Class]workers.ClassStatus `json:"classes"`
 	Running      int                   `json:"running"`
 	Queued       int                   `json:"queued"`
 	Completed    uint64                `json:"completed"`
@@ -100,7 +105,7 @@ func (b *Service) Snapshot() Snapshot {
 	active := b.active
 	b.mu.Unlock()
 	p := b.pool.Snapshot()
-	return Snapshot{Running: p.Running, Queued: p.Queued, Completed: p.Completed, Failed: p.Failed, Rejected: p.Rejected, OldestWaitMS: p.OldestWait.Milliseconds(), Active: active && p.Accepting, Maintenance: b.schedule.Snapshot()}
+	return Snapshot{Allocated:p.Allocated,Idle:p.Idle,Stale:p.Stale,OldestRunMS:p.OldestRun.Milliseconds(),Classes:p.Classes,Running: p.Running, Queued: p.Queued, Completed: p.Completed, Failed: p.Failed, Rejected: p.Rejected, OldestWaitMS: p.OldestWait.Milliseconds(), Active: active && p.Accepting, Maintenance: b.schedule.Snapshot()}
 }
 
 // Stop joins the tick loop, then drains/cancels the bounded worker pool.
@@ -115,6 +120,10 @@ func (b *Service) Stop(ctx context.Context) error {
 }
 
 func checkBacklog(s workers.Snapshot, log *slog.Logger) {
+	if s.Stale>0 {
+		log.Warn("worker lease delayed","event","jobs.stale_worker","module","jobs","duration_us",s.OldestRun.Microseconds(),"status",s.Stale)
+	}
+
 	if s.OldestWait > 60*time.Second {
 		log.Error("worker queue delayed", "event", "jobs.backlog", "module", "jobs", "duration_us", s.OldestWait.Microseconds())
 	}
