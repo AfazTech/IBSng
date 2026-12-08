@@ -46,6 +46,22 @@ with tempfile.TemporaryDirectory(prefix="netrix-smoke-") as tmp:
             health = json.loads(get("/health/logging"))
             if health != {"status": "ok", "dropped": 0}:
                 raise RuntimeError(f"unexpected logging health {health}")
+            process = json.loads(get("/health/process"))
+            if not isinstance(process["uptime_ms"], int) or process["uptime_ms"] < 0:
+                raise RuntimeError("invalid process uptime")
+            if not (0 < process["heap_bytes"] <= process["runtime_bytes"] and process["goroutines"] > 0):
+                raise RuntimeError("invalid runtime memory or goroutine metrics")
+            if sys.platform.startswith("linux"):
+                if not isinstance(process["rss_bytes"], int) or process["rss_bytes"] <= 0 or process["load_1m"] is None:
+                    raise RuntimeError("Linux proc metrics missing")
+            elif process["rss_bytes"] is not None or process["load_1m"] is not None:
+                raise RuntimeError("fabricated unavailable host metric")
+            lifecycle = json.loads(get("/health/foundation"))
+            if lifecycle["state"] != "ready" or lifecycle["in_flight"] < 0:
+                raise RuntimeError("invalid local lifecycle readiness")
+            background = json.loads(get("/health/background"))
+            if not background["active"] or set(background["classes"]) != {"main", "server", "event", "radius"}:
+                raise RuntimeError("invalid local worker diagnostics")
             html = get("/").decode("utf-8")
             assets = re.findall(r'(?:src|href)="(/assets/[^"]+)"', html)
             if "Netrix" not in html or len(assets) < 2:
