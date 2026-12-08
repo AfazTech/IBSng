@@ -151,6 +151,12 @@ Status: P00 DONE (baseline audit and handoff scope, ADR-0002); P01 IN_PROGRESS. 
 - [Dependency review](foundation/P01-DEPENDENCY-REVIEW.md) and [actual notice hash inventory](foundation/dependency-license-inventory.json): 17 used qualification Go modules, 108 npm lock entries (71 installed Linux), 24 non-dev entries with actual notice files; root binary has no third-party Go modules. No final license clearance.
 - Exact app 51bd69f: tagged vet/tests 14 packages, 7 qualification tests, four coverage harness tests, combined 1888/2018 = 93.558%, static build and expanded standalone smoke PASS. Coverage-gate CI 48061302214 green all three OS; final source CI not confirmed at capture. P01 IN_PROGRESS; no frozen scope or gate waiver.
 
+## P01 Foundation closure checkpoint
+
+- [Current evidence](foundation/P01-CLOSURE-CHECKPOINT.md) records bounded HTTP admission and shutdown, worker queue compaction, daily lease corrections, clock and calendar behavior, partial log recovery, and reproducible binary and dependency evidence. Local tests at `c5a6370` reported 163 passing root test/subtest events across 14 packages. Combined coverage 93.8362%, changed-block coverage 97.0732%. Exact runtime CI [48098290609](https://github.com/AfazTech/IBSng/actions/runs/48098290609) passed on Linux, Windows and macOS for `7df020c`.
+- Reviewed 53 worker-specific P01 records and dispositioned six bytecode differences. The frozen register still contains 890 entries (101 exclusive, 789 shared); its remaining entries need individual Foundation acceptance. No Legacy Parity VERIFIED promotion. P01 remains IN_PROGRESS and P02 NOT_STARTED.
+- Remaining Foundation work includes reconciling individual config, scheduler, diagnostic and library records against actual behavior; securing logging field/value boundaries; agreeing reliability acceptance from observed pressure and recovery; and completing independent whole-phase review and final licensing disposition.
+
 ## Feature counts
 Total baseline features UNKNOWN. Ledger rows total: 607; DISCOVERED 578; CHARACTERIZED 29 (scoped legacy reference only); IMPLEMENTED 0; VERIFIED 0. No complete inventory or parity percentage claimed.
 

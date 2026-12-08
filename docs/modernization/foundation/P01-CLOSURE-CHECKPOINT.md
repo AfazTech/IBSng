@@ -1,0 +1,51 @@
+# P01 Foundation checkpoint
+
+P01 remains **IN_PROGRESS**. P02 remains **NOT_STARTED**. Baseline `3a3d56c8f2b619b12901ca5d71a93899a14a0ccf`. Work, commits and CI are confined to the `modernization` branch. No merge, release or production deployment was performed.
+
+## Implemented and reviewed
+
+- The HTTP listener enforces local request authority, closes on canceled startup, bounds accepted TCP connections to 128 and interrupts pre-header sockets during drain. Requests already executing follow bounded server shutdown. The lifecycle regression intermittently failed before the socket fix. After that fix, 35 repeated tagged HTTP race runs passed, including a real stalled-header connection.
+- Worker dispatch compacts canceled queue entries in one pass. Daily maintenance accounts for claim latency in the lease and fences expired callbacks. Periodic scheduler snapshots reap completed work after stop. See the scheduler and worker tests at `e7bceae6ce72764a43306b3f6e39d35d2700abb5`.
+- Reviewed and individually dispositioned all six historical binary divergences. The [bytecode review](P01-BYTECODE-REVIEW.md) contains nine synthetic reference comparisons and an additional Go address-boundary fixture. The [calendar review](P01-CALENDAR.md) describes five scoped per-symbol tests and remaining Legacy behavior, including the typed ambiguity and nonexistent-wall-time policy.
+- [Threat model](P01-THREAT-MODEL.md), [dependency review](P01-DEPENDENCY-REVIEW.md) and [embedded notices](P01-EMBEDDED-FRONTEND-NOTICES.md) cover the scopes evaluated. Both Go vulnerability scans and npm audit found zero vulnerabilities in their tested scopes. Gitleaks found zero unignored findings in the tracked modernization scope after exact triage of 42 false-positive fingerprints. A synthetic canary was detected before removal. Three CycloneDX reports were generated locally for the Linux Go binary, Go qualification dependencies and frontend lockfile. CI records the binary checksum and source commit, and packages Go distribution notices with these reports.
+- Logging preserves records that reached disk after an incomplete write and removes only the incomplete tail when it can be safely truncated under the stream lock. If recovery truncation fails, the affected stream stops writing. Linux kernel `/dev/full` and an isolated `RLIMIT_FSIZE` child exercise ENOSPC and partial file writes, respectively. Regular file writes resume after removal of the test limit.
+
+## Frozen review register
+
+Recomputed all 14 shard hashes and record counts, and checked unique IDs. The frozen manifest has 890 rows and zero full Legacy Parity verifications. It contains 101 P01-only obligations and 789 shared obligations. Shared assignments are 591 with P04/P05/P07, 139 with P03, and 59 with P07. The named implementation crosswalk still has 48 partial rows. This count exercise and targeted disposition of the six bytecode paths do not count as a finished per-record Foundation acceptance review. Every frozen ID and downstream assignment remains in the original register.
+
+## Executed performance and test evidence
+
+Linux amd64, kernel 6.18.64, AMD EPYC 9V74, Go 1.27.4 and Node 24.23.0. All datasets and traffic were local and synthetic. Exact runtime checkout `84997fcd15d9cb1d2fc71fb301c8c14df2e34343` passed gofmt, pinned Vite/Vue build, vet, Staticcheck v0.8.2, 161 root test and subtest pass events across 14 packages, 7 actual qualification tests and the full race suite. Combined coverage was 2,031/2,163 statements (93.8974%). The intersection of new/modified Go lines since `2f175b9` with Go cover blocks was 186/189 statements (98.4127%). This counts whole instrumentation blocks intersecting changed lines. The coverage-harness suite had four passes. The previous qualification run at `0e6942c` also passed 697 upstream RADIUS test and subtest events.
+
+Four fuzz targets at `84997fc` passed with two workers and a three-second budget per target. Config 67,209 executions; HTTP listen 31,129; stored primitive 113,550; legacy IP 149,625. Two identical CGO-free builds produced SHA-256 `0837c67ecfcbccde41498907dc3f21e43b638dc9113d0f577785cc8fc655ef8b`. The standalone test started with an empty PATH and checked the embedded UI, health and log streams.
+
+| Run | Result |
+|---|---|
+| Worker canceled-queue dispatch, 65,536 tasks, 3 timed iterations, setup excluded | 7,032 ms/op at `2f175b9`, 2.83 ms/op after compaction |
+| HTTP soak on `84997fc`, one process, 16 clients, 100 rounds, 64-record log queue | 400,000/400,000 responses, zero HTTP errors in 64.920 s, 6,161.4 requests/s |
+| Same HTTP soak | p50 1.722 ms, p95 6.837 ms, p99 12.205 ms, peak RSS 16,008 KiB, process exit 0 |
+| Same HTTP soak | 945 operational log drops, health returned HTTP 503; no durable audit or AAA throughput inference |
+
+The updated [53-row worker review](P01-WORKER-REVIEW.md) validates all worker source IDs against baseline blobs and the exact modern test events, with two independently exercised wrapper reference cases. It is a scoped review of 53 exclusive rows. The six historical divergence rows are a separate set of shared records.
+
+The logging follow-up execution at `7df020c54a4324a9846163348a21180265a45355` passed vet, Staticcheck, race, repeat static build and standalone smoke. The repeat binary digest was `6e354a7dc2f5fddbaad3fdaab5f13b32aaa1825f484d411d49d3053cba0f7f69`. The updated 100-round soak passed 400,000/400,000 requests in 57.951 seconds (6,902.4 req/s), p50 1.640 ms, p95 5.825 ms, p99 9.332 ms, peak RSS 16,424 KiB. It recorded 466 operational drops and returned logging health HTTP 503. These numbers describe bounded local HTTP only.
+
+At `c5a63700c4ab954aebe4bf3d0c5055549b88f83a` an added failure-path test verified that a stream seals and preserves its incomplete tail when truncation is unavailable. The root suite reported 163 passing test/subtest events across 14 packages. The seven qualification tests from `84997fc` cover identical DB and scheduler sources. Combined coverage reached 2,040/2,174 statements (93.8362%) and 199/205 statements (97.0732%) across blocks intersecting changed Go lines relative to `2f175b9`.
+
+The earlier soak and unit results apply to the stated runtime SHA. The latest partial-write recovery tests passed five race repetitions. See the native [CI workflow runs](https://github.com/AfazTech/IBSng/actions/workflows/netrix-foundation.yml?query=branch%3Amodernization) for exact OS-by-OS results. [Run 48097584362](https://github.com/AfazTech/IBSng/actions/runs/48097584362) passed on Linux, Windows and macOS for `84997fc`. [Run 48098290609](https://github.com/AfazTech/IBSng/actions/runs/48098290609) repeated all three successfully for `7df020c`. Earlier CI runs had a failing Go test stage; missing detailed unauthenticated logs were worked around by local reproduction and more granular CI annotations.
+
+## Open phase acceptance
+
+| Gate | State and remaining evidence |
+|---|---|
+| Implementation | Open. Finish atomic source obligations, including full legacy calendar/reference contracts, and complete Foundation log and config safety boundaries. |
+| Automated testing | Substantial local evidence. Repeat final matrix and coverage after the remaining implementation. |
+| Integration and parity | Open. Complete the identifier-by-identifier Foundation crosswalk and remaining behavior-based legacy differentials. Preserve downstream domain and adapter acceptance. |
+| Security | Scoped threat analysis, dependency and secret scans complete for cited SHA. Complete remaining raw-log value controls and platform-specific operational assumptions in the threat model. |
+| Performance and reliability | Bounded local HTTP and queue tests completed. Log drops observed; complete load acceptance, recovery and agreed phase-level criteria before signing off. |
+| Portability and data | Single static binary and embedded UI tested. Native CI still needs verification for the final phase SHA. Candidate DB evidence does not certify production migration. |
+| Documentation | Checkpoints and source crosswalk slices updated. Most individual semantic acceptance records remain open. |
+| Review and reproducibility | Independent code, security and bytecode slices reviewed. Full independent phase closeout and exact-head CI evidence remain open. |
+
+Remaining later-phase responsibilities retain their original acceptance criteria, including persistence and schema reconciliation, authenticated transport/domain adapters and end-to-end XML-RPC method evidence. Full license disposition for remaining candidate packages and broader distribution packaging is still open. Keep P01 open until the remaining Foundation obligations are individually reconciled and all gates have final evidence.
