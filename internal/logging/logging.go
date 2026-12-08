@@ -255,7 +255,26 @@ func (r *rotator) Write(p []byte) (int, error) {
 	}
 	n, err := r.file.Write(p)
 	r.size += int64(n)
-	return n, err
+	if n == len(p) {
+		return n, err
+	}
+	return 0, errors.Join(err, io.ErrShortWrite, r.discardPartial(n))
+}
+
+// discardPartial removes only the incomplete tail under the stream lock.
+// If it cannot be removed, seal the stream so later records stay separate.
+func (r *rotator) discardPartial(n int) error {
+	if n == 0 {
+		return nil
+	}
+	size := r.size - int64(n)
+	if err := r.file.Truncate(size); err != nil {
+		closeErr := r.file.Close()
+		r.file = nil
+		return errors.Join(err, closeErr)
+	}
+	r.size = size
+	return nil
 }
 
 func (r *rotator) rotate() error {

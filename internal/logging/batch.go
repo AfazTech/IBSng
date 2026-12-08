@@ -7,8 +7,8 @@ import (
 )
 
 // writeRecords batches complete operational records. Count failures in
-// records, not writes, and never retry a partial write (which could duplicate
-// already written bytes). On partial I/O, the tail may need operator repair.
+// records, not writes. Preserve complete records and discard an incomplete
+// tail before later writes can append to the stream.
 func (w monitoredWriter) writeRecords(records [][]byte) {
 	r, ok := w.target.(*rotator)
 	if !ok {
@@ -65,11 +65,11 @@ func (r *rotator) writeRecords(records [][]byte) (int, error) {
 			n -= len(records[done])
 			done++
 		}
+		if done != end {
+			return done, errors.Join(err, io.ErrShortWrite, r.discardPartial(n))
+		}
 		if err != nil {
 			return done, err
-		}
-		if done != end {
-			return done, io.ErrShortWrite
 		}
 	}
 	return done, nil
