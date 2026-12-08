@@ -165,7 +165,15 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		if err != nil || addr.Addr().Zone() != "" {
 			return slog.Attr{}
 		}
-	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "event", "module", "instance_id", "event_id", "packet_label":
+	case "event", "module":
+		if a.Value.Kind() != slog.KindString || !validLogName(a.Value.String()) {
+			return slog.Attr{}
+		}
+	case "packet_label":
+		if a.Value.Kind() != slog.KindString || !knownPacketLabels[a.Value.String()] {
+			return slog.Attr{}
+		}
+	case slog.TimeKey, slog.LevelKey, slog.MessageKey, "category", "source_category", "instance_id", "event_id":
 		if a.Value.Kind() == slog.KindAny || a.Value.Kind() == slog.KindGroup {
 			return slog.Attr{}
 		}
@@ -176,6 +184,19 @@ func utcAttr(groups []string, a slog.Attr) slog.Attr {
 		return slog.String(a.Key, a.Value.Time().UTC().Format(time.RFC3339Nano))
 	}
 	return a
+}
+
+func validLogName(name string) bool {
+	if len(name) == 0 || len(name) > 64 || name[0] < 'a' || name[0] > 'z' {
+		return false
+	}
+	for i := 1; i < len(name); i++ {
+		c := name[i]
+		if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '.' || c == '-' || c == '_') {
+			return false
+		}
+	}
+	return true
 }
 
 func (s *Set) Dropped() uint64 {

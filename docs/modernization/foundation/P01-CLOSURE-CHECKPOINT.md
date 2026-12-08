@@ -99,3 +99,7 @@ Relative absolute-date input now accepts the legacy fixed elapsed units and expl
 ## Gregorian display from stored epochs
 
 Stored Gregorian epochs now have an explicit-location conversion and minute-resolution display. The input instant remains available even when both offsets of a repeated hour produce the same display. Three pinned source fixtures matched and the complete calendar harness passed 33 cases. Targeted Go race tests passed at 96.8% coverage and tagged repository vet passed. The [calendar review](P01-CALENDAR.md) records the remaining dispatch and consumer work.
+
+## Operational name and protocol label controls
+
+Event and module identifiers now use a bounded ASCII token grammar. Packet labels are confined to the names returned by the existing legacy packet-label conversion, including the unknown-code label. Regression fixtures preserve real application tokens and reject whitespace, line breaks, arbitrary protocol labels and oversized identifiers. Five logging race runs and tagged repository vet passed. The logging facade continues to require vetted messages and does not infer whether arbitrary caller-supplied text contains a secret.

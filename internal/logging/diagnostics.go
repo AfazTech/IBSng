@@ -78,6 +78,14 @@ func (d *Diagnostics) emit(ctx context.Context, category Category, event, messag
 	return true
 }
 
+var knownPacketLabels = func() map[string]bool {
+	labels := make(map[string]bool)
+	for code := 0; code < 256; code++ {
+		labels[metrics.LegacyPacketLabel(uint8(code))] = true
+	}
+	return labels
+}()
+
 type Correlation [16]byte
 type Direction uint8
 

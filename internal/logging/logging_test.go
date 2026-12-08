@@ -315,3 +315,25 @@ func TestLogAddressAndCorrelationFieldGrammar(t *testing.T) {
 		}
 	}
 }
+
+func TestLogEventNamesAndPacketLabels(t *testing.T) {
+	for _, tc := range []struct {
+		attr slog.Attr
+		keep bool
+	}{
+		{slog.String("event", "jobs.stale_worker"), true},
+		{slog.String("module", "radius-auth"), true},
+		{slog.String("event", "raw payload"), false},
+		{slog.String("module", "x\r\ny"), false},
+		{slog.String("event", strings.Repeat("a", 65)), false},
+		{slog.Int("event", 7), false},
+		{slog.String("packet_label", "AccessRequest"), true},
+		{slog.String("packet_label", "Unknown"), true},
+		{slog.String("packet_label", "test-canary"), false},
+	} {
+		got := utcAttr(nil, tc.attr)
+		if (got.Key != "") != tc.keep {
+			t.Errorf("%s: got %v, keep=%t", tc.attr, got, tc.keep)
+		}
+	}
+}
